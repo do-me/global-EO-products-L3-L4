@@ -1346,6 +1346,7 @@ function wireEvents() {
       setValidSelect(dom.geo, btn.dataset.geo || '');
       setValidSelect(dom.grid, btn.dataset.grid || '');
       dom.btnClearQuery.classList.remove('hidden');
+      updateBadgesAndChips();
       runSearch();
     });
   });

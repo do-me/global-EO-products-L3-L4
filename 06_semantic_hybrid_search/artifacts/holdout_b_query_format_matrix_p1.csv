@@ -1,0 +1,6 @@
+format,BM25+Col,Dense+Col,Hybrid+Col,Qwen3-0.6B,Jina-v3.5
+F1_Terse_Keywords,41.67,46.67,50.0,43.33,61.67
+F2_Short_Noun_Phrase,56.67,55.0,61.67,63.33,66.67
+F3_Concise_Biophysical,53.33,55.0,55.0,61.67,76.67
+F4_Verbose_Policy_Narrative,43.33,16.67,50.0,66.67,70.0
+F5_Unfiltered_Control,50.0,55.0,56.67,60.0,75.0

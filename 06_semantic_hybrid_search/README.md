@@ -209,6 +209,26 @@ All numbers below are taken verbatim from `artifacts/dev45_v4_summary.csv`, `art
 - **Unconfounded Top-50 blend vs pure ablation (`artifacts/v4_unconfounded_top50_blend_vs_pure.csv`):** At fixed `k=50`, blending Jina with Stage-1 RRF adds `+4.65 pp` on `Holdout A` (`p = 0.0266`) and `+0.05 pp` on `Holdout B` (`p = 0.9582`), while differing by `-1.17 pp` on `Dev-45` (`p = 0.3880`).
 - **Null-safe vs naive strict vs hard-limits (`artifacts/audit_dev45_filter_stage2.json`):** On `all_45`, `NullSafe_Jina50_Blend` leads `NaiveStrict_Jina50_Blend` (`59.56%` vs `58.82%` `Fam-nDCG@10`). On the 13 grid-filtered `Dev-45` queries, `null_safe=True` preserves higher family recall (`FamR@50 = 90.38%` vs `83.33%`), whereas `null_safe=False` yields higher Top-10 ranking quality when targets have populated metadata (`Fam-nDCG@10`: `63.23%` vs `61.44%` after Jina reranking). Use `--hard-limits` whenever exact spatial footprint, verified output-grid spacing, documented end years, and verified processing levels are mandatory over discovery recall.
 
+### 4.3 Single-Variable vs. Multi-Family Stratification & Query-Format Ablation (`12_eval_single_vs_multi_and_formats.py`)
+
+Because the primary discovery workflow targets **one biophysical variable per query** (while multi-family / multi-variable queries act as a secondary stress test), [`12_eval_single_vs_multi_and_formats.py`](12_eval_single_vs_multi_and_formats.py) evaluates the frozen `v4.3-standalone` stack without retraining along three additional dimensions:
+
+1. **Single-Family vs. Multi-Family Stratification (`artifacts/v4_single_vs_multi_stratification.csv` & `v4_single_vs_multi_significance.csv`):**
+   - On **Holdout B Single-Family (`n=44`)**, **`Jina v3.5` reaches `89.11%` Fam-nDCG@10 (`75.0%` P@1, `100.0%` Hit@10, `+15.28 pp` over Stage-1 Hybrid, `p_holm = 0.0003`, `19W/24T/1L`)**, and permissive Apache-2.0 **`Qwen3-0.6B` jumps to `84.48%` Fam-nDCG@10 (`+10.65 pp` over Stage-1 Hybrid `73.83%`, `p_holm = 0.0072`, `100.0%` Hit@10)**, narrowing the gap to Jina v3.5 to a non-significant `+4.63 pp` (`p_holm = 0.1082`). On the `16` multi-family queries, `Qwen3-0.6B` drops to `60.62%` while `Jina v3.5` maintains `75.38%`.
+   - On **Holdout A Single-Family (`n=13`)**, Stage-1 Hybrid (`95.28%`), `Qwen3-0.6B` (`95.62%`), and `Jina v3.5` (`94.32%`) all achieve `100.0%` `Hit@10`, versus `52.61%` / `58.45%` / `64.80%` on Multi-Family (`n=22`).
+2. **Dual-Use Holdout B Decomposition (`artifacts/holdout_b_dual_variable_split.json` & `holdout_b_dual_variable_decomposition_summary.csv`):** Splitting Holdout B's `7` bundled dual-variable queries (`HB18`, `HB53`, `HB54`, `HB55`, `HB57`, `HB59`, `HB60`) into `14` brand-free single-variable atomic queries (with zero-parameter round-robin fusion) improves `Fam-nDCG@10` on those `7` rows across every system: `Dense+Col` (`56.77%` → `81.51%`, `+24.7 pp`), `Qwen3-0.6B` (`61.05%` → `81.95%`, `+20.9 pp`, `P@1` `57.1%` → `85.7%`), `Hybrid+Col` (`67.46%` → `82.97%`, `+15.5 pp`), and `Jina v3.5` (`74.09%` → `79.58%`, `+5.5 pp`). Combining the `53` native single-variable queries with the `14` decomposed atomics yields a pure single-variable Holdout B (`N=67`) achieving **`85.98%` Fam-nDCG@10** (`Jina v3.5`) and **`80.02%`** (`Qwen3-0.6B`).
+3. **5-Format × 5-Retriever Query-Format Ablation (`artifacts/holdout_b_query_format_*.csv`, bit-exact `0.00 pp` F3 parity):**
+
+| Holdout B Query Format (`Single-Family n=44` / `All n=60`, `Fam-nDCG@10 %`) | `BM25+Col` | `Dense+Col` | `Hybrid+Col` | `Qwen3-0.6B` | `Jina-v3.5` |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **`F1_Terse_Keywords`** *(5w stub)* | 58.59 / 57.29 | 64.84 / 61.55 | 68.58 / 65.89 | 65.94 / 61.27 | 76.81 / 73.99 |
+| **`F2_Short_Noun_Phrase`** *(10w facets)* | 69.22 / 67.44 | **74.17** / **69.27** | **78.33** / **75.85** | 83.50 / 75.47 | 86.53 / 82.43 |
+| **`F3_Concise_Biophysical`** *(16w locked)* | **70.27** / **69.75** | 70.45 / 68.06 | 73.83 / 72.63 | **84.48** / 78.12 | **89.11** / **85.45** |
+| **`F4_Verbose_Policy_Narrative`** *(48w policy)* | 60.66 / 59.29 | 51.30 / 46.74 | 72.85 / 68.48 | 84.08 / **79.09** | 87.65 / 82.73 |
+| **`F5_Unfiltered_Control`** *(16w, no filters)* | 65.43 / 65.44 | 68.96 / 66.64 | 72.14 / 71.84 | 82.21 / 77.21 | 87.95 / 84.78 |
+
+**Operational guidance:** Describe **one biophysical variable in 10–20 words (`F2`–`F3`)** and apply structured filters (`--geo`, `--max-grid-m`, `--pool`). Very short 5-word stubs significantly degrade neural rerankers (`Jina v3.5` `-11.46 pp`, `p_holm = 0.0290`; `Qwen3-0.6B` `-16.85 pp`, `p_holm = 0.0010` on `N=60`), whereas long 48-word policy wrappers severely hurt single-stage dense embeddings (`-21.3 pp` on `N=60`, `-22.9 pp` from `F2` on `n=44`) unless shielded by a Stage-2 cross-encoder reranker.
+
 ---
 
 ## 5. Reproducible Verification Audits
@@ -251,6 +271,7 @@ uv run 06_semantic_hybrid_search/09_build_blind_holdout_b.py
 uv run 06_semantic_hybrid_search/07_deleak_and_lofo_dev.py
 uv run 06_semantic_hybrid_search/10_run_blind_holdouts.py
 uv run 06_semantic_hybrid_search/11_reproducible_audits.py
+uv run 06_semantic_hybrid_search/12_eval_single_vs_multi_and_formats.py
 ```
 
 ### Directory Layout
@@ -273,5 +294,6 @@ uv run 06_semantic_hybrid_search/11_reproducible_audits.py
 ├── 09_build_blind_holdout_b.py        # Retrospectively audited cross-domain benchmark builder (Holdout B, 60 queries, 80 families)
 ├── 10_run_blind_holdouts.py           # v4.3-standalone 3-suite evaluation (locked JSONs + cold-cache snapshots) & Holm-Bonferroni significance
 ├── 11_reproducible_audits.py          # 8 reproducible verification audits (incl. alignment, hard-limits, scope, grouping & MLX/PyTorch parity)
+├── 12_eval_single_vs_multi_and_formats.py  # Single/multi-family stratification, Holdout B dual-variable decomposition & 5-format ablation
 └── artifacts/                         # Frozen SHA-256 locks, benchmark JSONs, CSV results & audit outputs
 ```

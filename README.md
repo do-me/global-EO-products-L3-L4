@@ -124,7 +124,7 @@ Full per-source API endpoints, processing-level rules, and attribution logic are
 └── 06_semantic_hybrid_search/                        # Local hybrid dense + BM25 + reranker search engine, web UI & evaluation
     ├── README.md                                     # Quick-start, methodology, validation design & reproducible audits
     ├── eo_search_lib.py, 04_search_cli.py, 04_search_server.py & web/  # CLI + local FastAPI/Tailwind/MapLibre search UI
-    ├── 01_..11_*.py                                  # Indexing, reranking, blind holdout evaluation & 8 verification audits
+    ├── 01_..12_*.py                                  # Indexing, reranking, holdouts, single/multi & format ablations & 8 audits
     └── artifacts/                                    # Frozen SHA-256 manifests, benchmark JSONs, results & audit outputs
 ```
 

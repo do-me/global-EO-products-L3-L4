@@ -130,7 +130,7 @@
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
           </svg>
           <input id="query-input" type="search" autocomplete="off" spellcheck="false"
-            placeholder="Describe an EO policy need, biophysical variable, or indicator… (press / to focus, Enter to search)"
+            placeholder="Describe one biophysical variable or EO product need in 10 to 20 words… (press / to focus, Enter to search)"
             class="w-full rounded-lg border border-slate-300 bg-white pl-9 pr-9 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 transition" />
           <button id="btn-clear-query" type="button" title="Clear query" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 rounded p-0.5 text-slate-400 hover:text-slate-600 hover:bg-slate-100">
             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
@@ -141,25 +141,30 @@
         </button>
       </form>
 
-      <!-- Example Policy Queries -->
-      <div class="flex items-center gap-1.5 flex-wrap">
-        <span class="text-xs font-medium text-slate-400 mr-1">Examples:</span>
-        <button type="button" class="example-btn rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100 hover:border-slate-300 transition"
-          data-q="Global 30 meter multitemporal inland surface water occurrence, seasonality, and dynamic surface water extent" data-geo="global" data-grid="300">
-          Surface Water (30 m)
-        </button>
-        <button type="button" class="example-btn rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100 hover:border-slate-300 transition"
-          data-q="High-resolution pan-European tree cover density, forest type, and canopy height for EU Biodiversity Strategy" data-geo="europe" data-grid="100">
-          EU Forest &amp; Tree Cover
-        </button>
-        <button type="button" class="example-btn rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100 hover:border-slate-300 transition"
-          data-q="Global atmospheric methane CH4 column concentrations and top-down surface flux inversions for Paris Agreement" data-geo="global" data-grid="">
-          Global CH4 Fluxes
-        </button>
-        <button type="button" class="example-btn rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100 hover:border-slate-300 transition"
-          data-q="Global sea surface temperature anomaly and ocean chlorophyll-a concentration for marine eutrophication monitoring" data-geo="global" data-grid="">
-          Ocean SST &amp; Chlorophyll-a
-        </button>
+      <!-- Query Tip & Single-Variable Examples -->
+      <div class="space-y-1.5">
+        <p class="text-[11px] text-slate-500">
+          Tip: search for one biophysical variable at a time in 10 to 20 words, then narrow with the filters below for region, resolution, or provider.
+        </p>
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <span class="text-xs font-medium text-slate-400 mr-1">Examples:</span>
+          <button type="button" class="example-btn rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100 hover:border-slate-300 transition"
+            data-q="Global 30 meter multitemporal inland surface water occurrence, seasonality, and dynamic surface water extent" data-geo="global" data-grid="300">
+            Surface water (30 m)
+          </button>
+          <button type="button" class="example-btn rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100 hover:border-slate-300 transition"
+            data-q="High-resolution pan-European tree cover density and dominant broadleaf or coniferous forest leaf type mapping" data-geo="europe" data-grid="100">
+            European tree cover
+          </button>
+          <button type="button" class="example-btn rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100 hover:border-slate-300 transition"
+            data-q="Global gridded top-down atmospheric methane surface emission fluxes derived from satellite observations and inverse modeling" data-geo="global" data-grid="">
+            Global methane fluxes
+          </button>
+          <button type="button" class="example-btn rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100 hover:border-slate-300 transition"
+            data-q="Global daily and monthly satellite ocean color chlorophyll-a concentration maps across open ocean and coastal waters" data-geo="global" data-grid="">
+            Ocean chlorophyll-a
+          </button>
+        </div>
       </div>
 
       <!-- Compact Filter & Ranking Controls -->

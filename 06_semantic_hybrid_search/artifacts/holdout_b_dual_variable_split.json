@@ -1,0 +1,484 @@
+{
+  "benchmark_name": "Holdout B Dual-Variable Atomic Single-Variable Decomposition (7 Bundled -> 14 Atomic)",
+  "source_benchmark": "holdout_b_blind_benchmark.json",
+  "n_parent_dual_queries": 7,
+  "n_atomic_single_variable_queries": 14,
+  "atomic_queries": [
+    {
+      "query_id": "HB18_A1_SEAGRASS_EXTENT",
+      "parent_query_id": "HB18_SEAGRASS_AND_BLUE_CARBON",
+      "domain": "Land Cover & Ecosystems",
+      "query": "High-resolution coastal marine mapping of submerged seagrass meadow extent and benthic seagrass habitat distribution",
+      "filters": {
+        "strict_eo_only": false
+      },
+      "expected_families": [
+        {
+          "family_id": "seagrass_extent",
+          "n_matches": 7,
+          "n_reachable_under_filter": 7,
+          "sample_titles": [
+            "Seagrass from Unified Florida Reef Tract Map (NODC Accession 0123059)",
+            "Seagrass from Unified Florida Reef Tract Map (NODC Accession 0123059)",
+            "Potential distribution seagrass (Zostera marina) in an area in Nord├©yane, M├©re og Romsdal county, the West coast of Norway"
+          ],
+          "record_ids": [
+            "20_noaa_onestop::39fa5328-c536-4d09-a350-6410f884c055",
+            "20_noaa_onestop::4403b9a7-63eb-4e30-b3e7-c81793f581e4",
+            "11_eea_and_emodnet::DBFDB54C-2670-44B3-967D-546E5CEF49FB",
+            "26_fao_unep_and_thematic_benchmarks::ZENODO:19182174",
+            "26_fao_unep_and_thematic_benchmarks::ZENODO:19329403",
+            "31_digital_earth_africa_and_pacific::DEPACIFIC:dep_s2_seagrass",
+            "23_wri_gfw_and_resourcewatch::RW:7ab1ab3b-2d13-4572-bc00-545044219a8e"
+          ]
+        }
+      ]
+    },
+    {
+      "query_id": "HB18_A2_BLUE_CARBON_WETLANDS",
+      "parent_query_id": "HB18_SEAGRASS_AND_BLUE_CARBON",
+      "domain": "Land Cover & Ecosystems",
+      "query": "High-resolution coastal tidal wetland and mangrove blue carbon organic carbon storage and stock maps",
+      "filters": {
+        "strict_eo_only": false
+      },
+      "expected_families": [
+        {
+          "family_id": "blue_carbon_wetlands",
+          "n_matches": 2,
+          "n_reachable_under_filter": 2,
+          "sample_titles": [
+            "Blue_Carbon_Tidal_Wetland_Maps_2091: Blue Carbon-based Natural Climate Solutions, Priority Maps for the U.S., 2006-2011",
+            "Data and code for: Mangrove blue carbon in a changing world: global stocks, vulnerabilities and the limits of a natural climate solution"
+          ],
+          "record_ids": [
+            "16_nasa_cmr::C2515316479-ORNL_CLOUD",
+            "26_fao_unep_and_thematic_benchmarks::ZENODO:24217016"
+          ]
+        }
+      ]
+    },
+    {
+      "query_id": "HB53_A1_RIVER_WIDTHS",
+      "parent_query_id": "HB53_GLOBAL_RIVER_WIDTHS_AND_DISCHARGE",
+      "domain": "Hydrology & Soils",
+      "query": "Global satellite-derived river channel width vector databases mapping inland river centerline morphology and surface extent",
+      "filters": {
+        "geo_scope": "global",
+        "strict_eo_only": true
+      },
+      "expected_families": [
+        {
+          "family_id": "grwl_river_widths",
+          "n_matches": 5,
+          "n_reachable_under_filter": 5,
+          "sample_titles": [
+            "Global River Width from Landsat (GRWL) Simplified Vector Product V01.01",
+            "Location map of the individual GRWL tiles",
+            "River and stream surface area totals by drainage basin"
+          ],
+          "record_ids": [
+            "29_awesome_gee_community::projects/sat-io/open-datasets/GRWL/grwl_SummaryStats_v01_01",
+            "29_awesome_gee_community::projects/sat-io/open-datasets/GRWL/grwl_tiles",
+            "29_awesome_gee_community::projects/sat-io/open-datasets/GRWL/rssa_basins",
+            "29_awesome_gee_community::projects/sat-io/open-datasets/GRWL/water_mask_v01_01",
+            "29_awesome_gee_community::projects/sat-io/open-datasets/GRWL/water_vector_v01_01"
+          ]
+        }
+      ]
+    },
+    {
+      "query_id": "HB53_A2_RIVER_DISCHARGE",
+      "parent_query_id": "HB53_GLOBAL_RIVER_WIDTHS_AND_DISCHARGE",
+      "domain": "Hydrology & Soils",
+      "query": "Global spaceborne radar altimetry river discharge reach datasets estimating continental river flow rates from orbit",
+      "filters": {
+        "geo_scope": "global",
+        "strict_eo_only": true
+      },
+      "expected_families": [
+        {
+          "family_id": "swot_river_discharge",
+          "n_matches": 1,
+          "n_reachable_under_filter": 1,
+          "sample_titles": [
+            "SWOT_L4_HR_DAWG_SOS_DISCHARGE_V3: SWOT Level 4 Sword of Science River Discharge Products, Version 3"
+          ],
+          "record_ids": [
+            "16_nasa_cmr::C3905028734-POCLOUD"
+          ]
+        }
+      ]
+    },
+    {
+      "query_id": "HB54_A1_SOIL_TEXTURE_PH",
+      "parent_query_id": "HB54_GLOBAL_SOIL_TEXTURE_PH_EROSION",
+      "domain": "Hydrology & Soils",
+      "query": "Global gridded terrestrial soil property maps of sand and clay texture fractions, bulk density, and soil pH",
+      "filters": {
+        "strict_eo_only": false
+      },
+      "expected_families": [
+        {
+          "family_id": "openlandmap_soil_phys",
+          "n_matches": 32,
+          "n_reachable_under_filter": 32,
+          "sample_titles": [
+            "OpenLandMap long-term soil pH",
+            "OpenLandMap long-term sand content",
+            "OpenLandMap long-term soil water content"
+          ],
+          "record_ids": [
+            "24_openlandmap_stac::ph.h2o_usda.4c1a2a",
+            "24_openlandmap_stac::sand.wfraction_usda.3a1a1a",
+            "24_openlandmap_stac::watercontent.33kPa_usda.4b1c",
+            "24_openlandmap_stac::ph.h2o_iso.10390.2021.index",
+            "24_openlandmap_stac::bd.core_iso.11272.2017.g.cm3",
+            "24_openlandmap_stac::clay.tot_iso.11277.2020.wpct",
+            "24_openlandmap_stac::sand.tot_iso.11277.2020.wpct",
+            "26_fao_unep_and_thematic_benchmarks::ZENODO:15471055",
+            "26_fao_unep_and_thematic_benchmarks::ZENODO:15471057",
+            "26_fao_unep_and_thematic_benchmarks::ZENODO:15471059",
+            "26_fao_unep_and_thematic_benchmarks::ZENODO:15471061",
+            "26_fao_unep_and_thematic_benchmarks::ZENODO:15471063",
+            "26_fao_unep_and_thematic_benchmarks::ZENODO:15471105",
+            "26_fao_unep_and_thematic_benchmarks::ZENODO:15471107",
+            "26_fao_unep_and_thematic_benchmarks::ZENODO:15471109",
+            "26_fao_unep_and_thematic_benchmarks::ZENODO:15471111",
+            "26_fao_unep_and_thematic_benchmarks::ZENODO:15471113",
+            "26_fao_unep_and_thematic_benchmarks::ZENODO:15528401",
+            "26_fao_unep_and_thematic_benchmarks::ZENODO:15528403",
+            "26_fao_unep_and_thematic_benchmarks::ZENODO:15528405",
+            "26_fao_unep_and_thematic_benchmarks::ZENODO:15528407",
+            "26_fao_unep_and_thematic_benchmarks::ZENODO:15528409",
+            "26_fao_unep_and_thematic_benchmarks::ZENODO:15528413",
+            "26_fao_unep_and_thematic_benchmarks::ZENODO:15528415",
+            "26_fao_unep_and_thematic_benchmarks::ZENODO:15528417",
+            "26_fao_unep_and_thematic_benchmarks::ZENODO:15528419",
+            "26_fao_unep_and_thematic_benchmarks::ZENODO:15553737",
+            "27_gee_official_stac::OpenLandMap/SOL/SOL_BULKDENS-FINEEARTH_USDA-4A1H_M/v02",
+            "27_gee_official_stac::OpenLandMap/SOL/SOL_CLAY-WFRACTION_USDA-3A1A1A_M/v02",
+            "27_gee_official_stac::OpenLandMap/SOL/SOL_PH-H2O_USDA-4C1A2A_M/v02",
+            "27_gee_official_stac::OpenLandMap/SOL/SOL_SAND-WFRACTION_USDA-3A1A1A_M/v02",
+            "27_gee_official_stac::OpenLandMap/SOL/SOL_WATERCONTENT-33KPA_USDA-4B1C_M/v01"
+          ]
+        }
+      ]
+    },
+    {
+      "query_id": "HB54_A2_SOIL_EROSION",
+      "parent_query_id": "HB54_GLOBAL_SOIL_TEXTURE_PH_EROSION",
+      "domain": "Hydrology & Soils",
+      "query": "Gridded satellite and geospatial maps quantifying rainfall erosivity and rainfall-driven soil erosion risk across land surfaces",
+      "filters": {
+        "strict_eo_only": false
+      },
+      "expected_families": [
+        {
+          "family_id": "soil_erosion_maps",
+          "n_matches": 29,
+          "n_reachable_under_filter": 29,
+          "sample_titles": [
+            "Rainfall Erosivity in the EU and Switzerland (R-factor)",
+            "Global post-fire soil erosion",
+            "Soil Erosion (MAPPE model)"
+          ],
+          "record_ids": [
+            "07_ec_jrc_data_catalogue::jrc-esdac-93",
+            "07_ec_jrc_data_catalogue::e4987d903-8734-3423-894c-465e1a5dd73c",
+            "07_ec_jrc_data_catalogue::jrc-mappe-europe-setup-d-16-erosion",
+            "11_eea_and_emodnet::5c0c719c-5ee2-42d6-9830-a29a58ecee67",
+            "07_ec_jrc_data_catalogue::jrc-luisa-lf521-capacity-of-ecoystems-to-avoid-soil-erosion-ref-2014",
+            "07_ec_jrc_data_catalogue::4ccdbbf0-fc7c-4fd7-bd8b-f11a06f5df0b",
+            "07_ec_jrc_data_catalogue::af875d903-4754-36f5-894c-490e1a5dd76a",
+            "07_ec_jrc_data_catalogue::d3f95159-f28e-4992-8bec-6cb929495529",
+            "07_ec_jrc_data_catalogue::d56b6e43-7bb2-4896-9b4e-cc1d4eab7f1b",
+            "07_ec_jrc_data_catalogue::d5e18ada-30c3-498c-a530-f83614a5fc38",
+            "07_ec_jrc_data_catalogue::d8aa4cbc-161f-41d5-a078-4d7acb286ece",
+            "07_ec_jrc_data_catalogue::dcea1707-0452-4f71-bd44-bce5e839a441",
+            "07_ec_jrc_data_catalogue::ee0c3421-c2cb-416d-9ee2-16aef7c7f9b0",
+            "07_ec_jrc_data_catalogue::ged3ef29-6688-47b1-826d-f95db6b76b8a",
+            "07_ec_jrc_data_catalogue::jrc-esdac-101",
+            "07_ec_jrc_data_catalogue::jrc-esdac-109",
+            "07_ec_jrc_data_catalogue::jrc-esdac-115",
+            "07_ec_jrc_data_catalogue::jrc-esdac-120",
+            "07_ec_jrc_data_catalogue::jrc-esdac-125",
+            "07_ec_jrc_data_catalogue::jrc-esdac-127",
+            "07_ec_jrc_data_catalogue::jrc-esdac-131",
+            "07_ec_jrc_data_catalogue::jrc-esdac-24",
+            "07_ec_jrc_data_catalogue::jrc-esdac-50",
+            "07_ec_jrc_data_catalogue::jrc-esdac-53",
+            "07_ec_jrc_data_catalogue::jrc-esdac-99",
+            "11_eea_and_emodnet::4dccd960-23ff-42ae-aab5-d35bfcf0c37b",
+            "23_wri_gfw_and_resourcewatch::RW:13f4e065-b579-41f0-938d-b97c9dd54ce2",
+            "29_awesome_gee_community::projects/sat-io/open-datasets/NSSED-PAKISTAN/Pakistan_soil_erosion_2005_1km",
+            "29_awesome_gee_community::projects/sat-io/open-datasets/NSSED-PAKISTAN/Pakistan_soil_erosion_2015_1km"
+          ]
+        }
+      ]
+    },
+    {
+      "query_id": "HB55_A1_DRY_MATTER_PRODUCTIVITY",
+      "parent_query_id": "HB55_DRY_MATTER_PRODUCTIVITY_AND_VOD",
+      "domain": "Productivity & Hazards",
+      "query": "Global 10-daily satellite dry matter productivity rasters monitoring terrestrial vegetation biomass growth rates over land",
+      "filters": {
+        "geo_scope": "global",
+        "strict_eo_only": true
+      },
+      "expected_families": [
+        {
+          "family_id": "clms_dmp",
+          "n_matches": 30,
+          "n_reachable_under_filter": 30,
+          "sample_titles": [
+            "Gross Dry Matter Productivity 1999-2020 (raster 1 km), global, 10-daily – version 2",
+            "Dry Matter Productivity 1999-2020 (raster 1 km), global, 10-daily – version 2",
+            "Gross Dry Matter Productivity 2014-present (raster 300 m), global, 10-daily – version 2"
+          ],
+          "record_ids": [
+            "02_copernicus_clms::93a5f114ffb144d29bf0925363042791",
+            "02_copernicus_clms::aab8b5172e53467a9c17d20721c3d393",
+            "02_copernicus_clms::347d2b805f264cf091fc0171a49988db",
+            "02_copernicus_clms::e149413fc0054aa79632ae77cfb4afc7",
+            "11_eea_and_emodnet::b54be6e3-5962-4e9a-a443-9ff7ea943dfe",
+            "11_eea_and_emodnet::c8cf5bec-83e9-4e27-8c13-80f74a89bd0c",
+            "11_eea_and_emodnet::076c1f2a-49a6-4271-8468-8e5770048f0e",
+            "11_eea_and_emodnet::67797662-7edc-4a29-b93b-a58af384b137",
+            "11_eea_and_emodnet::edc0eb49-fbd7-4ed2-bca5-8ec0e67dc9fe",
+            "11_eea_and_emodnet::fd838f95-21e9-4f37-a9b8-b438d9dc4edf",
+            "34_fao_geospatial_catalog_ckan::FAO_ISO:1317772d-fc95-4344-b044-0551dbd7c81b",
+            "34_fao_geospatial_catalog_ckan::FAO_ISO:d8e5652e-e45e-47aa-a62d-46b58a4273f5",
+            "34_fao_geospatial_catalog_ckan::FAO_ISO:f39028b2-843c-44d6-a798-aba3ffe9be24",
+            "26_fao_unep_and_thematic_benchmarks::FAO_GISMGR:WATER:K2-DMP",
+            "26_fao_unep_and_thematic_benchmarks::FAO_GISMGR:WATER:K3-DMP",
+            "26_fao_unep_and_thematic_benchmarks::FAO_GISMGR:WATER:K4-DMP",
+            "08_destine_dedl_stac::EO.CLMS.DAT.GLO.DMP300_V1",
+            "08_destine_dedl_stac::EO.CLMS.DAT.GLO.GDMP300_V1",
+            "10_cdse_stac::clms_dmp_global_1km_10daily_v2_cog",
+            "10_cdse_stac::clms_dmp_global_1km_10daily_v2_nc",
+            "10_cdse_stac::clms_gdmp_global_1km_10daily_v2_cog",
+            "10_cdse_stac::clms_gdmp_global_1km_10daily_v2_nc",
+            "10_cdse_stac::clms_dmp_global_300m_10daily_v2_cog",
+            "10_cdse_stac::clms_dmp_global_300m_10daily_v2_nc",
+            "10_cdse_stac::clms_gdmp_global_300m_10daily_v2_cog",
+            "10_cdse_stac::clms_gdmp_global_300m_10daily_v2_nc",
+            "10_cdse_stac::clms_dmp_global_300m_10daily_v1_cog",
+            "10_cdse_stac::clms_dmp_global_300m_10daily_v1_nc",
+            "10_cdse_stac::clms_gdmp_global_300m_10daily_v1_cog",
+            "10_cdse_stac::clms_gdmp_global_300m_10daily_v1_nc"
+          ]
+        }
+      ]
+    },
+    {
+      "query_id": "HB55_A2_MICROWAVE_VOD",
+      "parent_query_id": "HB55_DRY_MATTER_PRODUCTIVITY_AND_VOD",
+      "domain": "Productivity & Hazards",
+      "query": "Global long-term passive microwave satellite vegetation optical depth records measuring canopy water content and live-fuel leaf moisture",
+      "filters": {
+        "geo_scope": "global",
+        "strict_eo_only": true
+      },
+      "expected_families": [
+        {
+          "family_id": "microwave_vod",
+          "n_matches": 7,
+          "n_reachable_under_filter": 7,
+          "sample_titles": [
+            "Leaf moisture content (live-fuel moisture content) at global scale from passive microwave satellite observations of vegetation optical depth (VOD2LFMC)",
+            "The Global Long-term Microwave Vegetation Optical Depth Climate Archive VODCA",
+            "Global Long-term Microwave Vegetation Optical Depth Climate Archive: C-BAND"
+          ],
+          "record_ids": [
+            "26_fao_unep_and_thematic_benchmarks::ZENODO:6545571",
+            "26_fao_unep_and_thematic_benchmarks::ZENODO:2575599",
+            "29_awesome_gee_community::projects/sat-io/open-datasets/VODCA/C-BAND",
+            "29_awesome_gee_community::projects/sat-io/open-datasets/VODCA/CKXU_BAND_V2",
+            "29_awesome_gee_community::projects/sat-io/open-datasets/VODCA/K-BAND",
+            "29_awesome_gee_community::projects/sat-io/open-datasets/VODCA/L_BAND_V2",
+            "29_awesome_gee_community::projects/sat-io/open-datasets/VODCA/X-BAND"
+          ]
+        }
+      ]
+    },
+    {
+      "query_id": "HB57_A1_STORM_SURGE",
+      "parent_query_id": "HB57_STORM_SURGE_AND_FLOOD_HAZARD",
+      "domain": "Productivity & Hazards",
+      "query": "Global hindcasts and projections of coastal storm surge water levels and extreme sea level return periods",
+      "filters": {
+        "geo_scope": "global",
+        "strict_eo_only": false
+      },
+      "expected_families": [
+        {
+          "family_id": "global_storm_surge",
+          "n_matches": 10,
+          "n_reachable_under_filter": 10,
+          "sample_titles": [
+            "Global hindcast of waves and storm surges",
+            "Global Extreme Sea Level projections",
+            "Hindcasts of storm surge and wave height over 32 river ending points"
+          ],
+          "record_ids": [
+            "07_ec_jrc_data_catalogue::fc74dfc1-224f-4e9a-a13b-fee77476809b",
+            "07_ec_jrc_data_catalogue::jrc-liscoast-10012",
+            "07_ec_jrc_data_catalogue::jrc-liscoast-10013",
+            "23_wri_gfw_and_resourcewatch::RW:40243e29-da4a-48b5-904e-cd4bd198dd2c",
+            "23_wri_gfw_and_resourcewatch::RW:f2823a44-a985-47cc-912a-0fc06b4a6e75",
+            "29_awesome_gee_community::projects/sat-io/open-datasets/open-ocean/global_storm_surge_reconstruction/20-CR_surge_reconstruction",
+            "29_awesome_gee_community::projects/sat-io/open-datasets/open-ocean/global_storm_surge_reconstruction/era-20C_surge_reconstruction",
+            "29_awesome_gee_community::projects/sat-io/open-datasets/open-ocean/global_storm_surge_reconstruction/era-5_surge_reconstruction",
+            "29_awesome_gee_community::projects/sat-io/open-datasets/open-ocean/global_storm_surge_reconstruction/era-Interim_surge_reconstruction",
+            "29_awesome_gee_community::projects/sat-io/open-datasets/open-ocean/global_storm_surge_reconstruction/merra-2_surge_reconstruction"
+          ]
+        }
+      ]
+    },
+    {
+      "query_id": "HB57_A2_FLOOD_HAZARD",
+      "parent_query_id": "HB57_STORM_SURGE_AND_FLOOD_HAZARD",
+      "domain": "Productivity & Hazards",
+      "query": "Global gridded flood hazard frequency, spatial distribution, and return-period inundation exposure maps over land",
+      "filters": {
+        "geo_scope": "global",
+        "strict_eo_only": false
+      },
+      "expected_families": [
+        {
+          "family_id": "global_flood_hazard",
+          "n_matches": 1,
+          "n_reachable_under_filter": 1,
+          "sample_titles": [
+            "CIESIN_CHRR_NDH_FLOOD_HFD: Global Flood Hazard Frequency and Distribution"
+          ],
+          "record_ids": [
+            "16_nasa_cmr::C3550186069-ESDIS"
+          ]
+        }
+      ]
+    },
+    {
+      "query_id": "HB59_A1_WIND_ENERGY_RESOURCE",
+      "parent_query_id": "HB59_GLOBAL_WIND_ENERGY_AND_POWER_PLANTS",
+      "domain": "Productivity & Hazards",
+      "query": "Global high-resolution wind energy resource datasets providing wind power density, wind capacity factor, and air density",
+      "filters": {
+        "geo_scope": "global",
+        "strict_eo_only": false
+      },
+      "expected_families": [
+        {
+          "family_id": "global_wind_atlas",
+          "n_matches": 5,
+          "n_reachable_under_filter": 5,
+          "sample_titles": [
+            "Global Wind Atlas: Air Density",
+            "Global Wind Atlas: Capacity Factor",
+            "Global Wind Atlas: Power Density"
+          ],
+          "record_ids": [
+            "29_awesome_gee_community::projects/sat-io/open-datasets/global_wind_atlas/air-density",
+            "29_awesome_gee_community::projects/sat-io/open-datasets/global_wind_atlas/capacity-factor",
+            "29_awesome_gee_community::projects/sat-io/open-datasets/global_wind_atlas/power-density",
+            "29_awesome_gee_community::projects/sat-io/open-datasets/global_wind_atlas/ruggedness-index",
+            "29_awesome_gee_community::projects/sat-io/open-datasets/global_wind_atlas/wind-speed"
+          ]
+        }
+      ]
+    },
+    {
+      "query_id": "HB59_A2_POWER_PLANT_INVENTORY",
+      "parent_query_id": "HB59_GLOBAL_WIND_ENERGY_AND_POWER_PLANTS",
+      "domain": "Productivity & Hazards",
+      "query": "Global geolocated electricity power generation facility inventories recording plant locations, energy sources, and installed capacity",
+      "filters": {
+        "geo_scope": "global",
+        "strict_eo_only": false
+      },
+      "expected_families": [
+        {
+          "family_id": "global_power_plant_db",
+          "n_matches": 3,
+          "n_reachable_under_filter": 3,
+          "sample_titles": [
+            "Global Power Plant Database",
+            "Global Power Plant Database",
+            "Global Power Plant Database"
+          ],
+          "record_ids": [
+            "23_wri_gfw_and_resourcewatch::RW:a86d906d-9862-4783-9e30-cdb68cd808b8",
+            "23_wri_gfw_and_resourcewatch::GFW:wri_global_power_plant_database",
+            "27_gee_official_stac::WRI/GPPD/power_plants"
+          ]
+        }
+      ]
+    },
+    {
+      "query_id": "HB60_A1_ECOREGIONS",
+      "parent_query_id": "HB60_ECOREGIONS_AND_PROTECTED_AREAS",
+      "domain": "Productivity & Hazards",
+      "query": "Global terrestrial and marine biogeographic ecoregion boundary polygons classifying major ecological biomes and habitat realms",
+      "filters": {
+        "strict_eo_only": false
+      },
+      "expected_families": [
+        {
+          "family_id": "terrestrial_marine_ecoregions",
+          "n_matches": 6,
+          "n_reachable_under_filter": 6,
+          "sample_titles": [
+            "Marine Ecoregions",
+            "bio.021 Terrestrial Ecoregions_copy",
+            "bio.021 Terrestrial Ecoregions_copy"
+          ],
+          "record_ids": [
+            "23_wri_gfw_and_resourcewatch::RW:36803484-c413-49a9-abe2-2286ee99b624",
+            "23_wri_gfw_and_resourcewatch::RW:9f4cd111-37e2-4c60-a25d-75109ff4f6e7",
+            "23_wri_gfw_and_resourcewatch::RW:a70f31f0-0a11-43ee-b3f8-bd5154643c9a",
+            "23_wri_gfw_and_resourcewatch::RW:d0968f74-f5c1-40a1-b2b5-5bac5de5cb15",
+            "23_wri_gfw_and_resourcewatch::GFW:wwf_terrestrial_ecoregions",
+            "23_wri_gfw_and_resourcewatch::RW:98682a9d-dcab-4d4d-9bb4-8c94effd3a22"
+          ]
+        }
+      ]
+    },
+    {
+      "query_id": "HB60_A2_PROTECTED_AREAS",
+      "parent_query_id": "HB60_ECOREGIONS_AND_PROTECTED_AREAS",
+      "domain": "Productivity & Hazards",
+      "query": "High-resolution European statutory protected conservation site rasters delineating legally designated biodiversity habitats and protected areas",
+      "filters": {
+        "strict_eo_only": false
+      },
+      "expected_families": [
+        {
+          "family_id": "natura2000_protected",
+          "n_matches": 13,
+          "n_reachable_under_filter": 13,
+          "sample_titles": [
+            "Natura 2000 1 km (raster) - mid 2009",
+            "Natura 2000 100 m (raster) - mid 2009",
+            "Natura 2000 250 m (raster) - mid 2009"
+          ],
+          "record_ids": [
+            "11_eea_and_emodnet::5a805097-854d-40cf-816c-9954fb47439c",
+            "11_eea_and_emodnet::72eac9d9-8f54-42ad-9a66-f40a5e58f0c4",
+            "11_eea_and_emodnet::b96f0885-e2e0-434b-92fd-3740e376b3eb",
+            "11_eea_and_emodnet::0d37f931-0f69-49a7-8efc-3409071a39aa",
+            "11_eea_and_emodnet::28d8bb0d-7194-4451-98d1-382166e8bdb8",
+            "11_eea_and_emodnet::5b3cbeb2-0f70-4ea2-b1ae-29748c1133fc",
+            "11_eea_and_emodnet::5f48b250-1c1d-4f0c-a2cd-a8c44e42b1dc",
+            "11_eea_and_emodnet::24bacebc-497e-4524-9656-5078a4d170f1",
+            "11_eea_and_emodnet::a08e21da-2e41-4056-a073-3e9cf6189b71",
+            "11_eea_and_emodnet::9e8a4631-6949-430e-9536-698309af6b10",
+            "07_ec_jrc_data_catalogue::f26914db-05ac-40c5-9597-d043d249ab31",
+            "11_eea_and_emodnet::396a3e2c-3542-4cdd-a6cf-63da91b2e6ff",
+            "09_wekeo_dias::EO:EEA:DAT:N2K"
+          ]
+        }
+      ]
+    }
+  ]
+}
