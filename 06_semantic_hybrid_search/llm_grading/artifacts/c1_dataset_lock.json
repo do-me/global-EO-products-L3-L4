@@ -1,0 +1,172 @@
+{
+  "protocol": "3-pass blind AI-assisted (frontier-agent) silver reference annotation + adversarial Pass 3 adjudication (independent human expert validation external/pending)",
+  "annotator_provenance_disclosure": "Reference labels (`gold_c1`) in `c1_dev_v1.json` and `c1_holdout_v1.json` were produced via two independent blind frontier-LLM annotation passes followed by adversarial Pass 3 adjudication of all 9 disagreements plus a 25-card random audit (0 overturned). They constitute a silver reference benchmark for prompt, calibration, and backend comparison, NOT independent human domain-expert ground truth.",
+  "ontology_guard_benchmark_note": "0/320 benchmark cards carry `product_ontology_class == 'non_eo_contextual'`; the deterministic `non_eo_contextual -> C1 = 1` override is a unit-tested production safety guardrail rather than an empirically benchmarked score lift.",
+  "sha256": {
+    "c1_dev_v1.json": "37e7ce08c8573c773be6cf2774932deb07f6970b492e2380483a7f93dc77e004",
+    "c1_holdout_v1.json": "34c85553714f80fca58c0d2ea5c6492615c0615720dcc984e74333e8b4314843"
+  },
+  "splits": {
+    "dev": {
+      "n_shortlists": 16,
+      "n_cards": 160,
+      "class_distribution": {
+        "1": 61,
+        "2": 35,
+        "3": 25,
+        "4": 39
+      },
+      "shortlist_gold_max_distribution": {
+        "1": 2,
+        "2": 1,
+        "3": 3,
+        "4": 10
+      },
+      "domains": {
+        "Land": 5,
+        "Water and ocean": 4,
+        "Hazards and settlements": 4,
+        "Climate and atmosphere": 3
+      },
+      "p1_vs_p2_qwk": 0.9913,
+      "p1_vs_p2_exact": 0.975,
+      "p1_vs_final_qwk": 0.9913,
+      "p2_vs_final_qwk": 1.0,
+      "p1_vs_p2_c1_ge3_f1": 0.9771,
+      "pool_scopes": {
+        "non_copernicus": 8,
+        "copernicus_services": 8
+      }
+    },
+    "holdout": {
+      "n_shortlists": 16,
+      "n_cards": 160,
+      "class_distribution": {
+        "1": 84,
+        "2": 44,
+        "3": 6,
+        "4": 26
+      },
+      "shortlist_gold_max_distribution": {
+        "1": 1,
+        "2": 5,
+        "3": 3,
+        "4": 7
+      },
+      "domains": {
+        "Land": 5,
+        "Water and ocean": 4,
+        "Hazards and settlements": 4,
+        "Climate and atmosphere": 3
+      },
+      "p1_vs_p2_qwk": 0.9353,
+      "p1_vs_p2_exact": 0.9688,
+      "p1_vs_final_qwk": 0.9381,
+      "p2_vs_final_qwk": 0.9974,
+      "p1_vs_p2_c1_ge3_f1": 0.9508,
+      "pool_scopes": {
+        "non_copernicus": 8,
+        "copernicus_services": 8
+      }
+    }
+  },
+  "adjudication_summary": {
+    "n_total": 320,
+    "n_pass1_pass2_agreed": 311,
+    "n_pass1_pass2_disagreed": 9,
+    "n_audit_checked": 25,
+    "n_audit_overturned": 0,
+    "disagreement_resolutions": [
+      {
+        "split": "dev",
+        "case_key": "C1D01",
+        "record_id": "15_geobon_and_geokhub::GEOKHUB:2s5cp-8wz46",
+        "title": "Forest disturbances in Europe mapped at high spatial detail and in near-real-tim",
+        "pass1_c1": 3,
+        "pass2_c1": 4,
+        "final_reference_c1": 4,
+        "rationale": "Directly implements the RADD Sentinel-1 alert methodology to deliver wall-to-wall dated forest-disturbance detections with time-reference fields, matching the requested biophysical output (Scale 4). Under the Scope Boundary, Estonia extent (C5), 2020-2023 archive and winter masking (C3-C4), and unvalidated prototype status (C6) must not be penalized in C1."
+      },
+      {
+        "split": "dev",
+        "case_key": "C1D10",
+        "record_id": "20_noaa_onestop::536970fd-dd4d-4628-b1d9-38c67ebed636",
+        "title": "United States Climate Reference Network (USCRN) Standardized Soil Moisture and S",
+        "pass1_c1": 3,
+        "pass2_c1": 2,
+        "final_reference_c1": 2,
+        "rationale": "USCRN directly observes standardized soil-moisture anomalies and climatology, but only as ungridded sparse in-situ point-station time series. Producing the requested drought soil-moisture anomaly mapping requires substantive spatial modelling or satellite assimilation rather than routine aggregation (Scale 2)."
+      },
+      {
+        "split": "dev",
+        "case_key": "C1D16",
+        "record_id": "16_nasa_cmr::C2781566236-ORNL_CLOUD",
+        "title": "TG06_Vertical_Profiles_1175: LBA-ECO TG-06 Vertical Profiles of Atmospheric Trac",
+        "pass1_c1": 3,
+        "pass2_c1": 2,
+        "final_reference_c1": 2,
+        "rationale": "Discrete light-aircraft whole-air flask samples analyzed in laboratories above three Amazon sites provide partial lower-tropospheric in-situ vertical profiles of N2O, not a systematic EO atmospheric monitoring series with documented vertical sensitivity. Satisfying UNFCCC systematic climate observation requires multi-source integration or assimilation with satellite retrievals or models (Scale 2)."
+      },
+      {
+        "split": "dev",
+        "case_key": "C1D16",
+        "record_id": "16_nasa_cmr::C2143812247-ORNL_CLOUD",
+        "title": "ABoVE_Atmospheric_Flask_Data_1717: ABoVE: Atmospheric Gas Concentrations from Ai",
+        "pass1_c1": 3,
+        "pass2_c1": 2,
+        "final_reference_c1": 2,
+        "rationale": "Discrete airborne flask campaign profiles (0-6 km) explicitly designed to complement systematic vertical profiles and satellite remote sensing act as a partial validation/assimilation input rather than a systematic EO N2O monitoring series. Independent of its 2017 span (C4) and Arctic extent (C5), substantive multi-source integration is required for UNFCCC systematic observation (Scale 2)."
+      },
+      {
+        "split": "holdout",
+        "case_key": "C1H12",
+        "record_id": "07_ec_jrc_data_catalogue::f0fd1700-07d2-58ff-91dd-527b40533f27",
+        "title": "Country-wide economic asset mapping for Germany, 2025 update (2025-09-16)",
+        "pass1_c1": 1,
+        "pass2_c1": 2,
+        "final_reference_c1": 2,
+        "rationale": "This country-wide BEAM economic asset map for Germany (EUR/m2) is a pre-disaster exposure baseline rather than a single-incident activation, and national scope is C5. Because it explicitly separates assets from damages, it lacks observed physical damage but provides a documented asset-exposure component requiring post-event damage observations and mortality-risk integration (Scale 2)."
+      },
+      {
+        "split": "holdout",
+        "case_key": "C1H12",
+        "record_id": "07_ec_jrc_data_catalogue::9ef1d4b6-8841-538a-bea7-64bf91b20860",
+        "title": "Post-wildfire damage assessment in Obejo (Córdoba), Spain (2024-07-12)",
+        "pass1_c1": 1,
+        "pass2_c1": 4,
+        "final_reference_c1": 4,
+        "rationale": "Rule 1 caps single-event activations at C1 = 1 only when systematic/repeated monitoring or baseline mapping is requested, whereas C1H12 (Impact, evaluation & recovery) explicitly requests observed, graded physical damage to named assets after a dated event. This activation directly delivers post-wildfire delineation, damage grading, and impact assessment on population and assets (Scale 4), leaving single-event date (C4), local AOI (C5), and one-off status (C3/C6) outside C1."
+      },
+      {
+        "split": "holdout",
+        "case_key": "C1H12",
+        "record_id": "07_ec_jrc_data_catalogue::0818e834-8554-54d0-8121-37fd1ddc42e9",
+        "title": "Urban Damage Assessment Following Storm Kristin in Central Portugal (2026-01-27)",
+        "pass1_c1": 1,
+        "pass2_c1": 4,
+        "final_reference_c1": 4,
+        "rationale": "Because C1H12 explicitly requests event-based observed physical damage to named assets after a dated disaster rather than systematic monitoring or baseline mapping, Rule 1's C1 = 1 override does not trigger. This VHR drone activation directly delivers observed post-storm urban physical damage assessment on residential/commercial buildings and transport infrastructure after a casualty-causing storm (Scale 4), with event date and local extent evaluated in C3-C6."
+      },
+      {
+        "split": "holdout",
+        "case_key": "C1H12",
+        "record_id": "07_ec_jrc_data_catalogue::eda3460d-d695-5ee6-852a-614719267e9f",
+        "title": "Forest damage assessment after storm Johannes in central Sweden (2025-12-27)",
+        "pass1_c1": 1,
+        "pass2_c1": 2,
+        "final_reference_c1": 1,
+        "rationale": "Even under C1H12's event-based post-disaster damage scope, this SAR activation maps solely forest windthrow and windthrown timber volume for forest owners, completely omitting human settlements and built assets. Because timber windthrow is disjoint from settlement assets and unusable as an input to Sendai Target A mortality-risk assessment, it scores C1 = 1 under Rule 4 (wrong domain/asset)."
+      },
+      {
+        "split": "holdout",
+        "case_key": "C1H12",
+        "record_id": "07_ec_jrc_data_catalogue::900772ff-76eb-5525-b6b0-ca545b56f092",
+        "title": "Retrospective analysis, delineation and damage assessment of floods in Germany (",
+        "pass1_c1": 1,
+        "pass2_c1": 3,
+        "final_reference_c1": 3,
+        "rationale": "Rule 1's C1 = 1 cap applies when systematic monitoring or baseline mapping is requested, not to C1H12's event-based post-disaster damage need (single-event date and southern Germany AOI stay in C3-C6). The activation delivers observed post-event flood delineation and civil-protection damage/impact statistics, warranting C1 = 3 because per-asset physical damage grading is not explicitly confirmed."
+      }
+    ]
+  }
+}

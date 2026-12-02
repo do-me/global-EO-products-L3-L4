@@ -121,10 +121,11 @@ Full per-source API endpoints, processing-level rules, and attribution logic are
 │   ├── raw/                                          # 44 downloaded primary benchmark files (CEOS, UN, EC, USGEO, NASA)
 │   └── results/                                      # extracted_policy_products.csv, validation_matches.csv, validation_summary.csv, gap_analysis.csv
 │
-└── 06_semantic_hybrid_search/                        # Local hybrid dense + BM25 + reranker search engine, web UI & evaluation
+└── 06_semantic_hybrid_search/                        # Local hybrid dense + BM25 + reranker search engine, web UI, LLM grading & evaluation
     ├── README.md                                     # Quick-start, methodology, validation design & reproducible audits
     ├── eo_search_lib.py, 04_search_cli.py, 04_search_server.py & web/  # CLI + local FastAPI/Tailwind/MapLibre search UI
     ├── 01_..12_*.py                                  # Indexing, reranking, holdouts, single/multi & format ablations & 8 audits
+    ├── llm_grading/                                  # Optional Stage-5 local LLM thematic-fit (C1) grader, rubric, benchmark & offline tests
     └── artifacts/                                    # Frozen SHA-256 manifests, benchmark JSONs, results & audit outputs
 ```
 
@@ -160,6 +161,8 @@ python3 -m http.server 8080 -d dist
 uv run 06_semantic_hybrid_search/04_search_server.py --port 8080 --open
 # Optional local index rebuild (auto-selects MLX / CUDA / CPU):
 uv run 06_semantic_hybrid_search/05_index_full_catalogue.py   # or `--bm25-only` (~36 s, zero models)
+# Optional Stage-5 local LLM thematic-fit (C1) grading on Top-10 hybrid search hits (`--backend auto`):
+uv run 06_semantic_hybrid_search/llm_grading/01_grade_c1_cli.py --query "Global 30m annual inland surface water occurrence" --geo global
 
 # 7. Regenerate cryptographic MANIFEST.json and SHA256SUMS.txt:
 uv run build_manifest.py

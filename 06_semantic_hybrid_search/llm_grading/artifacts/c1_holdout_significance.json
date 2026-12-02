@@ -1,0 +1,230 @@
+{
+  "split": "holdout",
+  "n_shortlists": 16,
+  "n_cards": 160,
+  "n_bootstrap": 10000,
+  "seed": 2026,
+  "note": "Paired cluster bootstrap (resampling complete 10-card shortlist clusters with replacement) and two-sided paired permutation tests, with step-down Holm-Bonferroni adjustment across the 5 metrics within each comparison. Pooled QWK is bootstrapped directly on pooled confusion matrices across resampled shortlist clusters. H0 PairAcc evaluates true retrieval rank order (0.6702), not binarized grades.",
+  "comparisons": {
+    "oMLX_Pass1_Pass2_vs_H0_SearchOrder": {
+      "system_a": "Inkling2Mini_oMLX_Pass1_Pass2",
+      "system_b": "H0_Search_Order_Baseline",
+      "metrics": {
+        "pooled_qwk": {
+          "qwk_a": 0.8538,
+          "qwk_b": 0.1083,
+          "delta": 0.7455,
+          "ci95_lo": 0.5271,
+          "ci95_hi": 0.876,
+          "p_value": 0.0006,
+          "p_holm": 0.0024
+        },
+        "winner_in_gold_best": {
+          "delta": 0.3125,
+          "ci95_lo": 0.125,
+          "ci95_hi": 0.5625,
+          "p_value": 0.0619,
+          "wins": 5,
+          "ties": 11,
+          "losses": 0,
+          "p_holm": 0.063
+        },
+        "regret": {
+          "delta": -0.625,
+          "ci95_lo": -1.125,
+          "ci95_hi": -0.1875,
+          "p_value": 0.0315,
+          "wins": 0,
+          "ties": 10,
+          "losses": 6,
+          "p_holm": 0.063
+        },
+        "ndcg3": {
+          "delta": 0.2801,
+          "ci95_lo": 0.1411,
+          "ci95_hi": 0.4353,
+          "p_value": 0.0044,
+          "wins": 9,
+          "ties": 6,
+          "losses": 1,
+          "p_holm": 0.0132
+        },
+        "pair_acc": {
+          "delta": 0.2436,
+          "ci95_lo": 0.137,
+          "ci95_hi": 0.3604,
+          "p_value": 0.0004,
+          "wins": 12,
+          "ties": 3,
+          "losses": 1,
+          "p_holm": 0.002
+        }
+      }
+    },
+    "GGUF_Pass1_Pass2_vs_H0_SearchOrder": {
+      "system_a": "Inkling2Mini_GGUF_Pass1_Pass2",
+      "system_b": "H0_Search_Order_Baseline",
+      "metrics": {
+        "pooled_qwk": {
+          "qwk_a": 0.8421,
+          "qwk_b": 0.1083,
+          "delta": 0.7338,
+          "ci95_lo": 0.5086,
+          "ci95_hi": 0.8716,
+          "p_value": 0.0008,
+          "p_holm": 0.004
+        },
+        "winner_in_gold_best": {
+          "delta": 0.375,
+          "ci95_lo": 0.125,
+          "ci95_hi": 0.625,
+          "p_value": 0.0315,
+          "wins": 6,
+          "ties": 10,
+          "losses": 0,
+          "p_holm": 0.063
+        },
+        "regret": {
+          "delta": -0.6875,
+          "ci95_lo": -1.1875,
+          "ci95_hi": -0.25,
+          "p_value": 0.0315,
+          "wins": 0,
+          "ties": 10,
+          "losses": 6,
+          "p_holm": 0.063
+        },
+        "ndcg3": {
+          "delta": 0.3116,
+          "ci95_lo": 0.1527,
+          "ci95_hi": 0.4837,
+          "p_value": 0.0044,
+          "wins": 9,
+          "ties": 5,
+          "losses": 2,
+          "p_holm": 0.0132
+        },
+        "pair_acc": {
+          "delta": 0.2171,
+          "ci95_lo": 0.1046,
+          "ci95_hi": 0.3387,
+          "p_value": 0.0018,
+          "wins": 12,
+          "ties": 2,
+          "losses": 2,
+          "p_holm": 0.0072
+        }
+      }
+    },
+    "oMLX_Pass1_Pass2_vs_GGUF_Pass1_Pass2": {
+      "system_a": "Inkling2Mini_oMLX_Pass1_Pass2",
+      "system_b": "Inkling2Mini_GGUF_Pass1_Pass2",
+      "metrics": {
+        "pooled_qwk": {
+          "qwk_a": 0.8538,
+          "qwk_b": 0.8421,
+          "delta": 0.0117,
+          "ci95_lo": -0.0333,
+          "ci95_hi": 0.0605,
+          "p_value": 0.6025,
+          "p_holm": 1.0
+        },
+        "winner_in_gold_best": {
+          "delta": -0.0625,
+          "ci95_lo": -0.1875,
+          "ci95_hi": 0.0,
+          "p_value": 1.0,
+          "wins": 0,
+          "ties": 15,
+          "losses": 1,
+          "p_holm": 1.0
+        },
+        "regret": {
+          "delta": 0.0625,
+          "ci95_lo": 0.0,
+          "ci95_hi": 0.1875,
+          "p_value": 1.0,
+          "wins": 1,
+          "ties": 15,
+          "losses": 0,
+          "p_holm": 1.0
+        },
+        "ndcg3": {
+          "delta": -0.0316,
+          "ci95_lo": -0.0958,
+          "ci95_hi": 0.007,
+          "p_value": 0.5046,
+          "wins": 2,
+          "ties": 12,
+          "losses": 2,
+          "p_holm": 1.0
+        },
+        "pair_acc": {
+          "delta": 0.0264,
+          "ci95_lo": -0.0067,
+          "ci95_hi": 0.0605,
+          "p_value": 0.163,
+          "wins": 7,
+          "ties": 6,
+          "losses": 3,
+          "p_holm": 0.815
+        }
+      }
+    },
+    "oMLX_Pass1_Pass2_vs_oMLX_Pass1": {
+      "system_a": "Inkling2Mini_oMLX_Pass1_Pass2",
+      "system_b": "Inkling2Mini_oMLX_Pass1",
+      "metrics": {
+        "pooled_qwk": {
+          "qwk_a": 0.8538,
+          "qwk_b": 0.8342,
+          "delta": 0.0196,
+          "ci95_lo": -0.011,
+          "ci95_hi": 0.0484,
+          "p_value": 0.2696,
+          "p_holm": 1.0
+        },
+        "winner_in_gold_best": {
+          "delta": 0.0,
+          "ci95_lo": 0.0,
+          "ci95_hi": 0.0,
+          "p_value": 1.0,
+          "wins": 0,
+          "ties": 16,
+          "losses": 0,
+          "p_holm": 1.0
+        },
+        "regret": {
+          "delta": 0.0,
+          "ci95_lo": 0.0,
+          "ci95_hi": 0.0,
+          "p_value": 1.0,
+          "wins": 0,
+          "ties": 16,
+          "losses": 0,
+          "p_holm": 1.0
+        },
+        "ndcg3": {
+          "delta": 0.0147,
+          "ci95_lo": 0.0,
+          "ci95_hi": 0.044,
+          "p_value": 1.0,
+          "wins": 1,
+          "ties": 15,
+          "losses": 0,
+          "p_holm": 1.0
+        },
+        "pair_acc": {
+          "delta": 0.0399,
+          "ci95_lo": 0.003,
+          "ci95_hi": 0.1003,
+          "p_value": 0.1247,
+          "wins": 4,
+          "ties": 11,
+          "losses": 1,
+          "p_holm": 0.6235
+        }
+      }
+    }
+  }
+}

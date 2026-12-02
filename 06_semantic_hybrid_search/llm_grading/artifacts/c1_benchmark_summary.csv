@@ -1,0 +1,8 @@
+split,system,backend,model,pass2_calibration,n_shortlists,n_cards,pooled_qwk,mean_shortlist_qwk,exact_acc,within1_acc,mae,bias,c1_ge3_f1,c1_ge2_f1,winner_best_at1,mean_regret_at1,shortlist_ndcg3,pairwise_concordance,valid_json_rate,quote_strict_rate,quote_norm_rate
+dev,H0_Search_Order_Baseline,none,deterministic,False,16,160,0.0448,0.0591,0.3875,0.5875,1.2625,-0.9625,0.175,0.1913,0.5625,0.8125,0.7004,0.6255,1.0,0.0,0.0
+dev,Inkling2Mini_oMLX_Pass1_Pass2,omlx,mlx-community/Inkling-2-Mini-oQ4e-mtp,True,16,160,0.8698,0.785,0.8,0.9688,0.2437,0.1313,0.8955,0.9065,0.8125,0.3125,0.8955,0.9143,1.0,0.9938,0.9938
+holdout,H0_Search_Order_Baseline,none,deterministic,False,16,160,0.1083,0.1028,0.5125,0.775,0.8875,-0.5375,0.25,0.1957,0.5625,0.75,0.633,0.6702,1.0,0.0,0.0
+holdout,Inkling2Mini_GGUF_Pass1,llama_server,unsloth/Inkling-2-Mini-GGUF (UD-Q4_K_M),False,16,160,0.829,0.6614,0.7312,0.975,0.3063,0.1437,0.8378,0.8554,0.9375,0.0625,0.9401,0.8585,1.0,0.9938,1.0
+holdout,Inkling2Mini_GGUF_Pass1_Pass2,llama_server,unsloth/Inkling-2-Mini-GGUF (UD-Q4_K_M),True,16,160,0.8421,0.706,0.725,0.9812,0.3,0.1125,0.8333,0.8554,0.9375,0.0625,0.9446,0.8874,1.0,0.9938,1.0
+holdout,Inkling2Mini_oMLX_Pass1,omlx,mlx-community/Inkling-2-Mini-oQ4e-mtp,False,16,160,0.8342,0.6724,0.7562,0.95,0.2938,0.1437,0.8378,0.8554,0.875,0.125,0.8983,0.8739,1.0,1.0,1.0
+holdout,Inkling2Mini_oMLX_Pass1_Pass2,omlx,mlx-community/Inkling-2-Mini-oQ4e-mtp,True,16,160,0.8538,0.7313,0.7562,0.9688,0.275,0.1125,0.8533,0.8659,0.875,0.125,0.913,0.9138,1.0,1.0,1.0

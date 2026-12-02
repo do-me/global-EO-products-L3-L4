@@ -1,0 +1,43 @@
+name: C1 LLM Grading Offline Tests & Lock Verification
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "06_semantic_hybrid_search/llm_grading/**"
+      - ".github/workflows/c1-grading-tests.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "06_semantic_hybrid_search/llm_grading/**"
+      - ".github/workflows/c1-grading-tests.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Offline Tests & SHA-256 Locks (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup uv
+        uses: astral-sh/setup-uv@v10.4.0
+        with:
+          enable-cache: true
+
+      - name: Run offline unit & mock-server integration tests
+        run: uv run 06_semantic_hybrid_search/llm_grading/test_c1_grading.py
+
+      - name: Verify dataset, code & prompt SHA-256 locks
+        run: uv run 06_semantic_hybrid_search/llm_grading/02_eval_c1_benchmark.py --verify-locks-only
+
+      - name: Verify deterministic H0 retrieval-order baseline
+        run: uv run 06_semantic_hybrid_search/llm_grading/02_eval_c1_benchmark.py --baseline-only --split both

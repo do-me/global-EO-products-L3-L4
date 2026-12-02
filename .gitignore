@@ -24,3 +24,8 @@ test-results/
 06_semantic_hybrid_search/artifacts/subset_embeddings_bf16.npz
 06_semantic_hybrid_search/artifacts/subset_catalogue.parquet
 06_semantic_hybrid_search/artifacts/archive_v1_v2/
+
+# Local-only LLM grading run outputs & scratch caches
+06_semantic_hybrid_search/llm_grading/runs/
+06_semantic_hybrid_search/llm_grading/models/
+.venv_*/

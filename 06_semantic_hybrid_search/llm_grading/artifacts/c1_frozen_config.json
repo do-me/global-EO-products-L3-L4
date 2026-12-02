@@ -1,0 +1,57 @@
+{
+  "protocol_version": "c1-llm-grading-v1.0",
+  "rubric_version": "C1_RUBRIC_SPEC_v1",
+  "frozen_at_utc": "2026-12-02T18:51:59Z",
+  "hash_normalization": "UTF-8 LF-normalized (CRLF -> LF) SHA-256 for cross-OS Linux/macOS/Windows verification",
+  "benchmark_provenance": "320-card (16 Dev + 16 Holdout shortlists) silver reference benchmark annotated via 3-pass blind AI-assisted protocol with adversarial Pass 3 adjudication. Independent human expert validation is external/pending.",
+  "locked_code_sha256": {
+    "C1_RUBRIC_SPEC.md": "5f0c43eebda3097e86c2f2a1b6f881551ad89b9b34c38b1229c25131e2c810aa",
+    "c1_prompts.py": "676943eb96547bfd0b903f9e204214df4dc4bdfc32d9cc08d809913d9c67653b",
+    "c1_metrics.py": "52e7a8606e99938cee13c3a3d5199559d2af78aaad8dc7942235168688c9369f",
+    "c1_backends.py": "133ddfcc7fcb9ddbdf26c22aad07d47c72187e4e2295f4d79666bc2008d16a84",
+    "01_grade_c1_cli.py": "c97ce65debb3849398fbee9a64cb707c66fc09c29ce513e8e42f82bfbc3a2e93",
+    "02_eval_c1_benchmark.py": "785960356c30dd18d7f3fbbdf5d623f6468ae1be7227aec1c45a469101a14eb0"
+  },
+  "locked_prompt_sha256": {
+    "pass1_policy_scorecard": "e5d809b6dbe225a6fa0ab4aaeabd95606d0bf6053f23b5e459aafcf72dfe82fa",
+    "pass2_policy_calibrator": "55e49759499179500b70ddb7945d961681f22354c932069cdba6694e0ad9aea4",
+    "pass1_general_scorecard": "0de624d80a8bcccb11d12a02b64e0aeb3948fb6152778c829eb83d6f5af4e102",
+    "pass2_general_calibrator": "820a3ade8fb54d1b0641bae398b9e2521747840bd0af3c3babca7717957ad438"
+  },
+  "pinned_models": {
+    "omlx": {
+      "repo_id": "mlx-community/Inkling-2-Mini-oQ4e-mtp",
+      "revision": "3eea042751cd296b7266628a8342c1749242e1fe",
+      "alias": "Inkling-2-Mini-oQ4e-mtp",
+      "license": "Apache-2.0"
+    },
+    "gguf": {
+      "repo_id": "unsloth/Inkling-2-Mini-GGUF",
+      "revision": "8078d149286eec7193795413b9e0643da6d11fa1",
+      "filename": "Mainline_Support/Inkling-2-Mini-UD-Q4_K_M.gguf_file",
+      "model_id": "Inkling-2-Mini-UD-Q4_K_M",
+      "license": "Apache-2.0"
+    }
+  },
+  "pinned_runtimes": {
+    "omlx": {
+      "repo": "https://github.com/jundot/omlx.git",
+      "commit": "ac2a1bee077894f2908f327545635dd6b079a68d",
+      "version_note": "0.8.5.dev1",
+      "python": "3.12"
+    }
+  },
+  "decoding_and_retry_policy": {
+    "pass1_initial_max_tokens": 1536,
+    "pass1_max_tokens_cap": 6144,
+    "pass2_initial_max_tokens": 2048,
+    "pass2_max_tokens_cap": 8192,
+    "max_retries": 2,
+    "attempt0_temp": 0.0,
+    "retry1_temp": 0.0,
+    "retry2_temp": 0.2,
+    "retry2_seed": 2026,
+    "reasoning_effort": "minimal (local backends; omitted on --external-url unless explicitly opted in)",
+    "ontology_guard": "product_ontology_class == 'non_eo_contextual' -> C1 = 1 (production safety guardrail; 0/320 benchmark triggers)"
+  }
+}

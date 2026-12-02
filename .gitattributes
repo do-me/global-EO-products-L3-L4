@@ -1,0 +1,3 @@
+# Enforce consistent LF line endings for SHA-256-locked LLM grading files and CI workflows across Linux/macOS/Windows
+06_semantic_hybrid_search/llm_grading/** text eol=lf
+.github/workflows/*.yml text eol=lf

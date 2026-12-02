@@ -125,6 +125,9 @@ Rescores the Top-50 (or Top-25) collapsed family representatives using concise `
 - **`Jina Reranker v3.5`** (`jinaai/jina-reranker-v3.5-mlx` on Apple Silicon; `jinaai/jina-reranker-v3.5` on CUDA/CPU; `CC BY-NC 4.0`): listwise cross-attention reranker (`max_doc_length=420`), blended with Stage-1 RRF ranks via $S(d) = \frac{0.4}{30 + r_{\text{S1}}(d)} + \frac{1.0}{30 + r_{\text{S2}}(d)}$ (or pure reranker order for the fast Top-25 preset).
 - **`Qwen3-Reranker-0.6B`** (`Qwen/Qwen3-Reranker-0.6B`; `Apache-2.0`): instruction-aware pairwise reranker scored via raw `yes`/`no` log-odds margin (`logit("yes") - logit("no")`) with deterministic stable sorting and the same RRF blend.
 
+### Stage 5 — Optional Local LLM Thematic-Fit Grading (`llm_grading/`)
+For policy-compliance screening and high-precision Top-10 vetting, [`llm_grading/`](llm_grading/README.md) adds an optional, self-contained **1–4 thematic-fit (`C1`) grading and listwise calibration layer** on top of Hybrid Search Top-10 candidates using local `Apache-2.0` **`Inkling-2-Mini`** (`--backend auto`: CUDA `llama-server` / Apple Silicon `oMLX` / CPU `llama-server` / `--external-url`). It keeps all `v4.3` retrieval scripts and `frozen_v4_config.json` SHA-256 locks untouched; see [`llm_grading/README.md`](llm_grading/README.md) for quickstart commands, rubric rules, RAM-aware backend details, and locked benchmark results.
+
 ---
 
 ## 3. Validation Protocol & Benchmark Construction (`v4.3-standalone`)
@@ -295,5 +298,6 @@ uv run 06_semantic_hybrid_search/12_eval_single_vs_multi_and_formats.py
 ├── 10_run_blind_holdouts.py           # v4.3-standalone 3-suite evaluation (locked JSONs + cold-cache snapshots) & Holm-Bonferroni significance
 ├── 11_reproducible_audits.py          # 8 reproducible verification audits (incl. alignment, hard-limits, scope, grouping & MLX/PyTorch parity)
 ├── 12_eval_single_vs_multi_and_formats.py  # Single/multi-family stratification, Holdout B dual-variable decomposition & 5-format ablation
+├── llm_grading/                       # Optional Stage-5 local LLM thematic-fit (C1) grader, rubric, locked benchmark & offline tests
 └── artifacts/                         # Frozen SHA-256 locks, benchmark JSONs, CSV results & audit outputs
 ```
