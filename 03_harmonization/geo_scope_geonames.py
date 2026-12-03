@@ -11,6 +11,26 @@ Design guarantees:
      and uses abbreviation-safe sentence splitting so global products mentioning agencies or
      exclusions (e.g., JAXA/Japan, USGS/U.S., Météo-France, excluding Antarctica) are never
      falsely downgraded.
+
+Why `geonamescache` + `pycountry` instead of raw `geonames.org` `allCountries` dumps:
+  Empirical evaluation of the full `geonames.org` place dump (`13.48M` rows, `250` polities,
+  `20,477` unambiguous Latin `alternatenames` of length >= 6) across all `39,472` canonical EO
+  catalogue records showed negative net value compared with this lightweight offline module:
+  - Multilingual `alternatenames` caused a `>95%` false-positive rate on English EO metadata
+    (e.g., `Island` -> `IS` on `573` ice/island rows, `Norfolk` -> `NF` on `159` port cruises,
+    `Maurice` -> `MU` on `146` *R/V Maurice Ewing* records, `Columbia` -> `CO` on `95` rows,
+    `Suomi` -> `FI` on `72` global *Suomi-NPP* products, `MISR` -> `EG` on `84` NASA MISR rows).
+  - Subnational `ADM1` matching yielded `80%` false positives on global titles due to university
+    affiliations (e.g., University of Maryland, University of Idaho, Oregon State University).
+  - Even a hand-curated static `geonames.org` polity + safe European endonym table changed only
+    `21 / 39,472` (`0.053%`) rows (`9` `geographic_coverage_class` changes = `0.023%`, with
+    `0/23` gains on English-abstract `35_cnes_geodes_stac`), while still introducing a false
+    positive (`Sierra de Francia, Spain` -> `ES; FR`).
+  - Point-density `Q01-Q99` bounding boxes derived from all `13.48M` features degraded geometric
+    cross-checking (`0` geo-class gains vs. antimeridian wrap disablement for `FJ`/`KI` and
+    `4` true-positive rejections where sparse outliers like Hawaii/Pacific reefs or southern
+    Morocco were trimmed). If geometric bboxes are upgraded in a future major harvest, prefer
+    antimeridian-safe polygon envelopes (e.g., Natural Earth) over point-density quantiles.
 """
 
 from __future__ import annotations

@@ -1,10 +1,10 @@
 {
   "catalogue_title": "Global Harmonized L3/L4 Earth Observation Product Catalogue",
-  "generated_at_utc": "2026-12-03T06:42:57Z",
+  "generated_at_utc": "2026-12-03T08:42:29Z",
   "total_raw_sources": 35,
   "total_raw_records_retrieved": 52612,
   "total_files_hashed": 365,
-  "total_bytes": 1210984165,
+  "total_bytes": 1210985907,
   "sources": [
     {
       "source_id": "01_copernicus_cmems",
@@ -2187,8 +2187,8 @@
     {
       "path": "03_harmonization/geo_scope_geonames.py",
       "stage": "03_harmonization",
-      "bytes": 19820,
-      "sha256": "c20b1237c1578e311d54de01e7804938b7910476de2aef30eb11d4e9932b94e6"
+      "bytes": 21562,
+      "sha256": "cd330ff3ed01c30e6a9672fcc397dd84eef2130116fb97e0805e0cb0690792e3"
     },
     {
       "path": "03_harmonization/harmonize_catalogue.py",
