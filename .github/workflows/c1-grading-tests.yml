@@ -32,6 +32,7 @@ jobs:
         uses: astral-sh/setup-uv@v10.4.0
         with:
           enable-cache: true
+          cache-dependency-glob: "06_semantic_hybrid_search/llm_grading/*.py"
 
       - name: Run offline unit & mock-server integration tests
         run: uv run 06_semantic_hybrid_search/llm_grading/test_c1_grading.py

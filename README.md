@@ -5,7 +5,7 @@ A fully reproducible, deterministic **global Level-3 and Level-4 Earth Observati
 - **Interactive catalogue viewer:** [do-me.github.io/global-EO-products-L3-L4](https://do-me.github.io/global-EO-products-L3-L4/)
 - **In-browser Advanced Search (EO BM25 + 512-d EmbeddingGemma 2 + optional Qwen3-0.6B):** [do-me.github.io/global-EO-products-L3-L4/search/](https://do-me.github.io/global-EO-products-L3-L4/search/)
 - **Source registry & ontology:** [`docs/SOURCES.md`](docs/SOURCES.md)
-- **Local Python hybrid search quickstart:** [`06_semantic_hybrid_search/`](06_semantic_hybrid_search#1-quick-start-uv-run)
+- **Local Python hybrid search quickstart:** [`06_semantic_hybrid_search/README.md`](06_semantic_hybrid_search/README.md#1-quick-start-uv-run)
 
 <img width="1963" height="1522" alt="image" src="https://github.com/user-attachments/assets/dfc5aad0-a119-403d-8ce8-e812c3de87e8" />
 
@@ -83,7 +83,7 @@ Full per-source API endpoints, processing-level rules, and attribution logic are
 │   ├── search/index.html, vite.config.js & package.json  # Client-side EO BM25 + Transformers.js v4 (WebGPU/WASM) UI
 │   ├── src/                                          # search-core.js, search.worker.js, exporters.js, main.js
 │   └── tests/engine.test.mjs                         # Automated BM25, 512-d int8, Hard-Limits & collapse tests
-├── .github/workflows/pages.yml                       # CI: `pnpm` build + release-index export + tests + Pages deploy
+├── .github/workflows/                                # CI: Pages build/deploy (`pages.yml`), GeoNames & C1 offline tests
 │
 ├── 01_raw/                                           # Native API harvests (mine.py, README.md, last_access.txt, data/)
 │   ├── 01_copernicus_cmems/ .. 29_awesome_gee_community/

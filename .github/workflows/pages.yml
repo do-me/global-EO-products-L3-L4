@@ -53,6 +53,7 @@ jobs:
         uses: astral-sh/setup-uv@v10.4.0
         with:
           enable-cache: true
+          cache-dependency-glob: "06_semantic_hybrid_search/export_browser_index.py"
 
       - name: Install frontend dependencies
         run: pnpm --dir web_search install --frozen-lockfile

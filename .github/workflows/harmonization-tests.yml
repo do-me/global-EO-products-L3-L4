@@ -34,6 +34,7 @@ jobs:
         uses: astral-sh/setup-uv@v10.4.0
         with:
           enable-cache: true
+          cache-dependency-glob: "03_harmonization/*geo_scope_geonames.py"
 
       - name: Run GeoNames country-scope unit tests
         run: uv run 03_harmonization/test_geo_scope_geonames.py
