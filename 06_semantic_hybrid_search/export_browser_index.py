@@ -12,7 +12,7 @@
 06_semantic_hybrid_search/export_browser_index.py
 =================================================
 Exports compact, CORS-free, static-hostable browser search artifacts from the
-authoritative catalogue Parquet + `v4.3.0-indexes` (`full_bm25.duckdb` and
+authoritative catalogue Parquet + `v4.3.1-indexes` (`full_bm25.duckdb` and
 `full_embeddings_bf16.npz`, auto-downloaded from GitHub Releases if absent):
 
   1. `bm25_index.bin.gz`   (~4 MB)  Lossless 3-field DuckDB FTS inverted index

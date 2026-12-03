@@ -761,6 +761,80 @@ def main() -> None:
     else:
         issues_found.append("Check W failed: US GHG Center, FAO Geospatial CKAN, CNES GEODES, or DataCite benchmark invariant check")
 
+    # Check X: CEMS Risk & Recovery Mapping (EMSN) Pool Hygiene & GeoNames Country-Scope Invariants
+    emsn_jrc = df_all[
+        (df_all["source_catalogue"] == "07_ec_jrc_data_catalogue")
+        & (
+            df_all["title"].fillna("") + " " + df_all["description"].fillna("") + " " + df_all["keywords"].fillna("")
+        ).str.contains(r"\bemsn\d*\b|risk and recovery mapping", case=False, regex=True)
+    ]
+    emsn_leaked = int((emsn_jrc["provider_pool"] != "copernicus_services").sum())
+    emsn_non_cems = int((emsn_jrc["copernicus_service"] != "CEMS").sum())
+
+    allowed_geo_cls = {"global", "quasi_global", "hemispheric_or_pantropical", "europe_regional", "regional_or_local"}
+    allowed_gn_cls = {"country_or_subnational", "multi_country_regional", "not_country_restricted"}
+    geo_enum_ok = set(df_canon["geographic_coverage_class"].dropna().unique()) <= allowed_geo_cls
+    gn_enum_ok = set(df_canon["geonames_scope_class"].dropna().unique()) <= allowed_gn_cls
+    gn_cols_ok = {"geonames_scope_class", "geonames_countries_iso2", "geonames_match_source"} <= set(df_canon.columns)
+
+    obat_vida_slices = df_canon[
+        df_canon["title"].fillna("").str.contains(r"GHS-OBAT.*\([A-Z]{3}\)|Google-Microsoft.*Open Buildings.*combined by VIDA", case=False, regex=True)
+    ]
+    obat_vida_regional = int((obat_vida_slices["geographic_coverage_class"] == "regional_or_local").sum())
+    obat_major_leaks = int(
+        (
+            df_canon["title"].fillna("").str.contains(r"GHS-OBAT.*\((?:DEU|FRA|BRA|USA|IND|CHN|NGA|KEN|IDN|AUS)\)", case=False, regex=True)
+            & (df_canon["geographic_coverage_class"] == "global")
+        ).sum()
+    )
+    cmems_ibi_narrowed = int(
+        (
+            (df_canon["source_catalogue"] == "01_copernicus_cmems")
+            & df_canon["title"].fillna("").str.contains(r"Iberia|IBI", case=False, regex=True)
+            & (df_canon["geonames_scope_class"] == "country_or_subnational")
+        ).sum()
+    )
+    us_georgia_as_ge = int(
+        (
+            df_canon["bbox_west"].notna()
+            & (df_canon["bbox_west"] < -50.0)
+            & (df_canon["bbox_east"] < -50.0)
+            & (df_canon["geonames_countries_iso2"].fillna("") == "GE")
+        ).sum()
+    )
+    gn_regional_filled = int(df_canon["geographic_coverage_provenance"].fillna("").str.startswith("geonames_").sum())
+
+    x_ok = (
+        len(emsn_jrc) >= 180
+        and emsn_leaked == 0
+        and emsn_non_cems == 0
+        and gn_cols_ok
+        and geo_enum_ok
+        and gn_enum_ok
+        and len(obat_vida_slices) >= 240
+        and obat_vida_regional / max(1, len(obat_vida_slices)) >= 0.93
+        and obat_major_leaks == 0
+        and cmems_ibi_narrowed == 0
+        and us_georgia_as_ge == 0
+        and gn_regional_filled >= 2000
+    )
+    if x_ok:
+        checks_passed += 1
+        benchmarks.append(
+            (
+                "CEMS EMSN Pool Hygiene & GeoNames Country-Scope Invariants",
+                "PASS",
+                f"emsn_cems={len(emsn_jrc)}/{len(emsn_jrc)}, obat_vida_reg={obat_vida_regional}/{len(obat_vida_slices)}, major_leaks={obat_major_leaks}, ibi_narrowed={cmems_ibi_narrowed}, us_ga_ge={us_georgia_as_ge}, gn_refined={gn_regional_filled}",
+            )
+        )
+    else:
+        issues_found.append(
+            f"Check X failed: emsn={len(emsn_jrc)} (leaked={emsn_leaked}, non_cems={emsn_non_cems}), "
+            f"gn_cols={gn_cols_ok}, geo_enum={geo_enum_ok}, gn_enum={gn_enum_ok}, "
+            f"obat_vida={obat_vida_regional}/{len(obat_vida_slices)} (major_leaks={obat_major_leaks}), "
+            f"ibi_narrowed={cmems_ibi_narrowed}, us_ga_ge={us_georgia_as_ge}, gn_refined={gn_regional_filled}"
+        )
+
     print("=" * 92)
     print(f"VERIFICATION REPORT ({checks_passed} core test suites passed, {len(issues_found)} issues)")
     print(f"Max single file size in repo: {max_file_mb:.2f} MB ({max_file_path})")

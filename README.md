@@ -31,11 +31,11 @@ Keep three properties in mind when working with these tables:
 | **Raw records parsed** | **50,263** | Parsed across `34` product catalogues (`52,612` total retrieved across all `35` `last_access.txt` endpoints) |
 | **Prepared L3/L4 records (`02_preparation/`)** | **40,116** | Excludes `4,652` logged L0–L2/aerial/in-situ records (`2,624` L0–L2/aerial + `2,028` in-situ), `4,694` pre-excluded non-EO records, and `801` within-source duplicates |
 | **Canonical catalogue records (`03_harmonization/`)** | **39,472** | `33,248` strict EO + `6,224` flagged sensitivity/hybrid/reference (`611` mirror groups collapsing `644` duplicates); plus `60` explicit sub-product variant rows |
-| — `copernicus_services` | **3,792** | `CMEMS`, `CLMS`, `C3S`, `CAMS`, `CEMS` (incl. `GHSL`, `GFM`, `GloFAS`, `EFAS`, `EDO/GDO`, `EFFIS/GWIS`), and `COP_DEM` |
-| — `eu_non_copernicus` | **5,066** | `2,898` EU-27 national/EC agencies (JRC, EEA, EMODnet, DLR, CNES GEODES/Theia, VITO, OpenGeoHub), `1,760` European space/met IGOs (ESA, EUMETSAT/SAFs, ECMWF DestinE), `408` Copernicus Associated States (UK, NO, IS under Reg. (EU) 2021/696) |
+| — `copernicus_services` | **3,831** | `CMEMS`, `CLMS`, `C3S`, `CAMS`, `CEMS` (incl. `GHSL`, `GFM`, `GloFAS`, `EFAS`, `EDO/GDO`, `EFFIS/GWIS`, Rapid Mapping & Risk and Recovery `EMSR`/`EMSN`), and `COP_DEM` |
+| — `eu_non_copernicus` | **5,027** | `2,859` EU-27 national/EC agencies (JRC, EEA, EMODnet, DLR, CNES GEODES/Theia, VITO, OpenGeoHub), `1,760` European space/met IGOs (ESA, EUMETSAT/SAFs, ECMWF DestinE), `408` Copernicus Associated States (UK, NO, IS under Reg. (EU) 2021/696) |
 | — `non_eu` | **30,614** | `28,267` third-country agencies & consortia (NASA, NOAA, USGS, U.S. GHG Center, JAXA, NRCan, GA DEA, DE Africa/Pacific, INPE, WRI, Esri), `2,322` UN/international bodies (FAO GISMGR & Geospatial CKAN, UNEP-WCMC, WMO, GEO BON), `25` Swiss institutions (`european_esa_non_copernicus_state`) |
-| **Documented Sentinel input (canonical)** | **2,280** | `673` Copernicus Services, `592` EU non-Copernicus, `1,015` non-EU (`1,607` outside Copernicus); separates `confirmed_input_mission` / `retrospective_or_mixed_epoch_series` from `explicit_non_sentinel`, target-grid references (`HLSL30`), and `unassessed_no_platform_metadata` |
-| **Internal QA (`04_validation_and_review/`)** | **PASS** | `25` structural/ontology suites, `26` QA assertions, `77/77` checked EU policy families, `40/40` GCOS ECV groups, `79/79` curated product & holdout checks |
+| **Documented Sentinel input (canonical)** | **2,280** | `674` Copernicus Services, `591` EU non-Copernicus, `1,015` non-EU (`1,606` outside Copernicus); separates `confirmed_input_mission` / `retrospective_or_mixed_epoch_series` from `explicit_non_sentinel`, target-grid references (`HLSL30`), and `unassessed_no_platform_metadata` |
+| **Internal QA (`04_validation_and_review/`)** | **PASS** | `26` structural/ontology suites (incl. CEMS `EMSN` pool hygiene & GeoNames country-scope invariants), `26` QA assertions, `77/77` checked EU policy families, `40/40` GCOS ECV groups, `79/79` curated product & holdout checks |
 | **External policy validation (`05_external_policy_validation/`)** | **90.4% strict / 96.1% broad** | `208/230` (`90.4%` exact/compatible) and `221/230` (`96.1%` incl. related) across `8` strictly independent international & U.S. policy benchmarks (`313/335 = 93.4%` strict / `326/335 = 97.3%` broad across all `10` tracks; `1,442/1,739 = 82.9%` strict / `1,526/1,739 = 87.8%` broad USGEO EOA 2023 KPSO-weighted) |
 
 Every canonical record carries both `provider_pool` and `provider_jurisdiction_tier` so analysts can compare counts across EU-27, Copernicus-associated, and ESA boundaries. Full column-level completeness is reported in [`03_harmonization/schema_completeness_report.csv`](03_harmonization/schema_completeness_report.csv), pool and Sentinel breakdowns in [`03_harmonization/provider_pool_and_sentinel_summary.csv`](03_harmonization/provider_pool_and_sentinel_summary.csv), and per-source filtering counts in [`02_preparation/exclusion_audit_summary.csv`](02_preparation/exclusion_audit_summary.csv).
@@ -100,13 +100,13 @@ Full per-source API endpoints, processing-level rules, and attribution logic are
 │   ├── data/                                         # Per-source .parquet/.jsonl + excluded_records_log.parquet
 │   └── reference_taxonomies/                         # WMO OSCAR/Space variables & satellites tables
 │
-├── 03_harmonization/                                 # Unified L3/L4 schema, ontology & institutional attribution
-│   ├── harmonize_catalogue.py, verify_catalogue.py & README.md
+├── 03_harmonization/                                 # Unified L3/L4 schema, ontology, GeoNames scope & institutional attribution
+│   ├── harmonize_catalogue.py, geo_scope_geonames.py, test_geo_scope_geonames.py, verify_catalogue.py & README.md
 │   ├── provider_pool_and_sentinel_summary.csv
-│   ├── schema_completeness_report.csv                # Non-null & null counts across all 78 harmonized columns
+│   ├── schema_completeness_report.csv                # Non-null & null counts across all 81 harmonized columns
 │   └── data/
-│       ├── eo_l3_l4_all_catalogue_records.parquet    # 40,116 harmonized L3/L4 records (78 columns) + .jsonl parts
-│       ├── eo_l3_l4_canonical_products.parquet       # 39,472 canonical L3/L4 records (80 columns)
+│       ├── eo_l3_l4_all_catalogue_records.parquet    # 40,116 harmonized L3/L4 records (81 columns) + .jsonl parts
+│       ├── eo_l3_l4_canonical_products.parquet       # 39,472 canonical L3/L4 records (83 columns)
 │       └── eo_l3_l4_product_variants.parquet         # 60 explicit sub-product variant rows (19 columns)
 │
 ├── 04_validation_and_review/                         # Internal QA & domain verification suites
@@ -157,7 +157,7 @@ uv run 06_semantic_hybrid_search/export_browser_index.py --out-dir dist/data/sea
 pnpm --dir web_search test
 python3 -m http.server 8080 -d dist
 
-# 6. Launch the local Python search server (auto-downloads & SHA-256-verifies v4.3.0-indexes; or `--rebuild-index`):
+# 6. Launch the local Python search server (auto-downloads & SHA-256-verifies v4.3.1-indexes; or `--rebuild-index`):
 uv run 06_semantic_hybrid_search/04_search_server.py --port 8080 --open
 # Optional local index rebuild (auto-selects MLX / CUDA / CPU):
 uv run 06_semantic_hybrid_search/05_index_full_catalogue.py   # or `--bm25-only` (~36 s, zero models)
@@ -169,7 +169,7 @@ uv run build_manifest.py
 ```
 
 > [!IMPORTANT]
-> **Manual Harvesting vs. Automated Pages CI:** Upstream API harvesting is intentionally manual—external agency endpoints evolve, paginate differently, or experience transient outages, so no scheduled harvesting workflows run in this repository. Static site assembly and deployment run automatically in GitHub Actions ([`.github/workflows/pages.yml`](.github/workflows/pages.yml)) using `pnpm` and `uv`: CI builds `web_search/` + `docs/`, fetches the pinned `v4.3.0-indexes` release artifacts to export the compact 512-d browser search index (`dist/data/search/`, keeping `main` free of binary index blobs), runs `pnpm --dir web_search test`, and publishes the artifact via `actions/deploy-pages`. Whenever the catalogue Parquet tables are rebuilt locally, also run `uv run docs/build_viewer_data.py` so `docs/data/` stays synchronized.
+> **Manual Harvesting vs. Automated Pages CI:** Upstream API harvesting is intentionally manual—external agency endpoints evolve, paginate differently, or experience transient outages, so no scheduled harvesting workflows run in this repository. Static site assembly and deployment run automatically in GitHub Actions ([`.github/workflows/pages.yml`](.github/workflows/pages.yml)) using `pnpm` and `uv`: CI builds `web_search/` + `docs/`, fetches the pinned `v4.3.1-indexes` release artifacts to export the compact 512-d browser search index (`dist/data/search/`, keeping `main` free of binary index blobs), runs `pnpm --dir web_search test`, and publishes the artifact via `actions/deploy-pages`. Whenever the catalogue Parquet tables are rebuilt locally, also run `uv run docs/build_viewer_data.py` so `docs/data/` stays synchronized.
 
 ---
 

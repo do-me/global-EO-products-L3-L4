@@ -1,10 +1,10 @@
 {
   "catalogue_title": "Global Harmonized L3/L4 Earth Observation Product Catalogue",
-  "generated_at_utc": "2026-11-25T16:07:25Z",
+  "generated_at_utc": "2026-12-03T06:42:57Z",
   "total_raw_sources": 35,
   "total_raw_records_retrieved": 52612,
-  "total_files_hashed": 363,
-  "total_bytes": 1206208028,
+  "total_files_hashed": 365,
+  "total_bytes": 1210984165,
   "sources": [
     {
       "source_id": "01_copernicus_cmems",
@@ -2091,86 +2091,86 @@
     {
       "path": "03_harmonization/README.md",
       "stage": "03_harmonization",
-      "bytes": 14534,
-      "sha256": "78b7e8b524b1a6a64911fc501edb0cfe1811fdf1b0581f5d88c4497d5102befe"
+      "bytes": 15351,
+      "sha256": "4ab05563a7e94af44aa3cf1772d99f8cf8eaceded3bf8eec4b930ff8df829562"
     },
     {
       "path": "03_harmonization/data/eo_l3_l4_all_catalogue_records.parquet",
       "stage": "03_harmonization",
-      "bytes": 26748775,
-      "sha256": "d97597d9f49fb32547c59044f1ee66d3d26e7268631953462df1ff955082f40b"
+      "bytes": 26771051,
+      "sha256": "996abf02eabbbbcfc6e03fa1dea3ed2898eb8e30d0542e3efce2403981ea9d4e"
     },
     {
       "path": "03_harmonization/data/eo_l3_l4_all_catalogue_records_part01.jsonl",
       "stage": "03_harmonization",
-      "bytes": 19165677,
-      "sha256": "aa6718ad99e054af7300013fff4d99e298b8d9d9bae50f65ccdf1081de4fae36"
+      "bytes": 19626937,
+      "sha256": "61a663255e1c98b61e9de9d196ae8c70a391c473023dc4a7c9c286e61d6503a8"
     },
     {
       "path": "03_harmonization/data/eo_l3_l4_all_catalogue_records_part02.jsonl",
       "stage": "03_harmonization",
-      "bytes": 20879278,
-      "sha256": "929917582b3df3bdf273d9c6e9277d2f52d6e11f67dc598c66a994c234f71da6"
+      "bytes": 21338279,
+      "sha256": "c80ed9e708d0d34b5ec8735d75709f1789aa18ddffb072ff52a57a017dbec35b"
     },
     {
       "path": "03_harmonization/data/eo_l3_l4_all_catalogue_records_part03.jsonl",
       "stage": "03_harmonization",
-      "bytes": 26981389,
-      "sha256": "67ec07dc42d58c2d5ae113cb7642e95b18fc47b636a3df7c4329305daa44e4d8"
+      "bytes": 27441087,
+      "sha256": "43ec14dcc512ef91299bb473eab3407677382786926dbd99ae862be02ad405a6"
     },
     {
       "path": "03_harmonization/data/eo_l3_l4_all_catalogue_records_part04.jsonl",
       "stage": "03_harmonization",
-      "bytes": 26709073,
-      "sha256": "bee290990c0d06adabd298be4be2a40dbf90c843313bce431245751eb5ad033e"
+      "bytes": 27169075,
+      "sha256": "0834eaa77c9aca68f49eeb0a1cf12d7150461274a108f0509f204d1e0c502dd1"
     },
     {
       "path": "03_harmonization/data/eo_l3_l4_all_catalogue_records_part05.jsonl",
       "stage": "03_harmonization",
-      "bytes": 26296318,
-      "sha256": "8cef7ede29d9523772e40ba8dbf0bfdcebb21a107d223e6487dd4f826cc46a91"
+      "bytes": 26756330,
+      "sha256": "e0d65c67b95eb1bcf5994c9ae5b3c338fef129c1535db391627650abb7a1a742"
     },
     {
       "path": "03_harmonization/data/eo_l3_l4_all_catalogue_records_part06.jsonl",
       "stage": "03_harmonization",
-      "bytes": 16688814,
-      "sha256": "d6059afdf2ec34058620411fa24c57382055f750c8b843c98c625673f3cde9a7"
+      "bytes": 17160599,
+      "sha256": "3b736adb9d621788863dcc9d417c8d4affb4c1204115ceb7159c9ec4d8b73edd"
     },
     {
       "path": "03_harmonization/data/eo_l3_l4_all_catalogue_records_part07.jsonl",
       "stage": "03_harmonization",
-      "bytes": 16988102,
-      "sha256": "69b1e1178f240937a76af492887a17be97e67aa89b77386f4993cb71e9efdb60"
+      "bytes": 17445784,
+      "sha256": "e116e902d5a40cecfe8d0b9450a070707ded75f666ae89e01981e6ca81ac129b"
     },
     {
       "path": "03_harmonization/data/eo_l3_l4_all_catalogue_records_part08.jsonl",
       "stage": "03_harmonization",
-      "bytes": 18932566,
-      "sha256": "4e38ffcc7cd941c4872f27a1a3fe26e23328fe3c808f69bf12d1d2d2b68aa485"
+      "bytes": 19410379,
+      "sha256": "94ca50df383277d424ceba3b93bd56b83e7541ff72847c616857080c9c6f9668"
     },
     {
       "path": "03_harmonization/data/eo_l3_l4_all_catalogue_records_part09.jsonl",
       "stage": "03_harmonization",
-      "bytes": 18074571,
-      "sha256": "fc3df2801d41a32fd9b467e27b8938dbe01c22ca196fb1313990dce71506c73c"
+      "bytes": 18541561,
+      "sha256": "22e66cc31e66b9837effd1c6cdd17d52146c5790413b79845510234572d257f7"
     },
     {
       "path": "03_harmonization/data/eo_l3_l4_all_catalogue_records_part10.jsonl",
       "stage": "03_harmonization",
-      "bytes": 13347941,
-      "sha256": "f9cb2907ddb0459b9a30d1466b8b46e7fdd5282ddfd783d729fe447fe6aea56a"
+      "bytes": 13858014,
+      "sha256": "274ba542202e76c97713aab16862a21e7ffef9f9a3eb3e310ac3ede668720da0"
     },
     {
       "path": "03_harmonization/data/eo_l3_l4_all_catalogue_records_part11.jsonl",
       "stage": "03_harmonization",
-      "bytes": 383462,
-      "sha256": "e391148cd64636eff3e33f7a0ed08e13946d5fb4f7bb98d0255abc5ba6f241a7"
+      "bytes": 397396,
+      "sha256": "70557fd0749cb1cb1ac8ea875e084fe286cfbc4320abb5dc141e6cd23ec1b05a"
     },
     {
       "path": "03_harmonization/data/eo_l3_l4_canonical_products.parquet",
       "stage": "03_harmonization",
-      "bytes": 24561296,
-      "sha256": "c47a34909d49270178661635b6bbd7d18695c1b4b1d4fd26e6346062f49ac166"
+      "bytes": 24582724,
+      "sha256": "f807308303860e0e1dd501fc5ef45e3e1b0f2d30dd92bfa5f53bb0efdb6c12c4"
     },
     {
       "path": "03_harmonization/data/eo_l3_l4_product_variants.jsonl",
@@ -2185,34 +2185,46 @@
       "sha256": "5d6361ff79d01a37f8e5fd03a7a35bf9bbbfefe6f62fe4cc7c32a5654e8b27f1"
     },
     {
+      "path": "03_harmonization/geo_scope_geonames.py",
+      "stage": "03_harmonization",
+      "bytes": 19820,
+      "sha256": "c20b1237c1578e311d54de01e7804938b7910476de2aef30eb11d4e9932b94e6"
+    },
+    {
       "path": "03_harmonization/harmonize_catalogue.py",
       "stage": "03_harmonization",
-      "bytes": 147769,
-      "sha256": "1e199838f1c50efd59c0a9214a08c4e7f6303e40567b987631e2921619c7d919"
+      "bytes": 148961,
+      "sha256": "09339727166ea3434e76118c16bfbce752589ee168000e69a397e961525217ca"
     },
     {
       "path": "03_harmonization/provider_pool_and_sentinel_summary.csv",
       "stage": "03_harmonization",
       "bytes": 3065,
-      "sha256": "62785c5dfcdc1bfa70b092c0c6a9d5c973ec69b6d18ef18bf72152060c70872f"
+      "sha256": "f15c7bfc91e07e206f1dbf300fb9aab4c77fd6fd5eb357a5ad834673e650f373"
     },
     {
       "path": "03_harmonization/schema_completeness_report.csv",
       "stage": "03_harmonization",
-      "bytes": 2969,
-      "sha256": "aab49cdc53c277fdc8a8802484418bbe56854571f1bc5bc2bc48edf8bf3edad1"
+      "bytes": 3084,
+      "sha256": "73d7a9fd6ca8d1063db6b0b4dccd8a5672b4bc73929edf76763c8c49ebcb7092"
+    },
+    {
+      "path": "03_harmonization/test_geo_scope_geonames.py",
+      "stage": "03_harmonization",
+      "bytes": 8545,
+      "sha256": "c9167c4cbeee299c627ba175b3752abec7178032952e99a1ffdbdef8371aaa18"
     },
     {
       "path": "03_harmonization/verify_catalogue.py",
       "stage": "03_harmonization",
-      "bytes": 52155,
-      "sha256": "fe01507ebfd44016eb3d3d6bc039f85219116d3f8c6717598abf2e0ff0eb6bfc"
+      "bytes": 55849,
+      "sha256": "82a1b2017311f2ce028322d372712886431737d9c1d35d06b8a9b4220587d69d"
     },
     {
       "path": "04_validation_and_review/README.md",
       "stage": "04_validation_and_review",
       "bytes": 17925,
-      "sha256": "08fe9a42433f889a652f4374d0a2da2d1aeb6fc27389a3534b1f41a6415f7afa"
+      "sha256": "9498d69cd63b5943daaf2e12b911931c9886548e13be956aadf1d981850b1ff5"
     },
     {
       "path": "04_validation_and_review/eu_policy_products_benchmark_audit.csv",

@@ -1024,6 +1024,9 @@ async function openDetailRecord(r, filteredPos, historyMode = 'push') {
         ${kvItem('Observation Domain', r.observation_domain_class)}
         ${kvItem('Domain Mask', r.observation_domain_mask)}
         ${kvItem('Geo Provenance', det.geographic_coverage_provenance)}
+        ${kvItem('GeoNames Scope', det.geonames_scope_class)}
+        ${kvItem('GeoNames Countries', det.geonames_countries_iso2)}
+        ${kvItem('GeoNames Source', det.geonames_match_source)}
         ${kvItem('Adjudicated Grid', formatGridMeters(r.grid_m) || (det.adjudicated_spatial_grid_value ? `${det.adjudicated_spatial_grid_value} ${det.adjudicated_spatial_grid_units || ''}` : null))}
         ${kvItem('Raw Spatial String', det.spatial_resolution_raw)}
         ${kvItem('Grid Source', det.adjudicated_spatial_resolution_source)}

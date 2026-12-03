@@ -10,7 +10,7 @@ producing_institution,40116,0,100.0
 hosting_platform,40116,0,100.0
 provider_pool,40116,0,100.0
 provider_jurisdiction_tier,40116,0,100.0
-copernicus_service,3957,36159,9.86
+copernicus_service,3996,36120,9.96
 is_un_or_international_body,40116,0,100.0
 processing_level_raw,7163,32953,17.86
 processing_level,10656,29460,26.56
@@ -64,9 +64,12 @@ bbox_south,29853,10263,74.42
 bbox_east,29853,10263,74.42
 bbox_north,29853,10263,74.42
 bbox_crosses_antimeridian,40116,0,100.0
-geographic_coverage_class,33734,6382,84.09
+geographic_coverage_class,35598,4518,88.74
 geographic_coverage_provenance,40116,0,100.0
-observation_domain_class,33734,6382,84.09
+geonames_scope_class,40116,0,100.0
+geonames_countries_iso2,5753,34363,14.34
+geonames_match_source,5753,34363,14.34
+observation_domain_class,35598,4518,88.74
 observation_domain_mask,1078,39038,2.69
 platform_sensor_raw,19945,20171,49.72
 asset_type_raw,4378,35738,10.91

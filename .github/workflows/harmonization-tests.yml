@@ -1,0 +1,39 @@
+name: Harmonization GeoNames Scope Unit Tests
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "03_harmonization/geo_scope_geonames.py"
+      - "03_harmonization/test_geo_scope_geonames.py"
+      - ".github/workflows/harmonization-tests.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "03_harmonization/geo_scope_geonames.py"
+      - "03_harmonization/test_geo_scope_geonames.py"
+      - ".github/workflows/harmonization-tests.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: GeoNames Country-Scope Tests (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup uv
+        uses: astral-sh/setup-uv@v10.4.0
+        with:
+          enable-cache: true
+
+      - name: Run GeoNames country-scope unit tests
+        run: uv run 03_harmonization/test_geo_scope_geonames.py

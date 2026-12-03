@@ -397,10 +397,10 @@
       },
       {
         "rank": 5,
-        "record_id": "12_ceos_cgms_wgclimate_ecv::WGCLIMATE_CDR_11520",
-        "title": "ESA Land Cover Climate Change Initiative (Land_Cover_cci): Global Land Cover Maps, Version",
-        "source": "12_ceos_cgms_wgclimate_ecv",
-        "siblings_collapsed": 2
+        "record_id": "28_planetary_computer_stac::esa-cci-lc",
+        "title": "ESA Climate Change Initiative Land Cover Maps (Cloud Optimized GeoTIFF)",
+        "source": "28_planetary_computer_stac",
+        "siblings_collapsed": 1
       }
     ]
   },
@@ -809,50 +809,6 @@
     ]
   },
   {
-    "query_id": "Q45_SNWG_SURFACE_DISPLACEMENT_INSAR",
-    "fam_r_10": 0.5,
-    "fam_r_20": 0.5,
-    "mrr_10": 0.5,
-    "missed_families_in_top50": [],
-    "top5_returned": [
-      {
-        "rank": 1,
-        "record_id": "07_ec_jrc_data_catalogue::f23669d8-ed09-5021-908f-34ec71c999e1",
-        "title": "Ground deformation monitoring in Azores (2024-07-16)",
-        "source": "07_ec_jrc_data_catalogue",
-        "siblings_collapsed": 1
-      },
-      {
-        "rank": 2,
-        "record_id": "16_nasa_cmr::C3294057315-ASF",
-        "title": "OPERA_L3_DISP-S1_V1: OPERA Surface Displacement from Sentinel-1 validated product (Version",
-        "source": "16_nasa_cmr",
-        "siblings_collapsed": 0
-      },
-      {
-        "rank": 3,
-        "record_id": "07_ec_jrc_data_catalogue::8ccfe5e3-5868-4ed0-9508-2295459996a3",
-        "title": "Assessing changes in ground subsidence rates, Mekong Delta, Vietnam (2019-02-26)",
-        "source": "07_ec_jrc_data_catalogue",
-        "siblings_collapsed": 1
-      },
-      {
-        "rank": 4,
-        "record_id": "29_awesome_gee_community::projects/sat-io/open-datasets/global_subsidence/Final_subsidence_prediction_recoded",
-        "title": "Global Land Subsidence mapping: subsidence_prediction_recoded",
-        "source": "29_awesome_gee_community",
-        "siblings_collapsed": 1
-      },
-      {
-        "rank": 5,
-        "record_id": "18_esa_osc_earthcode::grounding-line-position-antarctica",
-        "title": "Grounding line position: MEaSUREs Antarctic Grounding Line from Differential Satellite Rad",
-        "source": "18_esa_osc_earthcode",
-        "siblings_collapsed": 0
-      }
-    ]
-  },
-  {
     "query_id": "Q09_EU_LAKE_WATER_QUALITY",
     "fam_r_10": 0.5,
     "fam_r_20": 1.0,
@@ -937,6 +893,50 @@
         "title": "Reforecasts of river discharge and related data by the European Flood Awareness System",
         "source": "09_wekeo_dias",
         "siblings_collapsed": 1
+      }
+    ]
+  },
+  {
+    "query_id": "Q45_SNWG_SURFACE_DISPLACEMENT_INSAR",
+    "fam_r_10": 0.5,
+    "fam_r_20": 0.5,
+    "mrr_10": 1.0,
+    "missed_families_in_top50": [],
+    "top5_returned": [
+      {
+        "rank": 1,
+        "record_id": "16_nasa_cmr::C3294057315-ASF",
+        "title": "OPERA_L3_DISP-S1_V1: OPERA Surface Displacement from Sentinel-1 validated product (Version",
+        "source": "16_nasa_cmr",
+        "siblings_collapsed": 0
+      },
+      {
+        "rank": 2,
+        "record_id": "07_ec_jrc_data_catalogue::f23669d8-ed09-5021-908f-34ec71c999e1",
+        "title": "Ground deformation monitoring in Azores (2024-07-16)",
+        "source": "07_ec_jrc_data_catalogue",
+        "siblings_collapsed": 1
+      },
+      {
+        "rank": 3,
+        "record_id": "29_awesome_gee_community::projects/sat-io/open-datasets/global_subsidence/Final_subsidence_prediction_recoded",
+        "title": "Global Land Subsidence mapping: subsidence_prediction_recoded",
+        "source": "29_awesome_gee_community",
+        "siblings_collapsed": 1
+      },
+      {
+        "rank": 4,
+        "record_id": "07_ec_jrc_data_catalogue::0f97c8d8-6470-400b-bea3-54ea8fac4294",
+        "title": "Ground subsidence in Mekong delta, Vietnam (2018-10-26)",
+        "source": "07_ec_jrc_data_catalogue",
+        "siblings_collapsed": 1
+      },
+      {
+        "rank": 5,
+        "record_id": "18_esa_osc_earthcode::grounding-line-position-antarctica",
+        "title": "Grounding line position: MEaSUREs Antarctic Grounding Line from Differential Satellite Rad",
+        "source": "18_esa_osc_earthcode",
+        "siblings_collapsed": 0
       }
     ]
   },
@@ -1592,17 +1592,17 @@
       },
       {
         "rank": 4,
-        "record_id": "23_wri_gfw_and_resourcewatch::GFW:gmw_global_mangrove_extent",
-        "title": "Global Mangrove Extent",
-        "source": "23_wri_gfw_and_resourcewatch",
-        "siblings_collapsed": 2
-      },
-      {
-        "rank": 5,
         "record_id": "23_wri_gfw_and_resourcewatch::RW:f31dece0-9256-428a-84de-3a59f5c06bb7",
         "title": "Mangrove Extent Change",
         "source": "23_wri_gfw_and_resourcewatch",
         "siblings_collapsed": 1
+      },
+      {
+        "rank": 5,
+        "record_id": "23_wri_gfw_and_resourcewatch::GFW:gmw_global_mangrove_extent",
+        "title": "Global Mangrove Extent",
+        "source": "23_wri_gfw_and_resourcewatch",
+        "siblings_collapsed": 2
       }
     ]
   },
@@ -1636,16 +1636,16 @@
       },
       {
         "rank": 4,
-        "record_id": "26_fao_unep_and_thematic_benchmarks::ZENODO:23043219",
-        "title": "Geospatial Dataset of Forest Canopy Height and Structural Regionalization in La Malinche, ",
+        "record_id": "26_fao_unep_and_thematic_benchmarks::ZENODO:7697253",
+        "title": "Comparison of high-resolution global canopy height maps and their applicability to biodive",
         "source": "26_fao_unep_and_thematic_benchmarks",
         "siblings_collapsed": 0
       },
       {
         "rank": 5,
-        "record_id": "26_fao_unep_and_thematic_benchmarks::ZENODO:7697253",
-        "title": "Comparison of high-resolution global canopy height maps and their applicability to biodive",
-        "source": "26_fao_unep_and_thematic_benchmarks",
+        "record_id": "16_nasa_cmr::C2343105406-ORNL_CLOUD",
+        "title": "LIDAR_FOREST_CANOPY_HEIGHTS_1271: CMS: GLAS LiDAR-derived Global Estimates of Forest Canop",
+        "source": "16_nasa_cmr",
         "siblings_collapsed": 0
       }
     ]
@@ -1923,37 +1923,37 @@
     "top5_returned": [
       {
         "rank": 1,
-        "record_id": "26_fao_unep_and_thematic_benchmarks::DATACITE:10.57760/sciencedb.16910",
-        "title": "A high-resolution satellite-based solar-induced chlorophyll fluorescence dataset for China",
-        "source": "26_fao_unep_and_thematic_benchmarks",
-        "siblings_collapsed": 0
-      },
-      {
-        "rank": 2,
         "record_id": "26_fao_unep_and_thematic_benchmarks::DATACITE:10.57760/sciencedb.35001",
         "title": "Global Harmonized Solar-induced Chlorophyll Fluorescence (HSIF) 0.05\u00b0, Daily Product",
         "source": "26_fao_unep_and_thematic_benchmarks",
         "siblings_collapsed": 0
       },
       {
-        "rank": 3,
-        "record_id": "26_fao_unep_and_thematic_benchmarks::ZENODO:18477753",
-        "title": "DTSIF: A machine learning-based downscaling TROPOMI solar-induced chlorophyll fluorescence",
-        "source": "26_fao_unep_and_thematic_benchmarks",
-        "siblings_collapsed": 0
-      },
-      {
-        "rank": 4,
+        "rank": 2,
         "record_id": "26_fao_unep_and_thematic_benchmarks::ZENODO:7244183",
         "title": "Canopy solar-induces chlorophyll fluorescence measurements at seven sites",
         "source": "26_fao_unep_and_thematic_benchmarks",
         "siblings_collapsed": 0
       },
       {
-        "rank": 5,
+        "rank": 3,
         "record_id": "16_nasa_cmr::C2847119443-ORNL_CLOUD",
         "title": "SIF_SCIAMACHY_GOME2_Harmonized_2317: Global High-Resolution Estimates of SIF from Fused SC",
         "source": "16_nasa_cmr",
+        "siblings_collapsed": 0
+      },
+      {
+        "rank": 4,
+        "record_id": "26_fao_unep_and_thematic_benchmarks::ZENODO:6387586",
+        "title": "Global Spatially Continuous TanSat Solar-Induced Chlorophyll Fluorescence Product",
+        "source": "26_fao_unep_and_thematic_benchmarks",
+        "siblings_collapsed": 0
+      },
+      {
+        "rank": 5,
+        "record_id": "26_fao_unep_and_thematic_benchmarks::ZENODO:20931313",
+        "title": "Prototype of a weekly SIF-based proxy for GPP over Europe",
+        "source": "26_fao_unep_and_thematic_benchmarks",
         "siblings_collapsed": 0
       }
     ]

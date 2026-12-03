@@ -12,8 +12,8 @@ copernicus_services,L4,False,unassessed_no_platform_metadata,566
 copernicus_services,L4,True,confirmed_input_mission,48
 copernicus_services,L4,True,retrospective_or_mixed_epoch_series,38
 copernicus_services,,False,explicit_non_sentinel,266
-copernicus_services,,False,unassessed_no_platform_metadata,2023
-copernicus_services,,True,confirmed_input_mission,320
+copernicus_services,,False,unassessed_no_platform_metadata,2061
+copernicus_services,,True,confirmed_input_mission,321
 copernicus_services,,True,retrospective_or_mixed_epoch_series,124
 eu_non_copernicus,L1,True,confirmed_input_mission,1
 eu_non_copernicus,L2,False,explicit_non_sentinel,23
@@ -30,8 +30,8 @@ eu_non_copernicus,L4,True,confirmed_input_mission,18
 eu_non_copernicus,L4,True,retrospective_or_mixed_epoch_series,11
 eu_non_copernicus,,False,explicit_non_sentinel,1115
 eu_non_copernicus,,False,target_grid_or_harmonization_reference_only,1
-eu_non_copernicus,,False,unassessed_no_platform_metadata,2836
-eu_non_copernicus,,True,confirmed_input_mission,332
+eu_non_copernicus,,False,unassessed_no_platform_metadata,2798
+eu_non_copernicus,,True,confirmed_input_mission,331
 eu_non_copernicus,,True,retrospective_or_mixed_epoch_series,106
 non_eu,L1,False,unassessed_no_platform_metadata,13
 non_eu,L2,False,explicit_non_sentinel,108

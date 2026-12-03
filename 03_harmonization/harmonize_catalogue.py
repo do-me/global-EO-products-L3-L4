@@ -2,8 +2,10 @@
 # /// script
 # requires-python = ">=3.11"
 # dependencies = [
+#   "geonamescache>=2.0.0",
 #   "pandas>=2.2.0",
 #   "pyarrow>=15.0.0",
+#   "pycountry>=24.0.0",
 # ]
 # ///
 """
@@ -33,12 +35,18 @@ import hashlib
 import json
 import math
 import re
+import sys
 from pathlib import Path
 from typing import Any
 
 import pandas as pd
 
 BASE_DIR = Path(__file__).resolve().parent
+if str(BASE_DIR) not in sys.path:
+    sys.path.insert(0, str(BASE_DIR))
+
+from geo_scope_geonames import classify_country_geonames_scope  # noqa: E402
+
 REPO_ROOT = BASE_DIR.parent
 PREP_DATA_DIR = REPO_ROOT / "02_preparation" / "data"
 OUT_DATA_DIR = BASE_DIR / "data"
@@ -809,7 +817,7 @@ COPERNICUS_JRC_CEMS_RE = re.compile(
     r"\b(ghsl|ghs[-_]|global human settlement|degree of urbanisation|smod|edo\b|gdo\b|"
     r"european drought observatory|global drought observatory|"
     r"effis|gwis|european forest fire information system|global wildfire information system|"
-    r"glofas|efas|flood hazard|global flood|copernicus emergency|copernicus ems|\bcems\b|rapid mapping|\bemsr\d*\b)\b",
+    r"glofas|efas|flood hazard|global flood|copernicus emergency|copernicus ems|\bcems\b|rapid mapping|\bemsr\d*\b|risk and recovery mapping|\bemsn\d*\b)\b",
     re.IGNORECASE,
 )
 
@@ -2527,10 +2535,23 @@ def main() -> None:
                 prose_cadence_raw=prose_cad_raw, prose_cadence_role=prose_cad_role,
             )
 
-            # 3. Geographic coverage, observation domain & biome mask
+            # 3. Geographic coverage, observation domain, biome mask & GeoNames country-scope refinement
             bw, bs, be, bn, geo_cls, obs_domain, geo_prov, domain_mask = classify_geographic_coverage(
                 bbox_raw, title, desc, raw_id, sid, prose_bbox=prose_bbox, kw_raw=kw_raw
             )
+            geo_bbox = [bw, bs, be, bn] if all(v is not None for v in (bw, bs, be, bn)) else None
+            gres = classify_country_geonames_scope(
+                title=title,
+                description=desc,
+                current_geo_class=geo_cls,
+                bbox=geo_bbox,
+                current_geo_prov=geo_prov,
+            )
+            if gres.recommended_geo_class != geo_cls:
+                geo_cls = gres.recommended_geo_class
+                if obs_domain != "geostationary_disk_or_sector":
+                    obs_domain = "regional_or_local"
+                geo_prov = f"geonames_{gres.match_source}"
 
             # 4. Producer vs Host, Provider Pool & Institutional Jurisdiction Tier
             prod_inst, host_plat, pool, cop_srv, is_un, tier = classify_producer_and_pool(
@@ -2665,6 +2686,9 @@ def main() -> None:
                 "bbox_crosses_antimeridian": bool(bw is not None and be is not None and bw > be),
                 "geographic_coverage_class": geo_cls,
                 "geographic_coverage_provenance": geo_prov,
+                "geonames_scope_class": gres.geonames_scope_class,
+                "geonames_countries_iso2": "; ".join(gres.countries_iso2) if gres.countries_iso2 else None,
+                "geonames_match_source": gres.match_source if gres.match_source != "none" else None,
                 "observation_domain_class": obs_domain,
                 "observation_domain_mask": domain_mask,
                 "platform_sensor_raw": plat_raw,
