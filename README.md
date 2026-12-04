@@ -187,6 +187,6 @@ The GitHub Pages site serves two zero-backend apps sharing the exact same **39,4
 
 ## 7. Licensing & Citation
 
-- **Pipeline Code (`*.py`)**: [MIT License](LICENSE).
-- **Catalogue Data & Documentation**: [CC-BY-4.0](LICENSE-DATA). Individual EO datasets retain their upstream provider licenses (`license` column).
-- **Citation**: See [`CITATION.cff`](CITATION.cff).
+- **Pipeline, Search & Web App Code (`*.py`, `*.js`, `*.mjs`)**: [MIT License](LICENSE).
+- **Catalogue Data, Benchmarks & Documentation**: [CC-BY-4.0](LICENSE-DATA). Individual EO datasets retain their upstream provider licenses (`license` column).
+- **Citation**: See [`CITATION.cff`](CITATION.cff) (dataset metadata licensed under `CC-BY-4.0`; dual-license details documented in `abstract`).
