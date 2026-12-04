@@ -26,11 +26,11 @@ Quick commands:
 from __future__ import annotations
 
 import argparse
+from datetime import datetime, timezone
 import json
 import os
-import sys
-from datetime import datetime, timezone
 from pathlib import Path
+import sys
 from typing import Any
 
 if hasattr(sys.stdout, "reconfigure"):
