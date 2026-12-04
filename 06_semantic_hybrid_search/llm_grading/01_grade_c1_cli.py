@@ -29,15 +29,15 @@ from __future__ import annotations
 
 import argparse
 import csv
-from datetime import datetime, timezone
 import json
 import os
-from pathlib import Path
 import re
 import shutil
 import subprocess
 import sys
 import time
+from datetime import datetime, timezone
+from pathlib import Path
 from typing import Any, Callable
 from urllib.request import Request, urlopen
 
@@ -55,8 +55,8 @@ if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
 from c1_backends import (  # noqa: E402
-    OpenAIBatchServerRunner,
     RETRY2_SEED,
+    OpenAIBatchServerRunner,
     atomic_write_json,
     default_cache_dir,
     detect_hardware,

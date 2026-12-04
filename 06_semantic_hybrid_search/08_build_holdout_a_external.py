@@ -43,7 +43,6 @@ ARTIFACTS_DIR.mkdir(parents=True, exist_ok=True)
 sys.path.insert(0, str(SCRIPT_DIR))
 from eo_search_lib import filter_benchmark_family_mask  # noqa: E402
 
-
 HOLDOUT_A_SPECS: list[dict[str, Any]] = [
     {
         "query_id": "HA01_ECV_GLOBAL_PRECIPITATION",

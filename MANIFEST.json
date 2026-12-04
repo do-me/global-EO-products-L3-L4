@@ -1,10 +1,10 @@
 {
   "catalogue_title": "Global Harmonized L3/L4 Earth Observation Product Catalogue",
-  "generated_at_utc": "2026-12-03T08:42:29Z",
+  "generated_at_utc": "2026-12-04T11:13:11Z",
   "total_raw_sources": 35,
   "total_raw_records_retrieved": 52612,
   "total_files_hashed": 365,
-  "total_bytes": 1210985907,
+  "total_bytes": 1210983403,
   "sources": [
     {
       "source_id": "01_copernicus_cmems",
@@ -411,8 +411,8 @@
     {
       "path": "01_raw/01_copernicus_cmems/README.md",
       "stage": "01_raw",
-      "bytes": 1033,
-      "sha256": "bff8ba45bba997c732ad7294f061bb8693d5fa3c28b8af1e9c97806d0d5a773e"
+      "bytes": 1032,
+      "sha256": "84ecf501ff66a893a2e47f96581c8ac1544be192210940cc9f21d34ed9044b78"
     },
     {
       "path": "01_raw/01_copernicus_cmems/data/cmems_datasets_detailed_part01.jsonl",
@@ -447,8 +447,8 @@
     {
       "path": "01_raw/01_copernicus_cmems/mine.py",
       "stage": "01_raw",
-      "bytes": 4462,
-      "sha256": "514598b517dec21fdb1f9d296904fe1d16603f4a43483d05060a107f41b45ee0"
+      "bytes": 4352,
+      "sha256": "d224849195f4a832e9d3ae883a4ba90be3ebc01c0ee7fccea4dc2b87a2855c1b"
     },
     {
       "path": "01_raw/02_copernicus_clms/README.md",
@@ -477,8 +477,8 @@
     {
       "path": "01_raw/02_copernicus_clms/mine.py",
       "stage": "01_raw",
-      "bytes": 5478,
-      "sha256": "146bf52d0e83f60e3493ec12e8674042d1c5d59ab85861df8df263d8a6538956"
+      "bytes": 5455,
+      "sha256": "7c4cbdb81950339d018a2a96b5821ea9a6afea2e009f8fddac2e797ab45ea7e7"
     },
     {
       "path": "01_raw/03_copernicus_c3s_cds/README.md",
@@ -501,8 +501,8 @@
     {
       "path": "01_raw/03_copernicus_c3s_cds/mine.py",
       "stage": "01_raw",
-      "bytes": 4280,
-      "sha256": "46959f6fc7f46c24915c9d9c9afb198012db0e53b0deba8f7e5d126b5375cc1a"
+      "bytes": 4193,
+      "sha256": "305659c872b5d7bffb01b547eb92112ab0234682410818aebc5ca4b5cbc6c37b"
     },
     {
       "path": "01_raw/04_copernicus_cams_ads/README.md",
@@ -525,8 +525,8 @@
     {
       "path": "01_raw/04_copernicus_cams_ads/mine.py",
       "stage": "01_raw",
-      "bytes": 3892,
-      "sha256": "c26aaf1cc8beec8bac8898d495a4a4dffef7cb97a5eb38c214d2cfaf13e71957"
+      "bytes": 3782,
+      "sha256": "f54a842c72ecd65eb336b2123721fa6e22349211aea7a09c18395df69fc23c68"
     },
     {
       "path": "01_raw/05_copernicus_cems_ewds/README.md",
@@ -549,8 +549,8 @@
     {
       "path": "01_raw/05_copernicus_cems_ewds/mine.py",
       "stage": "01_raw",
-      "bytes": 3897,
-      "sha256": "550ee9e0f53459d457cca0a73fc2f9f44310e7f65f8f0b9fb634d0837a37a913"
+      "bytes": 3787,
+      "sha256": "73c15326667e5378afec59b62de5b6ce64e614e9f962cf7b798eff1b21694111"
     },
     {
       "path": "01_raw/06_copernicus_cems_gfm_eodc/README.md",
@@ -573,8 +573,8 @@
     {
       "path": "01_raw/06_copernicus_cems_gfm_eodc/mine.py",
       "stage": "01_raw",
-      "bytes": 3856,
-      "sha256": "71eea04747b0a2898ceda00cf12bb6d897a08adb11c5fb4e03eae7119a3fd0b8"
+      "bytes": 3746,
+      "sha256": "e9adbb0a42df24c8c63755d6b53d10cc7f6f290f47b0673ea4361b8338bd3aac"
     },
     {
       "path": "01_raw/07_ec_jrc_data_catalogue/README.md",
@@ -657,8 +657,8 @@
     {
       "path": "01_raw/07_ec_jrc_data_catalogue/mine.py",
       "stage": "01_raw",
-      "bytes": 8686,
-      "sha256": "8e14b4ad5538403cf90a64cb310f9ac525432e67ef92096aa09972d5e3511c67"
+      "bytes": 8599,
+      "sha256": "80835aaedc4b2989db4ab1b757e27f9a8856b2ede12203319c7b8bb7c0e62b5f"
     },
     {
       "path": "01_raw/08_destine_dedl_stac/README.md",
@@ -681,8 +681,8 @@
     {
       "path": "01_raw/08_destine_dedl_stac/mine.py",
       "stage": "01_raw",
-      "bytes": 3837,
-      "sha256": "27790ab44976e89b524baf9fc72a466efbfbbd972969642e348b8e5fc9f4707f"
+      "bytes": 3727,
+      "sha256": "b7280c0ec81faedc79140506796d155c70f03551fd43a9dffd92a762b1950221"
     },
     {
       "path": "01_raw/09_wekeo_dias/README.md",
@@ -705,8 +705,8 @@
     {
       "path": "01_raw/09_wekeo_dias/mine.py",
       "stage": "01_raw",
-      "bytes": 4576,
-      "sha256": "d38e884b4d1cabf698dee215e8e729b9c76aeef0f726596bf231b7a2192061e4"
+      "bytes": 4489,
+      "sha256": "d177c5ed5985ccc2c5e1818f64fdbcb9b6ad2f625049326f56a6521ed3b28e8c"
     },
     {
       "path": "01_raw/10_cdse_stac/README.md",
@@ -735,8 +735,8 @@
     {
       "path": "01_raw/10_cdse_stac/mine.py",
       "stage": "01_raw",
-      "bytes": 5607,
-      "sha256": "7e51a37b47f29034d7fce329e149967414b10071b0d3ddb04094cb34c54c0630"
+      "bytes": 5520,
+      "sha256": "afa3fa0bcfd3fb7d152a14168ae702ba49352dbb666bb0d522ed25f49a5dcc32"
     },
     {
       "path": "01_raw/11_eea_and_emodnet/README.md",
@@ -765,8 +765,8 @@
     {
       "path": "01_raw/11_eea_and_emodnet/mine.py",
       "stage": "01_raw",
-      "bytes": 6383,
-      "sha256": "c9e72a52f208d852f8b1d81fe00f596678e1d96ef020441129fdfba4c71d7467"
+      "bytes": 6296,
+      "sha256": "fa340947d6cbb312d7a1d6fa9f25e4867f41904b66b8ecfe1bdc1cf410239a14"
     },
     {
       "path": "01_raw/12_ceos_cgms_wgclimate_ecv/README.md",
@@ -795,8 +795,8 @@
     {
       "path": "01_raw/12_ceos_cgms_wgclimate_ecv/mine.py",
       "stage": "01_raw",
-      "bytes": 4365,
-      "sha256": "0138087134591a5d564bf222877a3b63f64b0af342c64d9ee4768516b9670370"
+      "bytes": 4255,
+      "sha256": "458bf12b28393340e45fba6966f4aded3f175365017bdf7f32e7f48611e6de02"
     },
     {
       "path": "01_raw/13_wmo_oscar_and_gcos/README.md",
@@ -825,14 +825,14 @@
     {
       "path": "01_raw/13_wmo_oscar_and_gcos/mine.py",
       "stage": "01_raw",
-      "bytes": 5374,
-      "sha256": "f8737f133866a43c8043baf13e3cc9be123f8a5c7b4064d2a6a6a37a067be3d6"
+      "bytes": 5351,
+      "sha256": "ab0c1061f8156665f27dd2a13d97f1d5fec9b5850366ddc9c1816ec07c4b7f4a"
     },
     {
       "path": "01_raw/14_ceos_fedeo_agencies/README.md",
       "stage": "01_raw",
-      "bytes": 1651,
-      "sha256": "3eaf56a03bab5b7f08981ed514713f3010fe4f5f1c9776231f8ee94289f95d91"
+      "bytes": 1654,
+      "sha256": "3a3e0af9da4bdae875adaf0832114fe3620c9d0feda1ec3dff4098f95f2c2086"
     },
     {
       "path": "01_raw/14_ceos_fedeo_agencies/data/ceda_datacite_doi_crosswalk.json",
@@ -933,8 +933,8 @@
     {
       "path": "01_raw/14_ceos_fedeo_agencies/mine.py",
       "stage": "01_raw",
-      "bytes": 11309,
-      "sha256": "3f557e8effe2cd7796e8fe3c3e2b6717230831cde67ab4d8f2d8c8e23adfd8ad"
+      "bytes": 11297,
+      "sha256": "1d8c9d38f54527e9640231e99747d9b66c0c7bc0f0095766bddfb6d6df32bb4f"
     },
     {
       "path": "01_raw/15_geobon_and_geokhub/README.md",
@@ -963,8 +963,8 @@
     {
       "path": "01_raw/15_geobon_and_geokhub/mine.py",
       "stage": "01_raw",
-      "bytes": 5733,
-      "sha256": "836431a8b4de48455eb7385764f8abcd19fd305e0d1fc7aae8ae6d1ab5952ff8"
+      "bytes": 5646,
+      "sha256": "52ee29449e57d14f043f65f5d412ad4de4afc74ff807518e91ae390cf8f80f96"
     },
     {
       "path": "01_raw/16_nasa_cmr/README.md",
@@ -1029,8 +1029,8 @@
     {
       "path": "01_raw/16_nasa_cmr/mine.py",
       "stage": "01_raw",
-      "bytes": 10134,
-      "sha256": "0efad951caf96105bcc6d41b567ca2efca1a2ce27df93915604e9fcbce871467"
+      "bytes": 10047,
+      "sha256": "de14a5dc8334f2aa6ab817fb84fbe04c5fcbed6ebfa02dfb2ce2bc826104bf71"
     },
     {
       "path": "01_raw/17_eumetsat_product_navigator/README.md",
@@ -1053,8 +1053,8 @@
     {
       "path": "01_raw/17_eumetsat_product_navigator/mine.py",
       "stage": "01_raw",
-      "bytes": 3903,
-      "sha256": "69891a08f94fd1c5e276463c368b6096175523be703de0fa1588d5c8d6f29d26"
+      "bytes": 3793,
+      "sha256": "1cfbd3838df928939f4523199a9722cb7a6ac6868737332cc29465ba780d4731"
     },
     {
       "path": "01_raw/18_esa_osc_earthcode/README.md",
@@ -1083,8 +1083,8 @@
     {
       "path": "01_raw/18_esa_osc_earthcode/mine.py",
       "stage": "01_raw",
-      "bytes": 4842,
-      "sha256": "cdd024235926735c7eebd9b7525a4608b87b38d529289d9a749d7f59d3095d65"
+      "bytes": 4819,
+      "sha256": "792f1132ae54375501dacc75580bdb0e348e4f3126512373ecfb4097d187b023"
     },
     {
       "path": "01_raw/19_dlr_eoc_stac/README.md",
@@ -1107,8 +1107,8 @@
     {
       "path": "01_raw/19_dlr_eoc_stac/mine.py",
       "stage": "01_raw",
-      "bytes": 3777,
-      "sha256": "c035b9a47a110f21ca90c5a03880e087766e3e560a619327ff91614d496d52f8"
+      "bytes": 3667,
+      "sha256": "1d823543f4e839e35423ef5e9a0382299c63e950e87f3034a150df543e21346d"
     },
     {
       "path": "01_raw/20_noaa_onestop/README.md",
@@ -1191,8 +1191,8 @@
     {
       "path": "01_raw/20_noaa_onestop/mine.py",
       "stage": "01_raw",
-      "bytes": 9177,
-      "sha256": "b39da46bf1f9e731a3859d60dae5cf81d310f96891275803b58611be21e647d3"
+      "bytes": 9090,
+      "sha256": "5273b0530af6f72d9b47389f0f121cbbe7c8f4553b98831ec28b30f9f8e5d5a0"
     },
     {
       "path": "01_raw/21_usgs_landsat_and_eros/README.md",
@@ -1221,8 +1221,8 @@
     {
       "path": "01_raw/21_usgs_landsat_and_eros/mine.py",
       "stage": "01_raw",
-      "bytes": 5889,
-      "sha256": "0fe6ed0adfc1d84dbbf80ec21dc2f9fcf796a64d7780edc64f01576a526ce688"
+      "bytes": 5802,
+      "sha256": "e88c0fbe4ed659201e5e4cc6a657ed1b7f8d909954058917888c33d6a289c584"
     },
     {
       "path": "01_raw/22_data_terra_inpe_dea/README.md",
@@ -1257,8 +1257,8 @@
     {
       "path": "01_raw/22_data_terra_inpe_dea/mine.py",
       "stage": "01_raw",
-      "bytes": 5742,
-      "sha256": "e413cbe34ef91d3a7e815a27b81a47943edcd3c63bd4352fb73517fe219b9b10"
+      "bytes": 5632,
+      "sha256": "544f77cf437796a9de4b44a52e1088a64e410994e30a17730e3f015295ed152f"
     },
     {
       "path": "01_raw/23_wri_gfw_and_resourcewatch/README.md",
@@ -1287,8 +1287,8 @@
     {
       "path": "01_raw/23_wri_gfw_and_resourcewatch/mine.py",
       "stage": "01_raw",
-      "bytes": 4808,
-      "sha256": "5f1bfd8c9b8c7b0b64cbfd258cf82634298bdab38dd991b11f2dfe2eb0acb243"
+      "bytes": 4721,
+      "sha256": "62617b1fa49e959fdd4188db71215c340ec388509d4c420b57eb6af8e538b17a"
     },
     {
       "path": "01_raw/24_openlandmap_stac/README.md",
@@ -1317,8 +1317,8 @@
     {
       "path": "01_raw/24_openlandmap_stac/mine.py",
       "stage": "01_raw",
-      "bytes": 4837,
-      "sha256": "3bcc08daa335e9d74fb77da27b29c0bfda3b1488c3d211cf86a17cbf512467c6"
+      "bytes": 4814,
+      "sha256": "c97141133c61b5ba84a2d6b26251efe7e8b556b61618099b4e837338c389c8de"
     },
     {
       "path": "01_raw/25_worldpop_and_ciesin_stac/README.md",
@@ -1347,8 +1347,8 @@
     {
       "path": "01_raw/25_worldpop_and_ciesin_stac/mine.py",
       "stage": "01_raw",
-      "bytes": 5111,
-      "sha256": "05693ac58e99c4a382233a79fcb5d7fac33385d0007ac0938655c48a0041936e"
+      "bytes": 5024,
+      "sha256": "dc0656cb7e4f1d051e45ba3e05aad232f83c988ee67890eaee477514ca189532"
     },
     {
       "path": "01_raw/26_fao_unep_and_thematic_benchmarks/README.md",
@@ -1395,8 +1395,8 @@
     {
       "path": "01_raw/26_fao_unep_and_thematic_benchmarks/mine.py",
       "stage": "01_raw",
-      "bytes": 32881,
-      "sha256": "0b3cb8dabd2f3d627facf0281fc3659f69758bff3825b6295ff8d63d6ee64548"
+      "bytes": 32817,
+      "sha256": "61234b5f30b2e3f29b0d990f30989fb1224dff0eadfb7efdf94da97e7bbd4e87"
     },
     {
       "path": "01_raw/26_fao_unep_and_thematic_benchmarks/verified_zenodo_carryforward.json",
@@ -1425,8 +1425,8 @@
     {
       "path": "01_raw/27_gee_official_stac/mine.py",
       "stage": "01_raw",
-      "bytes": 5505,
-      "sha256": "f7d5768eb7db37e65cbe1d1bb8d6a790a096c1e835aca8c149e3193387dd5c56"
+      "bytes": 5482,
+      "sha256": "92a29f361cfb7229d35884dde2212fe6c57020cbbb1475a01d370f7a41f53f8d"
     },
     {
       "path": "01_raw/28_planetary_computer_stac/README.md",
@@ -1449,8 +1449,8 @@
     {
       "path": "01_raw/28_planetary_computer_stac/mine.py",
       "stage": "01_raw",
-      "bytes": 3802,
-      "sha256": "9b1f6c64ba81c03fcdc14bf17c444dda5a13c5c5702766b7dbb36c71de1093b0"
+      "bytes": 3692,
+      "sha256": "e61817ee8001e77125d0b3c53d5bb21bcdd4c6633cd03557c71ac2ae16ba9215"
     },
     {
       "path": "01_raw/29_awesome_gee_community/README.md",
@@ -1473,8 +1473,8 @@
     {
       "path": "01_raw/29_awesome_gee_community/mine.py",
       "stage": "01_raw",
-      "bytes": 3980,
-      "sha256": "83268bb6bc334487cb3191a934e271cd3779e63a9ee19c3e477b867a5992f327"
+      "bytes": 3870,
+      "sha256": "23ad2871877bec6f53c5196806c4ef7031869e09cb7ab134751d269358187790"
     },
     {
       "path": "01_raw/30_jaxa_earth_stac/README.md",
@@ -2073,8 +2073,8 @@
     {
       "path": "02_preparation/prepare_all.py",
       "stage": "02_preparation",
-      "bytes": 203867,
-      "sha256": "017e2468f4854b6ff0125af72dd1583333775722c4afb35c3fa0bfbb62daee1c"
+      "bytes": 203870,
+      "sha256": "e33e977897aac8a4bf4da2425fad110490bc4267bad78531cf77fdc250d79787"
     },
     {
       "path": "02_preparation/reference_taxonomies/wmo_oscar_satellites.parquet",
@@ -2091,8 +2091,8 @@
     {
       "path": "03_harmonization/README.md",
       "stage": "03_harmonization",
-      "bytes": 15351,
-      "sha256": "4ab05563a7e94af44aa3cf1772d99f8cf8eaceded3bf8eec4b930ff8df829562"
+      "bytes": 15350,
+      "sha256": "12252eb97be12dbe4c6ba462ced6ff578b04c2b31e8c8d599fe99ad5d589b712"
     },
     {
       "path": "03_harmonization/data/eo_l3_l4_all_catalogue_records.parquet",
@@ -2193,8 +2193,8 @@
     {
       "path": "03_harmonization/harmonize_catalogue.py",
       "stage": "03_harmonization",
-      "bytes": 148961,
-      "sha256": "09339727166ea3434e76118c16bfbce752589ee168000e69a397e961525217ca"
+      "bytes": 148981,
+      "sha256": "c3a3d4cced8a54548f2f92a11ba94694857b89dffe350180fe64112ca0e10122"
     },
     {
       "path": "03_harmonization/provider_pool_and_sentinel_summary.csv",
@@ -2283,8 +2283,8 @@
     {
       "path": "05_external_policy_validation/02_extract_products.py",
       "stage": "05_external_policy_validation",
-      "bytes": 60134,
-      "sha256": "7bc0d657293b566bd393b5500100f8debb25030d5a692c3224a94c1a8eb254f8"
+      "bytes": 59975,
+      "sha256": "57ba25669b2450619965b153df2776fd3ea66350c42768b0d2eb41eda013de8c"
     },
     {
       "path": "05_external_policy_validation/03_validate_against_catalogue.py",
@@ -2295,8 +2295,8 @@
     {
       "path": "05_external_policy_validation/README.md",
       "stage": "05_external_policy_validation",
-      "bytes": 10385,
-      "sha256": "508d173f693cba0c6a91a8b41da4da99a51e39b34ec41acdadb753c6108bed9e"
+      "bytes": 10374,
+      "sha256": "2822aa44cd1e1c1c9b2edae484d45696e3030f19365906bb3fb3861ba4f2f8af"
     },
     {
       "path": "05_external_policy_validation/raw/01_ceos_gst_portal/GEDI-biomass.html",

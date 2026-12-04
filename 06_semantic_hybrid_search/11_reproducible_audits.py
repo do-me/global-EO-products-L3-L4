@@ -41,7 +41,6 @@ import argparse
 import importlib.util
 import json
 import math
-import re
 import shutil
 import subprocess
 import sys
@@ -69,7 +68,6 @@ from eo_search_lib import (  # noqa: E402
     compute_file_sha256,
     deterministic_topk,
     ensure_search_indexes,
-    filter_benchmark_family_mask,
     load_dense_embedder,
     resolve_device,
     rrf_fuse,

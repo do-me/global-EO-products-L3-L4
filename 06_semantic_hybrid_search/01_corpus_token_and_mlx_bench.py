@@ -43,9 +43,7 @@ from eo_search_lib import (  # noqa: E402
     DEFAULT_MODEL_BF16,
     MLXEmbeddingGemma2,
     build_eo_document,
-    build_eo_document_parts,
     build_raw_document,
-    chunk_document_texts,
 )
 
 

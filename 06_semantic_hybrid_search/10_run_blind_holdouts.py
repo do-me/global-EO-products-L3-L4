@@ -39,7 +39,6 @@ import hashlib
 import importlib.util
 import json
 import math
-import re
 import sys
 import time
 from pathlib import Path
@@ -62,11 +61,9 @@ from eo_search_lib import (  # noqa: E402
     deterministic_topk,
     ensure_hf_model_snapshot,
     ensure_search_indexes,
-    filter_benchmark_family_mask,
     holm_bonferroni_adjust,
     load_dense_embedder,
     resolve_device,
-    resolve_hf_model_revision,
     rrf_fuse,
     verify_index_alignment,
 )
@@ -601,13 +598,13 @@ def main() -> None:
     )
     _ = jina.score_candidates("warmup", ["warmup 1", "warmup 2"])
 
-    def _run_jina_suite(label: str, items: list[dict[str, Any]], s1_pack: dict[str, Any]):
+    def _run_jina_suite(reranker: Any, label: str, items: list[dict[str, Any]], s1_pack: dict[str, Any]):
         b50_l, p50_l, p25_l, ms50_l, ms25_l = [], [], [], [], []
         for qi, it in enumerate(items):
             qtxt = it["query"]
             c50, d50 = s1_pack["hybrid_col50"][qi], s1_pack["docs50"][qi]
             t0 = time.perf_counter()
-            sc50 = jina.score_candidates(qtxt, d50) if d50 else []
+            sc50 = reranker.score_candidates(qtxt, d50) if d50 else []
             ms50_l.append((time.perf_counter() - t0) * 1000.0)
             b50_l.append(
                 blend_rrf_and_rerank(
@@ -621,16 +618,16 @@ def main() -> None:
 
             c25, d25 = c50[:fast_k], d50[:fast_k]
             t0 = time.perf_counter()
-            sc25 = jina.score_candidates(qtxt, d25) if d25 else []
+            sc25 = reranker.score_candidates(qtxt, d25) if d25 else []
             ms25_l.append((time.perf_counter() - t0) * 1000.0)
             p25_l.append([c25[int(k)] for k in np.argsort(-np.asarray(sc25, dtype=np.float64), kind="stable")] if c25 else [])
             if (qi + 1) % 20 == 0 or (qi + 1) == len(items):
                 print(f"  [Jina {label}] {qi+1:2d}/{len(items)} | Top-50={np.mean(ms50_l):.0f} ms | Top-25={np.mean(ms25_l):.0f} ms", flush=True)
         return b50_l, p50_l, p25_l, ms50_l, ms25_l
 
-    j_dev_b50, j_dev_p50, j_dev_p25, j_dev_m50, j_dev_m25 = _run_jina_suite("Dev-45", dev_items, s1_dev)
-    j_ha_b50, j_ha_p50, j_ha_p25, j_ha_m50, j_ha_m25 = _run_jina_suite("Holdout-A(Audited)", ha_items, s1_ha)
-    j_hb_b50, j_hb_p50, j_hb_p25, j_hb_m50, j_hb_m25 = _run_jina_suite("Holdout-B(Blind)", hb_items, s1_hb)
+    j_dev_b50, j_dev_p50, j_dev_p25, j_dev_m50, j_dev_m25 = _run_jina_suite(jina, "Dev-45", dev_items, s1_dev)
+    j_ha_b50, j_ha_p50, j_ha_p25, j_ha_m50, j_ha_m25 = _run_jina_suite(jina, "Holdout-A(Audited)", ha_items, s1_ha)
+    j_hb_b50, j_hb_p50, j_hb_p25, j_hb_m50, j_hb_m25 = _run_jina_suite(jina, "Holdout-B(Blind)", hb_items, s1_hb)
     del jina
     clear_device_cache(device)
 
@@ -644,13 +641,13 @@ def main() -> None:
     )
     _ = qwen.score_candidates("warmup", ["warmup 1"], batch_size=1, max_length=128)
 
-    def _run_qwen_suite(label: str, items: list[dict[str, Any]], s1_pack: dict[str, Any]):
+    def _run_qwen_suite(reranker: Any, label: str, items: list[dict[str, Any]], s1_pack: dict[str, Any]):
         b50_l, ms50_l = [], []
         for qi, it in enumerate(items):
             qtxt = it["query"]
             c50, d50 = s1_pack["hybrid_col50"][qi], s1_pack["docs50"][qi]
             t0 = time.perf_counter()
-            sc50 = qwen.score_candidates(qtxt, d50, batch_size=8, max_length=int(s2_qwen["max_length"])) if d50 else []
+            sc50 = reranker.score_candidates(qtxt, d50, batch_size=8, max_length=int(s2_qwen["max_length"])) if d50 else []
             ms50_l.append((time.perf_counter() - t0) * 1000.0)
             b50_l.append(
                 blend_rrf_and_rerank(
@@ -664,9 +661,9 @@ def main() -> None:
                 print(f"  [Qwen3 {label}] {qi+1:2d}/{len(items)} | Top-50={np.mean(ms50_l):.0f} ms", flush=True)
         return b50_l, ms50_l
 
-    q_dev_b50, q_dev_m50 = _run_qwen_suite("Dev-45", dev_items, s1_dev)
-    q_ha_b50, q_ha_m50 = _run_qwen_suite("Holdout-A(Audited)", ha_items, s1_ha)
-    q_hb_b50, q_hb_m50 = _run_qwen_suite("Holdout-B(Blind)", hb_items, s1_hb)
+    q_dev_b50, q_dev_m50 = _run_qwen_suite(qwen, "Dev-45", dev_items, s1_dev)
+    q_ha_b50, q_ha_m50 = _run_qwen_suite(qwen, "Holdout-A(Audited)", ha_items, s1_ha)
+    q_hb_b50, q_hb_m50 = _run_qwen_suite(qwen, "Holdout-B(Blind)", hb_items, s1_hb)
     del qwen
     clear_device_cache(device)
 

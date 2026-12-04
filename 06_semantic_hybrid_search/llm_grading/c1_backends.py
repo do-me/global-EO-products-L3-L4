@@ -10,12 +10,9 @@ All caches and logs live under `~/.cache/eo-c1-grader/` (or `$XDG_CACHE_HOME/eo-
 """
 from __future__ import annotations
 
-from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, timezone
 import hashlib
 import json
 import os
-from pathlib import Path
 import platform
 import re
 import shutil
@@ -23,6 +20,9 @@ import socket
 import subprocess
 import sys
 import time
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timezone
+from pathlib import Path
 from typing import Any, Callable
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
@@ -140,7 +140,7 @@ def detect_system_ram_gb() -> float | None:
             stat.dwLength = ctypes.sizeof(MEMORYSTATUSEX)
             if ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(stat)):
                 return round(stat.ullTotalPhys / (1024 ** 3), 1)
-    except Exception:
+    except (OSError, ValueError, AttributeError, subprocess.SubprocessError):
         pass
     return None
 
@@ -199,7 +199,7 @@ def detect_hardware() -> dict[str, Any]:
                             pass
                 if vrams:
                     cuda_vram_gb = round(max(vrams), 1)
-        except Exception:
+        except (OSError, ValueError, subprocess.SubprocessError):
             pass
 
     llama_bin = shutil.which("llama-server")
@@ -211,7 +211,7 @@ def detect_hardware() -> dict[str, Any]:
                 capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=5, check=False,
             )
             llama_build = parse_llama_server_build((vres.stdout or "") + "\n" + (vres.stderr or ""))
-        except Exception:
+        except (OSError, subprocess.SubprocessError):
             pass
 
     return {
@@ -541,7 +541,7 @@ class OpenAIBatchServerRunner:
                     err_body = ""
                     try:
                         err_body = e.read().decode("utf-8", errors="replace")[:500]
-                    except Exception:
+                    except (OSError, ValueError):
                         pass
                     if 400 <= e.code < 500 and e.code not in (408, 429):
                         raise RuntimeError(f"HTTP {e.code} from {url} (request {idx}): {err_body or e.reason}") from e

@@ -3,6 +3,7 @@
 # dependencies = [
 #   "duckdb>=1.5.0",
 #   "fastapi>=0.115.0",
+#   "pydantic>=2.0.0",
 #   "huggingface_hub>=0.30.0",
 #   "numpy>=1.26.0",
 #   "openpyxl>=3.1.5",
@@ -72,7 +73,6 @@ from eo_search_lib import (  # noqa: E402
     clean_description,
     collapse_product_families,
     compute_file_sha256,
-    compute_generic_family_signature,
     compute_unknown_metadata_counts,
     deterministic_topk,
     ensure_search_indexes,

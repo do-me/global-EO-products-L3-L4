@@ -27,11 +27,11 @@ Key Scientific & Methodological Principles:
 
 from __future__ import annotations
 
-from html.parser import HTMLParser
 import html
 import json
 import math
 import re
+from html.parser import HTMLParser
 from pathlib import Path
 from typing import Any
 
@@ -68,7 +68,7 @@ def strict_json_sanitize(obj: Any) -> Any:
     try:
         if pd.isna(obj):
             return None
-    except Exception:
+    except (TypeError, ValueError):
         pass
     if hasattr(obj, "item"):
         return strict_json_sanitize(obj.item())
@@ -2229,7 +2229,7 @@ def parse_26_fao_zenodo() -> list[dict[str, Any]]:
                         if s_b > n_b:
                             s_b, n_b = n_b, s_b
                         dc_boxes.append((w_b, s_b, e_b, n_b))
-                    except Exception:
+                    except (TypeError, ValueError):
                         pass
             bbox_dc = None
             if len(dc_boxes) == 1:
@@ -3450,7 +3450,6 @@ def main() -> None:
     geodes_rows = parse_35_cnes_geodes_stac()
     source_raw_batches.append(("35_cnes_geodes_stac", geodes_rows, len(geodes_rows), 0))
 
-    import html as _html
 
     _PROSE_SPAT_PATS = [
         re.compile(

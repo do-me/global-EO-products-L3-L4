@@ -50,9 +50,11 @@ ARTIFACTS_DIR = SCRIPT_DIR / "artifacts"
 ARTIFACTS_DIR.mkdir(parents=True, exist_ok=True)
 
 sys.path.insert(0, str(SCRIPT_DIR))
+# Import benchmark specs cleanly so full-catalogue evaluation uses identical ground-truth definitions
+import importlib.util
+
 from eo_search_lib import (  # noqa: E402
     DEFAULT_INDEX_RELEASE_TAG,
-    DEFAULT_MODEL_BF16,
     DuckDBLexicalIndex,
     SearchFilters,
     apply_filters_mask,
@@ -69,9 +71,6 @@ from eo_search_lib import (  # noqa: E402
     rrf_fuse,
     verify_index_alignment,
 )
-
-# Import benchmark specs cleanly so full-catalogue evaluation uses identical ground-truth definitions
-import importlib.util
 
 _b02_spec = importlib.util.spec_from_file_location("b02", SCRIPT_DIR / "02_build_policy_benchmark.py")
 _b02 = importlib.util.module_from_spec(_b02_spec)

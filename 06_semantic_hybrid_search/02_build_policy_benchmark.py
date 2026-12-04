@@ -33,8 +33,7 @@ ARTIFACTS_DIR = SCRIPT_DIR / "artifacts"
 ARTIFACTS_DIR.mkdir(parents=True, exist_ok=True)
 
 sys.path.insert(0, str(SCRIPT_DIR))
-from eo_search_lib import compute_family_signature, filter_benchmark_family_mask  # noqa: E402
-
+from eo_search_lib import filter_benchmark_family_mask  # noqa: E402
 
 # ---------------------------------------------------------------------------
 # 45 Formalized Policy-Requirement Queries (Zero Product-Name Leakage!)

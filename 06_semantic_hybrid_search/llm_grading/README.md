@@ -75,7 +75,7 @@ Caches and server logs live strictly in `~/.cache/eo-c1-grader/` (never inside t
 
 ## 4. Benchmark Provenance & Results
 
-- **Transparent provenance:** `artifacts/c1_dev_v1.json` (`16` shortlists / `160` cards) and `artifacts/c1_holdout_v1.json` (`16` shortlists / `160` cards) cover 4 EO domains (`302` unique canonical `record_id`s across `320` pairs, `0` within-shortlist duplicates). Reference grades (`gold_c1`) were produced via **two blind AI-assisted annotation passes** (`QWK = 0.9676`, `97.19%` exact match) plus **adversarial Pass 3 adjudication** of all `9/9` disagreements and a `25`-card random audit (`0` overturned; see [`c1_dataset_lock.json`](artifacts/c1_dataset_lock.json)). They constitute an **AI-assisted silver reference**, not independent human domain-expert ground truth.
+- **Transparent provenance:** `artifacts/c1_dev_v1.json` (`16` shortlists / `160` cards) and `artifacts/c1_holdout_v1.json` (`16` shortlists / `160` cards) cover 4 EO domains (`302` unique canonical `record_id`s across `320` pairs, `0` within-shortlist duplicates). Reference grades (`gold_c1`) were produced via **two blind AI-assisted annotation passes** (`QWK = 0.9676`, `97.19%` exact match) plus **adversarial Pass 3 adjudication** of all `9/9` disagreements and a `25`-card random audit (`0` overturned; see [`c1_dataset_lock.json`](artifacts/c1_dataset_lock.json)). They constitute an **AI-assisted silver reference** (distinct from independent human domain-expert ground truth).
 - **Guardrail note:** `0/320` benchmark cards carry `product_ontology_class == "non_eo_contextual"`; the non-EO override is a unit-tested production safety guardrail (`test_c1_grading.py`).
 
 ### Benchmark Summary ([`artifacts/c1_benchmark_summary.csv`](artifacts/c1_benchmark_summary.csv))

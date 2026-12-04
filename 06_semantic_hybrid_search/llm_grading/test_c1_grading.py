@@ -13,14 +13,14 @@ Runs in <1 second with zero GPU, zero network calls, and zero model downloads:
 from __future__ import annotations
 
 import argparse
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import importlib.util
 import json
-from pathlib import Path
 import sys
 import tempfile
 import threading
 import unittest
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
 from unittest.mock import patch
 
 SCRIPT_DIR = Path(__file__).resolve().parent
@@ -28,8 +28,8 @@ if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
 from c1_backends import (
-    OpenAIBatchServerRunner,
     RETRY2_SEED,
+    OpenAIBatchServerRunner,
     atomic_write_json,
     deduplicate_candidates,
     grade_shortlists_chunk,

@@ -55,7 +55,6 @@ from eo_search_lib import (  # noqa: E402
     SearchFilters,
     apply_filters_mask,
     collapse_product_families,
-    compute_generic_family_signature,
     compute_unknown_metadata_counts,
     deterministic_topk,
     ensure_search_indexes,

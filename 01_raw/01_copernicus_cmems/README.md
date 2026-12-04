@@ -13,4 +13,4 @@ uv run mine.py
 ```
 
 ## Particularities & Technical Notes
-Queries `POST https://data-be-prd.marine.copernicus.eu/api/datasets` with `variant='detailed'` rather than `variant='summary'`. This unlocks all 44 native metadata fields per product (including `abstract`, `doi`, `updateFrequencies`, `geoResolution`, `tempResolutions`, `geoExtent`, `assimilatedData`, `originatingCenter`, and `layers`). Raw dataset includes Level 3, Level 4, 13 Level 2 swath products, and unlabelled numerical models/in-situ series; Level 2 and pure in-situ station logs are deterministically filtered out in `02_preparation`.
+Queries `POST https://data-be-prd.marine.copernicus.eu/api/datasets` with `variant='detailed'` instead of `variant='summary'`. This unlocks all 44 native metadata fields per product (including `abstract`, `doi`, `updateFrequencies`, `geoResolution`, `tempResolutions`, `geoExtent`, `assimilatedData`, `originatingCenter`, and `layers`). Raw dataset includes Level 3, Level 4, 13 Level 2 swath products, and unlabelled numerical models/in-situ series; Level 2 and pure in-situ station logs are deterministically filtered out in `02_preparation`.

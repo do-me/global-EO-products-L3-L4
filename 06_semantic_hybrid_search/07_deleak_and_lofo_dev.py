@@ -28,10 +28,8 @@ from __future__ import annotations
 
 import argparse
 import hashlib
-import importlib.util
 import json
 import math
-import re
 import sys
 import time
 from pathlib import Path
@@ -53,7 +51,6 @@ from eo_search_lib import (  # noqa: E402
     compute_catalogue_content_sha256,
     compute_record_ids_sha256,
     deterministic_topk,
-    filter_benchmark_family_mask,
     load_dense_embedder,
     resolve_device,
     resolve_hf_model_revision,
@@ -75,7 +72,7 @@ def _clear_cache(device: str) -> None:
         try:
             import mlx.core as mx
             mx.clear_cache()
-        except Exception:
+        except (ImportError, AttributeError, RuntimeError):
             pass
     elif device in ("cuda", "mps"):
         try:
@@ -84,7 +81,7 @@ def _clear_cache(device: str) -> None:
                 torch.cuda.empty_cache()
             elif device == "mps" and hasattr(torch, "mps"):
                 torch.mps.empty_cache()
-        except Exception:
+        except (ImportError, AttributeError, RuntimeError):
             pass
 
 

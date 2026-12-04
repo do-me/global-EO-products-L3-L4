@@ -65,7 +65,7 @@ def _load_source_harvest_dates() -> dict[str, dt.date]:
         if m:
             try:
                 dates[sid] = dt.date.fromisoformat(m.group(1))
-            except Exception:
+            except ValueError:
                 pass
     return dates
 
@@ -93,17 +93,17 @@ def _strict_json_sanitize(obj: Any) -> Any:
     if hasattr(obj, "tolist"):
         try:
             return _strict_json_sanitize(obj.tolist())
-        except Exception:
+        except (TypeError, ValueError, AttributeError):
             pass
     if hasattr(obj, "item"):
         try:
             return _strict_json_sanitize(obj.item())
-        except Exception:
+        except (TypeError, ValueError, AttributeError):
             pass
     try:
         if pd.isna(obj):
             return None
-    except Exception:
+    except (TypeError, ValueError):
         pass
     return obj
 
@@ -1844,7 +1844,7 @@ def classify_operational_maturity(
             d_close = dt.date.fromisoformat(m_closed_title_date.group(1))
             if (harvest_date - d_close).days >= 7:
                 has_closed_title_date_before_harvest = True
-        except Exception:
+        except ValueError:
             pass
 
     is_ended_mission_note = bool(
@@ -1991,7 +1991,7 @@ def norm_none(val: Any) -> Any:
     try:
         if pd.isna(val):
             return None
-    except Exception:
+    except (TypeError, ValueError):
         pass
     return val
 
@@ -2398,7 +2398,6 @@ def main() -> None:
                 prose_bbox = prose_bbox.tolist()
             prose_sy = r.get("prose_temporal_start_year")
             prose_ey = r.get("prose_temporal_end_year")
-            prose_temp_ev = r.get("prose_temporal_evidence_sentence")
 
             # Primary EUMETSAT Navigator crosswalk for WEkEO / DestinE mirrors omitting upstream fields
             eum_p = eum_primary_map.get(raw_id or "") if sid in ("09_wekeo_dias", "08_destine_dedl_stac") else None

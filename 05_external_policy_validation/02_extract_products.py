@@ -397,7 +397,6 @@ def extract_05_kceo() -> list[dict[str, Any]]:
             bio_entries.append((f"{sh}:row{idx+2}", ind, p_raw, s_raw, u_raw))
 
     # Canonical extraction of every distinct named product cited in the KCEO Biodiversity Excel cells
-    bio_text_all = "\n".join(f"{p} | {s} | {u}" for _, _, p, s, u in bio_entries)
     bio_catalog = [
         ("Natura 2000 (N2K) Land Cover / Land Use", "Copernicus CLMS", r"Natura 2000|\bN2K\b", "https://land.copernicus.eu/local/natura", "IN_SCOPE_OPEN_L3_L4_EO", "CLMS local 10 m LC/LU product over Natura 2000 sites"),
         ("CLMS Global Hot Spot Monitoring (C-HSM)", "Copernicus CLMS", r"Hot\s*Spot\s+monitoring", "https://land.copernicus.eu/global/about-hot-spot", "IN_SCOPE_OPEN_L3_L4_EO", "CLMS protected-area land cover change mapping"),
@@ -456,7 +455,6 @@ def extract_05_kceo() -> list[dict[str, Any]]:
     # 5B. EU Urban Climate Adaptation Deep Dive (Indicators sheet)
     f_urb = d / "KCEO_Datasets_KCEO_Urban_Adaptation_Indicators.xlsx"
     df_u = pd.read_excel(f_urb, sheet_name="Indicators")
-    urb_notes = "\n".join(df_u["Source Type"].dropna().astype(str).tolist())
     urb_catalog = [
         ("Copernicus C3S Urban Climate / ERA5 Products", "Copernicus C3S", r"\bC3S\b|ERA5", "IN_SCOPE_OPEN_L3_L4_EO", "C3S urban climate reanalysis/indicators referenced across urban adaptation indicators"),
         ("Copernicus CAMS Air Quality Products", "Copernicus CAMS", r"\bCAMS\b", "IN_SCOPE_OPEN_L3_L4_EO", "CAMS atmospheric composition/air quality L4 products referenced for urban health/air quality"),

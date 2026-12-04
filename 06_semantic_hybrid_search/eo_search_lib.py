@@ -24,9 +24,9 @@ import sys
 import threading
 import time
 import urllib.request
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Iterable, Optional
-from dataclasses import dataclass, field
 
 import duckdb
 import numpy as np
@@ -189,7 +189,7 @@ def _bm25_matches_manifest_content(db_path: Path, manifest: dict[str, Any]) -> b
         if lex is not None:
             try:
                 lex.con.close()
-            except Exception:
+            except (OSError, RuntimeError, duckdb.Error):
                 pass
 
 
@@ -1323,7 +1323,7 @@ class DuckDBLexicalIndex:
                 rids = [str(r[0]) for r in rows]
                 self._db_rids = np.asarray(rids, dtype=object)
                 self._db_rid_to_idx = {r: i for i, r in enumerate(rids)}
-            except Exception:
+            except (duckdb.Error, OSError, RuntimeError):
                 pass
 
     def get_meta(self) -> dict[str, str]:

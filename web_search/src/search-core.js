@@ -107,7 +107,7 @@ const CADENCE_LABELS_DOC = {
   static_or_single_epoch: 'static/single-epoch',
 };
 
-const DUCKDB_SPLIT_RE = /[0-9!@#$%^&*()_+={}\[\]:;<>,.?~\\/|'"`\-\s]+/;
+const DUCKDB_SPLIT_RE = /[0-9!@#$%^&*()_+={}[\]:;<>,.?~\\/|'"`\-\s]+/;
 
 export function translateSubscripts(text) {
   if (!text) return '';
@@ -117,7 +117,7 @@ export function translateSubscripts(text) {
 export function normalizeEoText(text) {
   if (!text) return '';
   let s = translateSubscripts(text);
-  s = s.replace(/[/|;:,()\[\]{}_]+/g, ' ');
+  s = s.replace(/[/|;:,()[\]{}_]+/g, ' ');
   for (let i = 0; i < EO_LEXICAL_SUBS.length; i++) {
     s = s.replace(EO_LEXICAL_SUBS[i][0], EO_LEXICAL_SUBS[i][1]);
   }

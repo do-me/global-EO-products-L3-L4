@@ -55,12 +55,12 @@ CANON_PATH = REPO_ROOT / "03_harmonization" / "data" / "eo_l3_l4_canonical_produ
 
 sys.path.insert(0, str(SCRIPT_DIR))
 from eo_search_lib import (  # noqa: E402
-    DEFAULT_INDEX_RELEASE_TAG,
-    DuckDBLexicalIndex,
     _DELIVERED_VAR_PATTERNS,
     _OBSOLETE_TITLE_RE,
     _SENSOR_CONFLICT_PATTERNS,
     _VERIFIED_OUTPUT_GRID_SOURCES,
+    DEFAULT_INDEX_RELEASE_TAG,
+    DuckDBLexicalIndex,
     _extract_product_layer_and_var,
     _extract_sensor_set,
     compute_catalogue_content_sha256,
