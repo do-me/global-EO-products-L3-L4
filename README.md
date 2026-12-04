@@ -11,7 +11,7 @@ A fully reproducible, deterministic **schema-harmonized global Level-3 and Level
 
 ---
 
-## 1. What This Catalogue Is — and Is Not
+## 1. Introduction
 
 This repository helps EO researchers and analysts **discover candidate gridded L3/L4 products across institutional boundaries** (Copernicus Services, European non-Copernicus institutions, and non-EU/international providers) and trace **Copernicus Sentinel input dependencies**. It serves as a structured starting point for discovery and screening alongside primary product documentation.
 
