@@ -1,6 +1,6 @@
-# Global Harmonized L3/L4 Earth Observation Product Catalogue
+# Global Schema-Harmonized L3/L4 Earth Observation Metadata Catalogue
 
-A fully reproducible, deterministic **global Level-3 and Level-4 Earth Observation (EO) product discovery catalogue** harvested directly from **34 public space-agency, European Union, United Nations, and cloud metadata APIs** (plus the WMO OSCAR/Space variable and satellite taxonomy). Includes a hybrid search engine **evaluated against curated family rules** achieving in best hybrid config (EmbeddingGemma 2 + DuckDB BM25 + Jina v3.5): 85.45% Fam-nDCG@10 (76.67% P@1, 96.39% family Recall@10, 100.00% Hit@10) on a 60-query retrospectively audited cross-domain holdout.
+A fully reproducible, deterministic **schema-harmonized global Level-3 and Level-4 Earth Observation (EO) product metadata catalogue** harvested directly from **34 public space-agency, European Union, United Nations, and cloud metadata APIs** (plus the WMO OSCAR/Space variable and satellite taxonomy), unifying metadata schemas, processing-level ontology, spatial scopes, and provenance across heterogeneous APIs without pixel-level reprocessing or metadata gap imputation. Includes a hybrid search engine **evaluated against curated family rules** achieving in best hybrid config (EmbeddingGemma 2 + DuckDB BM25 + Jina v3.5): 85.45% Fam-nDCG@10 (76.67% P@1, 96.39% family Recall@10, 100.00% Hit@10) on a 60-query retrospectively audited cross-domain holdout.
 
 - **Interactive catalogue viewer:** [do-me.github.io/global-EO-products-L3-L4](https://do-me.github.io/global-EO-products-L3-L4/)
 - **In-browser Advanced Search (EO BM25 + 512-d EmbeddingGemma 2 + optional Qwen3-0.6B):** [do-me.github.io/global-EO-products-L3-L4/search/](https://do-me.github.io/global-EO-products-L3-L4/search/)
@@ -17,7 +17,7 @@ This repository helps EO researchers and analysts **discover candidate gridded L
 
 Keep three properties in mind when working with these tables:
 
-1. **Catalogue-inventory counts, not distinct global products.** The pipeline favors high recall so eligible L3/L4 products are not silently dropped. Deduplication is deliberately conservative (matching exact normalized DOI or pool + normalized full title). Unlinked cloud mirrors without shared DOIs, versioned releases, multi-level agency collections, and asset-level sub-collections in `29_awesome_gee_community` remain as separate rows. Treat pool totals as harmonized catalogue-inventory counts and perform task-specific screening and deduplication against primary documentation.
+1. **Catalogue-inventory counts, not distinct global products.** The pipeline favors high recall so eligible L3/L4 products are not silently dropped. Deduplication is deliberately conservative (matching exact normalized DOI or pool + normalized full title). Unlinked cloud mirrors without shared DOIs, versioned releases, multi-level agency collections, and asset-level sub-collections in `29_awesome_gee_community` remain as separate rows. Treat pool totals as schema-harmonized catalogue-inventory counts and perform task-specific screening and deduplication against primary documentation.
 2. **Structured metadata is only as complete as upstream APIs.** Agency and cloud portals frequently omit structured fields: in the canonical table, `processing_level` is null on `73.7%` of rows, `adjudicated_output_grid_meters` on `70.8%`, `temporal_cadence_class` on `69.6%`, `doi` on `68.3%`, and `platform_sensor_raw` on `50.29%` (leaving unattributed records in `unassessed_no_platform_metadata` rather than `explicit_non_sentinel`). Missing or conflicting upstream attributes remain `null`, while text-extracted hints are stored in separate provenance columns. Pair free-text search with faceted filters rather than relying on structured fields alone.
 3. **Open-API harvest boundary, not an exhaustive world census.** Only public, unauthenticated machine-readable endpoints (STAC, REST, CSW, CKAN, Elasticsearch, DCAT-AP, DataCite, Zenodo) are harvested directly. Catalogues and operational streams excluded from direct harvesting are listed explicitly in Section 3 below.
 
@@ -44,7 +44,7 @@ Every canonical record carries both `provider_pool` and `provider_jurisdiction_t
 
 ## 3. Catalogues Evaluated & Not Included
 
-The following portals, operational services, and archives were evaluated and intentionally not ingested as standalone primary sources—either because they sit outside the open gridded L3/L4 archive scope or because no public, unauthenticated machine-readable collection API is exposed:
+The following portals, operational services, and archives were evaluated and intentionally not ingested as standalone primary sources — either because they sit outside the open gridded L3/L4 archive scope or because no public, unauthenticated machine-readable collection API is exposed:
 
 | Catalogue / Portal | Why Not Directly Included | Partial or Parallel Coverage in Catalogue |
 | :--- | :--- | :--- |

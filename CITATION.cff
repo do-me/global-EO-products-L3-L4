@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-title: "Global Harmonized L3/L4 Earth Observation Product Catalogue"
+title: "Global Schema-Harmonized L3/L4 Earth Observation Metadata Catalogue"
 message: "If you use this catalogue, search engine, or mining architecture in your research, please cite it using the metadata below."
 type: dataset
 version: "4.3.1"
@@ -10,15 +10,16 @@ authors:
     orcid: "https://orcid.org/0009-0009-9673-0529"
     affiliation: "Engineering Ingegneria Informatica S.p.A., Rome, Italy; Institute of Cartography, TU Dresden, Dresden, Germany"
 abstract: >-
-  Reproducible, open-API global inventory of 39,472 canonical Level-3 and Level-4
-  Earth Observation (EO) products harvested deterministically from 34 public metadata
-  APIs (plus the WMO OSCAR/Space reference taxonomy), accompanied by a validated
-  hybrid semantic-lexical search engine (v4.3-standalone), an optional local LLM
-  thematic-fit grading module, and a static browser search interface. Dual-licensed:
-  catalogue datasets, benchmark artifacts, and documentation are licensed under
-  CC-BY-4.0 (see LICENSE-DATA); pipeline, search, and web application source code
-  (*.py, *.js, *.mjs) are licensed under the MIT License (see LICENSE). Individual
-  underlying EO datasets retain their upstream provider licenses.
+  Reproducible, open-API schema-harmonized global metadata inventory of 39,472 canonical
+  Level-3 and Level-4 Earth Observation (EO) product records harvested deterministically
+  from 34 public metadata APIs (plus the WMO OSCAR/Space reference taxonomy), unifying
+  schemas, ontology, spatial scopes, and provenance without pixel-level reprocessing or
+  gap imputation. Accompanied by a validated hybrid semantic-lexical search engine
+  (v4.3-standalone), an optional local LLM thematic-fit grading module, and a static
+  browser search interface. Dual-licensed: catalogue datasets, benchmark artifacts, and
+  documentation are licensed under CC-BY-4.0 (see LICENSE-DATA); pipeline, search, and
+  web application source code (*.py, *.js, *.mjs) are licensed under the MIT License
+  (see LICENSE). Individual underlying EO datasets retain their upstream provider licenses.
 url: "https://do-me.github.io/global-EO-products-L3-L4/"
 repository-code: "https://github.com/do-me/global-EO-products-L3-L4"
 license: "CC-BY-4.0"
