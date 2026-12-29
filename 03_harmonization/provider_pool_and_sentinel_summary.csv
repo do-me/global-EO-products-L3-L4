@@ -8,11 +8,11 @@ copernicus_services,L3; L4,False,explicit_non_sentinel,2
 copernicus_services,L3; L4,False,unassessed_no_platform_metadata,2
 copernicus_services,L3; L4,True,retrospective_or_mixed_epoch_series,2
 copernicus_services,L4,False,explicit_non_sentinel,157
-copernicus_services,L4,False,unassessed_no_platform_metadata,566
+copernicus_services,L4,False,unassessed_no_platform_metadata,568
 copernicus_services,L4,True,confirmed_input_mission,48
 copernicus_services,L4,True,retrospective_or_mixed_epoch_series,38
 copernicus_services,,False,explicit_non_sentinel,266
-copernicus_services,,False,unassessed_no_platform_metadata,2061
+copernicus_services,,False,unassessed_no_platform_metadata,2064
 copernicus_services,,True,confirmed_input_mission,321
 copernicus_services,,True,retrospective_or_mixed_epoch_series,124
 eu_non_copernicus,L1,True,confirmed_input_mission,1

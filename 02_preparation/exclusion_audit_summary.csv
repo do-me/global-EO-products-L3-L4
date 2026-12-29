@@ -1,9 +1,9 @@
 source_id,raw_records_mined,excluded_non_eo_or_non_dataset,excluded_l0_l1_l2_or_visualisation,excluded_pure_insitu_station_logs,prepared_l3_l4_records,pct_missing_spatial_res_raw,pct_missing_temporal_start_raw,pct_missing_doi_raw
 01_copernicus_cmems,307,0,14,1,292,30.8,1.7,0.3
 02_copernicus_clms,270,0,0,0,270,13.3,10.0,100.0
-03_copernicus_c3s_cds,144,0,0,7,137,100.0,2.2,2.9
-04_copernicus_cams_ads,16,0,0,0,16,100.0,0.0,0.0
-05_copernicus_cems_ewds,12,0,0,0,12,100.0,0.0,0.0
+03_copernicus_c3s_cds,148,0,0,7,141,1.4,2.1,2.8
+04_copernicus_cams_ads,16,0,0,0,16,0.0,0.0,0.0
+05_copernicus_cems_ewds,13,0,0,0,13,0.0,0.0,0.0
 06_copernicus_cems_gfm_eodc,58,0,27,0,31,77.4,0.0,87.1
 07_ec_jrc_data_catalogue,4370,2083,0,0,2287,99.3,67.1,100.0
 08_destine_dedl_stac,348,0,119,11,218,66.1,0.5,13.8

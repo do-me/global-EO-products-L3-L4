@@ -65,7 +65,11 @@ def main() -> None:
         if not stage_dir.exists():
             continue
         for p in sorted(stage_dir.rglob("*")):
-            if p.is_file() and not p.name.startswith(".") and "__pycache__" not in p.parts:
+            if (
+                p.is_file()
+                and not any(part.startswith(".") for part in p.relative_to(REPO_ROOT).parts)
+                and "__pycache__" not in p.parts
+            ):
                 rel = p.relative_to(REPO_ROOT).as_posix()
                 digest = sha256_file(p)
                 size_b = p.stat().st_size
