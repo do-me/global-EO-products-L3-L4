@@ -943,6 +943,18 @@ def parse_02_clms() -> list[dict[str, Any]]:
     return rows
 
 
+def _clean_cads_dd_value(val: Any) -> str | None:
+    if not isinstance(val, str):
+        return clean_str(val)
+    text = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", val)
+    text = re.sub(r"(?:<br\s*/?>|\r?\n)+", "; ", text, flags=re.IGNORECASE)
+    cleaned = clean_str(text)
+    if not cleaned:
+        return None
+    cleaned = re.sub(r"(?:\s*;\s*)+", "; ", cleaned).strip(" ;")
+    return cleaned or None
+
+
 def parse_cads_stac(source_id: str, filename: str, default_org: str) -> list[dict[str, Any]]:
     rows = []
     data = json.loads((RAW_DIR / source_id / "data" / filename).read_text(encoding="utf-8"))
@@ -959,18 +971,23 @@ def parse_cads_stac(source_id: str, filename: str, default_org: str) -> list[dic
             lvls = list(dict.fromkeys(m.group(1) for m in re.finditer(r"\b(Level[- ]?[34][A-Z]?|L[34][A-Z]?)\b", desc_str)))
             if lvls:
                 lvl_raw = "; ".join(lvls)
-        temp_res = _extract_cadence_from_text(title_str, desc_str)
+        dd = c.get("_cads_data_description") if isinstance(c.get("_cads_data_description"), dict) else {}
+        spat_res = extract_stac_gsd(c) or _clean_cads_dd_value(dd.get("horizontal_resolution"))
+        temp_res = _clean_cads_dd_value(dd.get("temporal_resolution")) or _extract_cadence_from_text(title_str, desc_str)
+        update_freq = clean_str(c.get("cads:update_frequency")) or _clean_cads_dd_value(
+            dd.get("update_frequency") or dd.get("update_fequency")
+        )
         rows.append({
             "source_id": source_id,
             "raw_id": clean_str(c.get("id")),
             "title": title_str,
             "description": desc_str,
             "processing_level_raw": lvl_raw,
-            "spatial_resolution_raw": extract_stac_gsd(c),
+            "spatial_resolution_raw": spat_res,
             "temporal_resolution_raw": temp_res,
             "temporal_start_raw": t_start,
             "temporal_end_raw": t_end,
-            "update_frequency_raw": clean_str(c.get("cads:update_frequency")),
+            "update_frequency_raw": update_freq,
             "bbox_raw": bbox,
             "producing_org_raw": prod or default_org,
             "platform_sensor_raw": None,

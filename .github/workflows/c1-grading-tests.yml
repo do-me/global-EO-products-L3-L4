@@ -2,12 +2,12 @@ name: C1 LLM Grading Offline Tests & Lock Verification
 
 on:
   push:
-    branches: [main]
+    branches: [main, "release/**"]
     paths:
       - "06_semantic_hybrid_search/llm_grading/**"
       - ".github/workflows/c1-grading-tests.yml"
   pull_request:
-    branches: [main]
+    branches: [main, "release/**"]
     paths:
       - "06_semantic_hybrid_search/llm_grading/**"
       - ".github/workflows/c1-grading-tests.yml"
