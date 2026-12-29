@@ -204,7 +204,9 @@ async function initEngine(baseUrl) {
     metaPromise,
   ]);
 
-  post('initProgress', { pct: 76, message: 'Hydrating 39,472 products & verifying index alignment…' });
+  const totalRecs = Number(catMeta.meta?.total_canonical ?? catMeta.meta?.total_records ?? manifest.n_docs);
+  const totalLabel = Number.isFinite(totalRecs) && totalRecs > 0 ? `${totalRecs.toLocaleString()} ` : '';
+  post('initProgress', { pct: 76, message: `Hydrating ${totalLabel}products & verifying index alignment…` });
 
   const allRecords = [];
   for (const part of parts) {
