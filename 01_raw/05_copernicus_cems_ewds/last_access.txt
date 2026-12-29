@@ -1,11 +1,15 @@
 source_id: 05_copernicus_cems_ewds
 source_title: Copernicus Emergency Management Service (CEMS) Early Warning Data Store (EWDS) CADS STAC API
-retrieved_at_utc: 2026-11-13T10:35:13Z
+retrieved_at_utc: 2026-12-29T11:27:59Z
 http_status_summary: 200 OK
-total_records_retrieved: 12
+total_records_retrieved: 13
 endpoints_queried:
   - https://ewds.climate.copernicus.eu/api/catalogue/v1/datasets?limit=500
+  - https://ewds.climate.copernicus.eu/api/catalogue/v1/collections/cems-glofas-seasonal-reforecast
+  - https://ewds.climate.copernicus.eu/api/catalogue/v1/collections/{id}
+  - https://object-store.os-api.cci2.ecmwf.int:443/cci2-prod-catalogue/resources/{id}/layout_*.json
+notes: layout_enriched=13/13; carry_forward=1
 files_written:
   - path: data/cems_ewds_datasets.json
-    bytes: 53152
-    sha256: fd06f17fa950c8230967a83cc877e1568d09c29a127a2ff1ac60186a22345c0b
+    bytes: 80910
+    sha256: 2ee1e76b7fc63918170ee04ae1db497e8d33064ff1fd607d3723043c87aeaa1b

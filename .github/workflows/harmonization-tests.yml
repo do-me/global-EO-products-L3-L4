@@ -1,17 +1,23 @@
-name: Harmonization GeoNames Scope Unit Tests
+name: Harmonization Unit Tests
 
 on:
   push:
-    branches: [main]
+    branches: [main, "release/**"]
     paths:
-      - "03_harmonization/geo_scope_geonames.py"
-      - "03_harmonization/test_geo_scope_geonames.py"
+      - "01_raw/03_copernicus_c3s_cds/mine.py"
+      - "01_raw/04_copernicus_cams_ads/mine.py"
+      - "01_raw/05_copernicus_cems_ewds/mine.py"
+      - "02_preparation/prepare_all.py"
+      - "03_harmonization/*.py"
       - ".github/workflows/harmonization-tests.yml"
   pull_request:
-    branches: [main]
+    branches: [main, "release/**"]
     paths:
-      - "03_harmonization/geo_scope_geonames.py"
-      - "03_harmonization/test_geo_scope_geonames.py"
+      - "01_raw/03_copernicus_c3s_cds/mine.py"
+      - "01_raw/04_copernicus_cams_ads/mine.py"
+      - "01_raw/05_copernicus_cems_ewds/mine.py"
+      - "02_preparation/prepare_all.py"
+      - "03_harmonization/*.py"
       - ".github/workflows/harmonization-tests.yml"
   workflow_dispatch:
 
@@ -20,7 +26,7 @@ permissions:
 
 jobs:
   test:
-    name: GeoNames Country-Scope Tests (${{ matrix.os }})
+    name: Harmonization Unit Tests (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
@@ -34,7 +40,10 @@ jobs:
         uses: astral-sh/setup-uv@v10.4.0
         with:
           enable-cache: true
-          cache-dependency-glob: "03_harmonization/*geo_scope_geonames.py"
+          cache-dependency-glob: "03_harmonization/test_*.py"
 
       - name: Run GeoNames country-scope unit tests
         run: uv run 03_harmonization/test_geo_scope_geonames.py
+
+      - name: Run CADS parsing unit tests
+        run: uv run 03_harmonization/test_cads_parsing.py

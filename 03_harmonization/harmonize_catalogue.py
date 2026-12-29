@@ -149,6 +149,33 @@ SOURCE_AUTHORITY_RANK: dict[str, int] = {
 # ---------------------------------------------------------------------------
 # 1. Spatial Resolution Parser (strictly from spatial_resolution_raw)
 # ---------------------------------------------------------------------------
+_NON_GRID_RES_QUALIFIERS_RE = re.compile(
+    r"\(true\s+spatial\s+resolution[^)]*\)|"
+    r"\(based\s+on\s+[^)]*observations?\)|"
+    r"(?:mostly\s+)?derived\s+from\s+[\d.\s-]+(?:m|km)\s+(?:resolution\s+)?satellite\s+data|"
+    r"\b\d+(?:\.\d+)?\s*(?:m|km|meters?|metres?|kilometers?|kilometres?)\s*\(diameter\)|"
+    r"\bnative\s+resolution\s+is\s+[^.;]+|"
+    r"\b[a-z0-9]+-\d+(?:\.\d+)?\s*k?m\b(?=\s*:)|"
+    r"\bwithin\s+[^.;]*?\bof\s+the\s+coastline\b|"
+    r"\([^)]*\b(?:tropics|equator|arctic|poles?|high\s+latitudes?)\b[^)]*\band\b[^)]*\b(?:tropics|equator|arctic|poles?|high\s+latitudes?)\b[^)]*\)",
+    re.IGNORECASE,
+)
+
+
+def _normalize_resolution_text(res_str: str) -> str:
+    s = (
+        str(res_str)
+        .lower()
+        .replace("&deg;", "°")
+        .replace("\u00ba", "°")
+        .replace("\u02da", "°")
+        .replace("&#186;", "°")
+        .replace("&ordm;", "°")
+        .strip()
+    )
+    return _NON_GRID_RES_QUALIFIERS_RE.sub(" ", s).strip()
+
+
 def parse_resolution_meters(res_str: str | None) -> float | None:
     """
     Strictly parses a resolution string into meters.
@@ -162,15 +189,7 @@ def parse_resolution_meters(res_str: str | None) -> float | None:
     """
     if not res_str:
         return None
-    s = (
-        str(res_str)
-        .lower()
-        .replace("&deg;", "°")
-        .replace("\u00ba", "°")
-        .replace("&#186;", "°")
-        .replace("&ordm;", "°")
-        .strip()
-    )
+    s = _normalize_resolution_text(res_str)
     # Direct numeric string (e.g. from STAC summaries.gsd like "10" or "30.0")
     if re.match(r"^\d+(\.\d+)?$", s):
         val = float(s)
@@ -297,12 +316,15 @@ _MULTI_DAY_RE = re.compile(
     re.IGNORECASE,
 )
 
+_HOURS_LE_24 = r"(?:0?\.\d+|[1-9](?:\.\d+)?|1\d(?:\.\d+)?|2[0-3](?:\.\d+)?|24(?:\.0+)?)"
+
 _SUB_DAILY_OR_DAILY_RE = re.compile(
-    r"\b(?:sub[- ]?hourly|hourly|1[- ]?hour(?:ly)?|3[- ]?hour(?:ly)?|6[- ]?hour(?:ly)?|12[- ]?hour(?:ly)?|"
+    r"\b(?:sub[- ]?hourly|hourly|three[- ]?hourly|1[- ]?hour(?:ly)?|3[- ]?hour(?:ly)?|6[- ]?hour(?:ly)?|12[- ]?hour(?:ly)?|24[- ]?hour(?:ly)?|"
     r"every\s+[136]\s*hours?|sub[- ]?daily|twice[- ]?daily|diurnal(?!\s+cycle)|0\.\d+\s*days?|1-days?|p1d|pt\d+[hm])\b|"
     rf"{_NUM_GUARD}\b1\s*days?\b|"
     r"(?<!\d-)(?<!\bmulti[- ])\bdaily\b|"
-    r"\b\d+(?:\.\d+)?\s*(?:hr|hrs|min|mins|hours?|minutes?|seconds?)\b",
+    rf"\b{_HOURS_LE_24}\s*(?:hr|hrs|hours?)\b|"
+    r"\b\d+(?:\.\d+)?\s*(?:min|mins|minutes?|seconds?)\b",
     re.IGNORECASE,
 )
 
@@ -347,22 +369,81 @@ _STRIP_MULTIDAY_FOR_DAILY_RE = re.compile(
 )
 
 
-def _match_cadence_classes(txt: str) -> list[str]:
+_NON_CADENCE_RAW_CLAUSES_RE = re.compile(
+    r"\b(?:stored\s+)?in\s+(?:daily|monthly|yearly|annual)\s+files?\b|"
+    r"\b(?:daily|monthly|yearly|annual)\s+files?\s+containing\b|"
+    r"\(\s*a\s+version\s+containing[^)]*\)|"
+    r"\binitiali[sz]ed\b[^.;]*?\b(?:with|and\s+run\s+with)\s+a?\s*|"
+    r"\bforecasts?\s+up\s+to\s+\d+\s+hours?\b|"
+    r"\b\d+\s*hours?,\s*cent(?:re|er)d\b[^.;]*|"
+    r"\bfrom\s+\d+\s*h(?:ours?)?\s+to\s+\d+\s*h(?:ours?)?(?:\s*\([^)]*\))?|"
+    r"\b(?:lead\s+times?\s+(?:up\s+to|of)\s+\d+(?:\s*[-–]\s*\d+)?\s*(?:hours?|days?|months?)|\d+[- ]?(?:hour|day|month)\s+lead\s+time)\b|"
+    r"\b(?:and\s+)?cover(?:s|ing)?\s+\d+\s*(?:hours?|days?|months?)\b|"
+    r"\b\d+[- ]year\s+model\b",
+    re.IGNORECASE,
+)
+
+_FORECAST_HORIZON_TITLE_RE = re.compile(
+    r"\b(?:sub[- ]?)?seasonal\s+(?:forecasts?|reforecasts?|predictions?|hindcasts?|activity)\b|\bdecadal\s+predictions?\b",
+    re.IGNORECASE,
+)
+
+_STATIC_UF_RE = re.compile(
+    r"\b(?:static|single[- ]epoch|one[- ]off|once(?!\s+(?:per|a|every|or\s+twice)\b))\b",
+    re.IGNORECASE,
+)
+
+
+def _match_cadence_classes(txt: str, *, is_raw_cadence: bool = False) -> list[str]:
     txt_clean = _NON_CADENCE_SEASONAL_PHRASE_RE.sub(
         " ", _GCMD_UPPER_BOUND_RE.sub("", _ORBIT_SWATH_PAREN_RE.sub(" ", txt))
     )
+    if is_raw_cadence:
+        txt_clean = _NON_CADENCE_RAW_CLAUSES_RE.sub(" ", txt_clean).strip()
     classes: list[str] = []
     if _MULTI_DAY_RE.search(txt_clean):
         classes.append("multi_day_or_dekadal")
-    if _SUB_DAILY_OR_DAILY_RE.search(_STRIP_MULTIDAY_FOR_DAILY_RE.sub(" ", txt_clean)):
+    sub_daily_hit = bool(_SUB_DAILY_OR_DAILY_RE.search(_STRIP_MULTIDAY_FOR_DAILY_RE.sub(" ", txt_clean)))
+    if not sub_daily_hit and is_raw_cadence:
+        sub_daily_hit = bool(
+            re.search(
+                rf"^(?:day|a\s+day)$|\bfor\s+a\s+day\b|\b(?:each|per)\s+day\b|"
+                rf"\b(?:between\s+)?1\s*(?:to|and|[-–])\s*(?:[2-9]|\d{{2,}})\s*days?\b|"
+                rf"\b{_HOURS_LE_24}-(?:hr|hrs|hours?)\b|\b\d+(?:\.\d+)?-(?:min|mins|minutes?|seconds?)\b",
+                txt_clean,
+                re.IGNORECASE,
+            )
+        )
+    if sub_daily_hit:
         classes.append("sub_daily_or_daily")
-    if _MONTHLY_OR_SEASONAL_RE.search(txt_clean):
+    monthly_hit = bool(_MONTHLY_OR_SEASONAL_RE.search(txt_clean))
+    if not monthly_hit and is_raw_cadence:
+        monthly_hit = bool(
+            re.search(r"^(?:month|season)$|\b(?:or|and)\s+month\b|\bseason\s+or\s+year\b", txt_clean, re.IGNORECASE)
+        )
+    if monthly_hit:
         classes.append("monthly_or_seasonal")
-    if _MULTI_YEAR_RE.search(txt_clean):
+    multi_year_hit = bool(_MULTI_YEAR_RE.search(txt_clean))
+    if not multi_year_hit and is_raw_cadence:
+        multi_year_hit = bool(
+            re.search(
+                r"\b(?:\d{1,2}\s*[-–]\s*\d{1,2}|(?:1[1-9]|[2-9]\d))[-\s]+years?\s+"
+                r"(?:averages?|means?|statistics|aggregations?|periods?|climatolog(?:y|ies)|annual\s+and\s+monthly\s+means?)\b",
+                txt_clean,
+                re.IGNORECASE,
+            )
+        )
+    if multi_year_hit:
         classes.append("multi_year_periodic")
-    if _ANNUAL_RE.search(_MULTI_YEAR_RE.sub(" ", txt_clean)):
+    annual_hit = bool(_ANNUAL_RE.search(_MULTI_YEAR_RE.sub(" ", txt_clean)))
+    if not annual_hit and is_raw_cadence:
+        annual_hit = bool(re.search(r"^year\b|\bseason\s+or\s+year\b", txt_clean, re.IGNORECASE))
+    if annual_hit:
         classes.append("annual")
-    if re.search(r"\b(?:static|single[- ]epoch|one[- ]off|once)\b", txt_clean, re.I):
+    static_hit = bool(re.search(r"\b(?:static|single[- ]epoch|one[- ]off|once)\b", txt_clean, re.IGNORECASE))
+    if not static_hit and is_raw_cadence:
+        static_hit = bool(re.search(r"\bsingle\s+time\s+slice\b", txt_clean, re.IGNORECASE))
+    if static_hit:
         classes.append("static_or_single_epoch")
     return classes
 
@@ -400,29 +481,41 @@ def classify_cadence(
 
     # 0. Rolling BRDF/albedo/NBAR daily outputs whose title names the 16-day retrieval window (MCD43/VNP43 v006/061)
     if tr and re.search(r"\b(?:mcd43|vnp43)[a-z0-9_]*\b", f"{rid_l} {title_l}") and re.search(r"\b(?:daily|1\s*days?|1-days?)\b", tr):
-        tr_classes_chk = _match_cadence_classes(tr)
+        tr_classes_chk = _match_cadence_classes(tr, is_raw_cadence=True)
         if tr_classes_chk == ["sub_daily_or_daily"]:
             return "sub_daily_or_daily"
 
     # 0b. Monthly composite products whose title names a diurnal physical quantity (e.g. OCO-3 diurnal GPP monthly composite maps)
-    if tr and desc and re.search(r"\bmonthly\s+composite\s+maps?\b", desc, re.IGNORECASE):
-        if _match_cadence_classes(tr) == ["monthly_or_seasonal"]:
-            return "monthly_or_seasonal"
+    if (
+        tr
+        and desc
+        and re.search(r"\bmonthly\s+composite\s+maps?\b", desc, re.IGNORECASE)
+        and _match_cadence_classes(tr, is_raw_cadence=True) == ["monthly_or_seasonal"]
+    ):
+        return "monthly_or_seasonal"
 
     # 0c. Epoch-dependent or multi-level verified prose cadences take priority over partial title hints (e.g. GLOBMAP LAI semimonthly + 8-day)
     if tr and use_prose and prose_cadence_role in ("epoch_dependent_multi_cadence", "level_dependent_multi_cadence"):
-        tr_classes_p = _match_cadence_classes(tr)
+        tr_classes_p = _match_cadence_classes(tr, is_raw_cadence=True)
         if len(tr_classes_p) == 1:
             return tr_classes_p[0]
         if len(tr_classes_p) > 1:
             return None
 
-    # 1. Explicit single-cadence token in title takes priority (resolving multi-cadence collection tags when title is specific)
-    title_classes = _match_cadence_classes(title_l)
-    if len(title_classes) == 1:
-        return title_classes[0]
+    # 1. Explicit single-cadence token in title takes priority (resolving coarse GCMD range buckets when title is specific),
+    #    except when native metadata explicitly declares >= 2 distinct non-GCMD cadences (e.g. "Monthly or annual").
+    title_for_cadence = _FORECAST_HORIZON_TITLE_RE.sub(" ", title_l) if tr_native else title_l
+    title_classes = _match_cadence_classes(title_for_cadence)
     if "multi_day_or_dekadal" in title_classes and "monthly_or_seasonal" not in title_classes:
         return "multi_day_or_dekadal"
+    if (
+        tr_native
+        and not _GCMD_UPPER_BOUND_RE.search(tr_native)
+        and len(_match_cadence_classes(tr_native, is_raw_cadence=True)) >= 2
+    ):
+        return None
+    if len(title_classes) == 1:
+        return title_classes[0]
 
     # 2. Evaluate explicit temporal_resolution_raw or verified prose cadence
     if tr:
@@ -432,14 +525,14 @@ def classify_cadence(
             if start_year is not None and end_year is not None and (end_year - start_year) <= n_yr:
                 tr = ""
         if tr:
-            tr_classes = _match_cadence_classes(tr)
+            tr_classes = _match_cadence_classes(tr, is_raw_cadence=True)
             if len(tr_classes) == 1:
                 return tr_classes[0]
             if len(tr_classes) > 1:
                 return None
 
     # 3. Explicit static / single-epoch indicators in update_freq_raw ONLY when not a multi-year time series
-    if any(k in uf for k in ("static", "single-epoch", "one-off", "once")) and not (
+    if _STATIC_UF_RE.search(uf) and not (
         start_year is not None and end_year is not None and end_year > start_year
     ):
         return "static_or_single_epoch"
@@ -474,7 +567,7 @@ def extract_temporal_output_details(
     tr = (tr_src or "").strip().lower()
     if prose_cadence_role == "variable_dependent_multi_cadence" and not temp_res_raw and prose_cadence_raw:
         return prose_cadence_raw, None
-    tr_classes = _match_cadence_classes(tr) if tr else []
+    tr_classes = _match_cadence_classes(tr, is_raw_cadence=True) if tr else []
     is_gcmd_bucket_temp = bool(tr and _GCMD_UPPER_BOUND_RE.search(tr))
     has_exact_semi = bool(
         re.search(
@@ -1738,6 +1831,7 @@ def classify_operational_maturity(
         "collectionprogress:deprecated" in uf
         or any(k in uf for k in ("deprecated", "superseded", "obsolete", "retired"))
         or any(k in head.lower() for k in ("**superseded**", "[deprecated]", "[archived]", "version superseded", "dismissed)"))
+        or bool(re.search(r"\(deprecated\s+\d{4}-\d{2}-\d{2}\)", head, re.IGNORECASE))
         or any(
             p in desc_head
             for p in (
@@ -1796,7 +1890,7 @@ def classify_operational_maturity(
     has_non_ongoing_uf = bool(
         re.search(
             r"\b(?:collectionprogress:complete|completed|archived|not\s*updated|no\s*updates|"
-            r"not\s*planned|not_planned|discontinued|never|once|static|one-off|single)\b",
+            r"not\s*planned|not_planned|discontinued|never|once(?!\s+(?:per|a|every|or\s+twice)\b)|static|one-off|single)\b",
             uf,
             re.IGNORECASE,
         )
@@ -2499,7 +2593,8 @@ def main() -> None:
                 start_yr = None
             if t_start_raw and str(t_start_raw).startswith("1970-01-01") and "1970" not in (title or ""):
                 start_yr = None
-            title_yrs = [int(y) for y in re.findall(r"(?<![\d_])(19[5-9]\d|20\d\d|2100)(?![\d_])", title or "")]
+            title_for_yrs = re.sub(r"\(deprecated\s+\d{4}-\d{2}-\d{2}\)", "", title or "", flags=re.IGNORECASE)
+            title_yrs = [int(y) for y in re.findall(r"(?<![\d_])(19[5-9]\d|20\d\d|2100)(?![\d_])", title_for_yrs)]
             has_present_in_title = bool(re.search(r"\b(present|ongoing|current|now|near[- ]real[- ]time|nrt)\b", title or "", re.IGNORECASE))
             if title_yrs:
                 if has_present_in_title:
@@ -2750,6 +2845,20 @@ def main() -> None:
             harmonized_rows[idx_r]["is_ongoing_archive"] = False
             harmonized_rows[idx_r]["is_superseded_edition"] = True
             harmonized_rows[idx_r]["superseded_by_record"] = clms_present_map[key_c]
+
+    _GLOFAS_SEASONAL_REFORECAST_IDS = {
+        "05_copernicus_cems_ewds::cems-glofas-seasonal-reforecast",
+        "08_destine_dedl_stac::EO.ECMWF.DAT.CEMS_GLOFAS_SEASONAL_REFORECAST",
+        "09_wekeo_dias::EO:ECMWF:DAT:CEMS_GLOFAS_SEASONAL_REFORECAST",
+    }
+    _GLOFAS_SEASONAL_REPLACEMENT_ID = "05_copernicus_cems_ewds::cems-glofas-seasonal"
+    if any(r["record_id"] == _GLOFAS_SEASONAL_REPLACEMENT_ID for r in harmonized_rows):
+        for row in harmonized_rows:
+            if row["record_id"] in _GLOFAS_SEASONAL_REFORECAST_IDS:
+                row["operational_maturity_class"] = "deprecated_or_superseded"
+                row["is_ongoing_archive"] = False
+                row["is_superseded_edition"] = True
+                row["superseded_by_record"] = _GLOFAS_SEASONAL_REPLACEMENT_ID
 
     # Disambiguate shared collection/paper DOIs & prevent distinct-record collisions within any single catalogue
     doi_title_slugs: dict[tuple[str, str], set[str]] = {}

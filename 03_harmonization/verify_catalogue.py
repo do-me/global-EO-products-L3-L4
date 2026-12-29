@@ -835,6 +835,135 @@ def main() -> None:
             f"ibi_narrowed={cmems_ibi_narrowed}, us_ga_ge={us_georgia_as_ge}, gn_refined={gn_regional_filled}"
         )
 
+    # Check Y: ECMWF CADS layout.json Enrichment (C3S CDS, CAMS ADS, CEMS EWDS)
+    c3s_y = df_all[df_all["source_catalogue"] == "03_copernicus_c3s_cds"]
+    cams_y = df_all[df_all["source_catalogue"] == "04_copernicus_cams_ads"]
+    cems_y = df_all[df_all["source_catalogue"] == "05_copernicus_cems_ewds"]
+
+    def _cads_row(src: str, rid: str) -> pd.Series | None:
+        m = df_all[(df_all["source_catalogue"] == src) & (df_all["raw_id"] == rid)]
+        return m.iloc[0] if len(m) == 1 else None
+
+    c3s_s_rate = float(c3s_y["spatial_resolution_raw"].notna().mean()) if len(c3s_y) else 0.0
+    c3s_m_rate = float(c3s_y["spatial_resolution_meters"].notna().mean()) if len(c3s_y) else 0.0
+    c3s_t_rate = float(c3s_y["temporal_resolution_raw"].notna().mean()) if len(c3s_y) else 0.0
+    cams_s_rate = float(cams_y["spatial_resolution_raw"].notna().mean()) if len(cams_y) else 0.0
+    cams_m_rate = float(cams_y["spatial_resolution_meters"].notna().mean()) if len(cams_y) else 0.0
+    cams_t_rate = float(cams_y["temporal_resolution_raw"].notna().mean()) if len(cams_y) else 0.0
+    cems_s_rate = float(cems_y["spatial_resolution_raw"].notna().mean()) if len(cems_y) else 0.0
+    cems_m_rate = float(cems_y["spatial_resolution_meters"].notna().mean()) if len(cems_y) else 0.0
+    cems_t_rate = float(cems_y["temporal_cadence_class"].notna().mean()) if len(cems_y) else 0.0
+
+    y_benchmarks = [
+        ("03_copernicus_c3s_cds", "reanalysis-era5-single-levels", 27830.0, "sub_daily_or_daily"),
+        ("03_copernicus_c3s_cds", "reanalysis-era5-single-levels-timeseries", 27830.0, "sub_daily_or_daily"),
+        ("03_copernicus_c3s_cds", "reanalysis-era5-land", 11132.0, "sub_daily_or_daily"),
+        ("03_copernicus_c3s_cds", "reanalysis-era5-land-timeseries", 11132.0, "sub_daily_or_daily"),
+        ("03_copernicus_c3s_cds", "sis-european-risk-extreme-precipitation-indicators", 2226.4, None),
+        ("03_copernicus_c3s_cds", "sis-european-wind-storm-synthetic-events", 4400.0, None),
+        ("03_copernicus_c3s_cds", "sis-water-level-change-indicators-cmip6", 11132.0, None),
+        ("03_copernicus_c3s_cds", "projections-climate-atlas", 27830.0, None),
+        ("03_copernicus_c3s_cds", "satellite-land-cover", 300.0, "annual"),
+        ("03_copernicus_c3s_cds", "satellite-sea-ice-thickness", 12500.0, None),
+        ("03_copernicus_c3s_cds", "satellite-carbon-dioxide", 111320.0, None),
+        ("04_copernicus_cams_ads", "cams-global-reanalysis-eac4", 83490.0, "sub_daily_or_daily"),
+        ("04_copernicus_cams_ads", "cams-gridded-solar-radiation", 11132.0, "sub_daily_or_daily"),
+        ("05_copernicus_cems_ewds", "cems-glofas-forecast", 5566.0, "sub_daily_or_daily"),
+        ("05_copernicus_cems_ewds", "efas-historical", 1855.3, "sub_daily_or_daily"),
+    ]
+    y_bench_ok = True
+    for src, rid, exp_m, exp_cad in y_benchmarks:
+        row_y = _cads_row(src, rid)
+        if row_y is None or pd.isna(row_y["spatial_resolution_meters"]) or float(row_y["spatial_resolution_meters"]) != exp_m:
+            y_bench_ok = False
+        if row_y is None:
+            y_bench_ok = False
+        elif exp_cad is None:
+            if pd.notna(row_y["temporal_cadence_class"]):
+                y_bench_ok = False
+        elif row_y["temporal_cadence_class"] != exp_cad:
+            y_bench_ok = False
+
+    y_null_guards = [
+        ("04_copernicus_cams_ads", "cams-europe-air-quality-forecasts-optimised-at-observation-sites", "sub_daily_or_daily"),
+        ("04_copernicus_cams_ads", "cams-solar-radiation-timeseries", None),
+        ("03_copernicus_c3s_cds", "projections-cmip6", None),
+        ("03_copernicus_c3s_cds", "sis-tourism-snow-indicators", None),
+        ("03_copernicus_c3s_cds", "satellite-lake-water-level", None),
+    ]
+    y_null_ok = all(
+        (row_n := _cads_row(src, rid)) is not None
+        and pd.isna(row_n["spatial_resolution_meters"])
+        and pd.isna(row_n["adjudicated_output_grid_meters"])
+        and (pd.isna(row_n["temporal_cadence_class"]) if exp_cad is None else row_n["temporal_cadence_class"] == exp_cad)
+        for src, rid, exp_cad in y_null_guards
+    )
+
+    y_ongoing_guards = [
+        ("03_copernicus_c3s_cds", "seasonal-monthly-single-levels"),
+        ("03_copernicus_c3s_cds", "seasonal-original-single-levels"),
+        ("04_copernicus_cams_ads", "cams-global-atmospheric-composition-forecasts"),
+    ]
+    y_ongoing_ok = all(
+        (row_o := _cads_row(src, rid)) is not None
+        and bool(row_o["is_ongoing_archive"])
+        and row_o["operational_maturity_class"] == "operational_ongoing_series"
+        for src, rid in y_ongoing_guards
+    )
+
+    y_glofas_superseded_ids = (
+        "05_copernicus_cems_ewds::cems-glofas-seasonal-reforecast",
+        "08_destine_dedl_stac::EO.ECMWF.DAT.CEMS_GLOFAS_SEASONAL_REFORECAST",
+        "09_wekeo_dias::EO:ECMWF:DAT:CEMS_GLOFAS_SEASONAL_REFORECAST",
+    )
+    y_glofas_superseded_ok = all(
+        len(m_g := df_all[df_all["record_id"] == rid]) == 1
+        and m_g.iloc[0]["operational_maturity_class"] == "deprecated_or_superseded"
+        and pd.notna(m_g.iloc[0]["is_ongoing_archive"])
+        and not bool(m_g.iloc[0]["is_ongoing_archive"])
+        and bool(m_g.iloc[0]["is_superseded_edition"])
+        and m_g.iloc[0]["superseded_by_record"] == "05_copernicus_cems_ewds::cems-glofas-seasonal"
+        for rid in y_glofas_superseded_ids
+    ) and (
+        (row_gr := _cads_row("05_copernicus_cems_ewds", "cems-glofas-seasonal-reforecast")) is not None
+        and row_gr["temporal_start_year"] == 1981
+        and row_gr["temporal_end_year"] == 2023
+        and str(row_gr["doi"]) == "10.24381/cds.0aa9b9dd"
+        and float(row_gr["spatial_resolution_meters"]) == 5566.0
+    )
+
+    y_ok = (
+        len(cems_y) == 13
+        and c3s_s_rate >= 0.95
+        and c3s_m_rate >= 0.90
+        and c3s_t_rate >= 0.95
+        and cams_s_rate == 1.0
+        and cams_m_rate >= 0.85
+        and cams_t_rate == 1.0
+        and cems_s_rate == 1.0
+        and cems_m_rate == 1.0
+        and cems_t_rate == 1.0
+        and y_bench_ok
+        and y_null_ok
+        and y_ongoing_ok
+        and y_glofas_superseded_ok
+    )
+    if y_ok:
+        checks_passed += 1
+        benchmarks.append(
+            (
+                "ECMWF CADS layout.json Enrichment (C3S, CAMS, CEMS)",
+                "PASS",
+                f"c3s_m={c3s_m_rate:.1%}, cams_m={cams_m_rate:.1%}, cems={len(cems_y)}({cems_m_rate:.1%}), bench={len(y_benchmarks)}/{len(y_benchmarks)}, null_guards={len(y_null_guards)}/{len(y_null_guards)}, ongoing={len(y_ongoing_guards)}/{len(y_ongoing_guards)}, glofas_sup=3/3",
+            )
+        )
+    else:
+        issues_found.append(
+            f"Check Y failed: c3s=({c3s_s_rate:.1%}/{c3s_m_rate:.1%}/{c3s_t_rate:.1%}), "
+            f"cams=({cams_s_rate:.1%}/{cams_m_rate:.1%}/{cams_t_rate:.1%}), "
+            f"cems={len(cems_y)}({cems_s_rate:.1%}/{cems_m_rate:.1%}/{cems_t_rate:.1%}), bench={y_bench_ok}, null_guards={y_null_ok}, ongoing={y_ongoing_ok}, glofas_sup={y_glofas_superseded_ok}"
+        )
+
     print("=" * 92)
     print(f"VERIFICATION REPORT ({checks_passed} core test suites passed, {len(issues_found)} issues)")
     print(f"Max single file size in repo: {max_file_mb:.2f} MB ({max_file_path})")
