@@ -1,6 +1,6 @@
 # Global Schema-Harmonized L3/L4 Earth Observation Metadata Catalogue
 
-A fully reproducible, deterministic **schema-harmonized global Level-3 and Level-4 Earth Observation (EO) product metadata catalogue** harvested directly from **34 public space-agency, European Union, United Nations, and cloud metadata APIs** (plus the WMO OSCAR/Space variable and satellite taxonomy), unifying metadata schemas, processing-level ontology, spatial scopes, and provenance across heterogeneous APIs without pixel-level reprocessing or metadata gap imputation. Includes a hybrid search engine **evaluated against curated family rules** achieving in best hybrid config (EmbeddingGemma 2 + DuckDB BM25 + Jina v3.5): 85.45% Fam-nDCG@10 (76.67% P@1, 96.39% family Recall@10, 100.00% Hit@10) on a 60-query retrospectively audited cross-domain holdout.
+A fully reproducible, deterministic **schema-harmonized global Level-3 and Level-4 Earth Observation (EO) product metadata catalogue** harvested directly from **35 public space-agency, European Union, United Nations, and cloud metadata APIs** (plus the WMO OSCAR/Space variable and satellite taxonomy), unifying metadata schemas, processing-level ontology, spatial scopes, and provenance across heterogeneous APIs without pixel-level reprocessing or metadata gap imputation. Includes a hybrid search engine **evaluated against curated family rules** achieving in best hybrid config (EmbeddingGemma 2 + DuckDB BM25 + Jina v3.5): 85.45% Fam-nDCG@10 (76.67% P@1, 96.39% family Recall@10, 100.00% Hit@10) on a 60-query retrospectively audited cross-domain holdout (frozen v4.3 benchmark).
 
 - **Interactive catalogue viewer:** [do-me.github.io/global-EO-products-L3-L4](https://do-me.github.io/global-EO-products-L3-L4/)
 - **In-browser Advanced Search (EO BM25 + 512-d EmbeddingGemma 2 + optional Qwen3-0.6B):** [do-me.github.io/global-EO-products-L3-L4/search/](https://do-me.github.io/global-EO-products-L3-L4/search/)
@@ -18,7 +18,7 @@ This repository helps EO researchers and analysts **discover candidate gridded L
 Keep three properties in mind when working with these tables:
 
 1. **Catalogue-inventory counts (distinct records per source).** The pipeline favors high recall so eligible L3/L4 products are not silently dropped. Deduplication is deliberately conservative (matching exact normalized DOI or pool + normalized full title). Unlinked cloud mirrors without shared DOIs, versioned releases, multi-level agency collections, and asset-level sub-collections in `29_awesome_gee_community` remain as separate rows. Treat pool totals as schema-harmonized catalogue-inventory counts and perform task-specific screening and deduplication against primary documentation.
-2. **Structured metadata is only as complete as upstream APIs.** Agency and cloud portals frequently omit structured fields: in the canonical table, `processing_level` is null on `73.7%` of rows, `adjudicated_output_grid_meters` on `70.8%`, `temporal_cadence_class` on `69.6%`, `doi` on `68.3%`, and `platform_sensor_raw` on `50.29%` (leaving unattributed records in `unassessed_no_platform_metadata` instead of `explicit_non_sentinel`). Missing or conflicting upstream attributes remain `null`, while text-extracted hints are stored in separate provenance columns. Pair free-text search with faceted filters instead of relying on structured fields alone.
+2. **Structured metadata is only as complete as upstream APIs.** Agency and cloud portals frequently omit structured fields: in the canonical table, `processing_level` is null on `73.6%` of rows, `adjudicated_output_grid_meters` on `70.5%`, `temporal_cadence_class` on `69.5%`, `doi` on `68.2%`, and `platform_sensor_raw` on `50.37%` (leaving unattributed records in `unassessed_no_platform_metadata` instead of `explicit_non_sentinel`). Missing or conflicting upstream attributes remain `null`, while text-extracted hints are stored in separate provenance columns. Pair free-text search with faceted filters instead of relying on structured fields alone.
 3. **Open-API harvest boundary.** Only public, unauthenticated machine-readable endpoints (STAC, REST, CSW, CKAN, Elasticsearch, DCAT-AP, DataCite, Zenodo) are harvested directly. Catalogues and operational streams excluded from direct harvesting are listed explicitly in Section 3 below.
 
 ---
@@ -27,15 +27,15 @@ Keep three properties in mind when working with these tables:
 
 | Stage / Dimension | Count | Notes |
 | :--- | ---: | :--- |
-| **Upstream sources (`01_raw/`)** | **35** | `34` EO product catalogues + `1` WMO OSCAR/Space reference taxonomy (`1,300` variable/satellite rows) |
-| **Raw records parsed** | **50,263** | Parsed across `34` product catalogues (`52,612` total retrieved across all `35` `last_access.txt` endpoints) |
-| **Prepared L3/L4 records (`02_preparation/`)** | **40,116** | Excludes `4,652` logged L0–L2/aerial/in-situ records (`2,624` L0–L2/aerial + `2,028` in-situ), `4,694` pre-excluded non-EO records, and `801` within-source duplicates |
-| **Canonical catalogue records (`03_harmonization/`)** | **39,472** | `33,248` strict EO + `6,224` flagged sensitivity/hybrid/reference (`611` mirror groups collapsing `644` duplicates); plus `60` explicit sub-product variant rows |
-| — `copernicus_services` | **3,831** | `CMEMS`, `CLMS`, `C3S`, `CAMS`, `CEMS` (incl. `GHSL`, `GFM`, `GloFAS`, `EFAS`, `EDO/GDO`, `EFFIS/GWIS`, Rapid Mapping & Risk and Recovery `EMSR`/`EMSN`), and `COP_DEM` |
-| — `eu_non_copernicus` | **5,027** | `2,859` EU-27 national/EC agencies (JRC, EEA, EMODnet, DLR, CNES GEODES/Theia, VITO, OpenGeoHub), `1,760` European space/met IGOs (ESA, EUMETSAT/SAFs, ECMWF DestinE), `408` Copernicus Associated States (UK, NO, IS under Reg. (EU) 2021/696) |
+| **Upstream sources (`01_raw/`)** | **36** | `35` EO product catalogues + `1` WMO OSCAR/Space reference taxonomy (`1,300` variable/satellite rows) |
+| **Raw records parsed** | **50,373** | Parsed across `35` product catalogues (`52,777` total retrieved across all `36` `last_access.txt` endpoints) |
+| **Prepared L3/L4 records (`02_preparation/`)** | **40,179** | Excludes `4,699` logged records (`2,649` L0–L2/aerial + `2,029` in-situ + `21` AVISO+ non-dataset/auxiliary/duplicate-alias DOIs), `4,694` pre-excluded non-EO records, and `801` within-source duplicates |
+| **Canonical catalogue records (`03_harmonization/`)** | **39,535** | `33,310` strict EO + `6,225` flagged sensitivity/hybrid/reference (`611` mirror groups collapsing `644` duplicates); plus `68` explicit sub-product variant rows |
+| — `copernicus_services` | **3,838** | `CMEMS`, `CLMS`, `C3S`, `CAMS`, `CEMS` (incl. `GHSL`, `GFM`, `GloFAS`, `EFAS`, `EDO/GDO`, `EFFIS/GWIS`, Rapid Mapping & Risk and Recovery `EMSR`/`EMSN`), and `COP_DEM` |
+| — `eu_non_copernicus` | **5,083** | `2,915` EU-27 national/EC agencies (JRC, EEA, EMODnet, DLR, CNES GEODES/Theia, CNES/CLS AVISO+ ODATIS, VITO, OpenGeoHub), `1,760` European space/met IGOs (ESA, EUMETSAT/SAFs, ECMWF DestinE), `408` Copernicus Associated States (UK, NO, IS under Reg. (EU) 2021/696) |
 | — `non_eu` | **30,614** | `28,267` third-country agencies & consortia (NASA, NOAA, USGS, U.S. GHG Center, JAXA, NRCan, GA DEA, DE Africa/Pacific, INPE, WRI, Esri), `2,322` UN/international bodies (FAO GISMGR & Geospatial CKAN, UNEP-WCMC, WMO, GEO BON), `25` Swiss institutions (`european_esa_non_copernicus_state`) |
-| **Documented Sentinel input (canonical)** | **2,280** | `674` Copernicus Services, `591` EU non-Copernicus, `1,015` non-EU (`1,606` outside Copernicus); separates `confirmed_input_mission` / `retrospective_or_mixed_epoch_series` from `explicit_non_sentinel`, target-grid references (`HLSL30`), and `unassessed_no_platform_metadata` |
-| **Internal QA (`04_validation_and_review/`)** | **PASS** | `26` structural/ontology suites (incl. CEMS `EMSN` pool hygiene & GeoNames country-scope invariants), `26` QA assertions, `77/77` checked EU policy families, `40/40` GCOS ECV groups, `79/79` curated product & holdout checks |
+| **Documented Sentinel input (canonical)** | **2,290** | `674` Copernicus Services, `601` EU non-Copernicus, `1,015` non-EU (`1,616` outside Copernicus); separates `confirmed_input_mission` / `retrospective_or_mixed_epoch_series` from `explicit_non_sentinel`, target-grid references (`HLSL30`), and `unassessed_no_platform_metadata` |
+| **Internal QA (`04_validation_and_review/`)** | **PASS** | `28` structural/ontology suites (incl. ECMWF CADS `layout.json`, AVISO+ ODATIS, CEMS `EMSN` pool hygiene & GeoNames country-scope invariants), `26` QA assertions, `77/77` checked EU policy families, `40/40` GCOS ECV groups, `79/79` curated product & holdout checks |
 | **External policy validation (`05_external_policy_validation/`)** | **90.4% strict / 96.1% broad** | `208/230` (`90.4%` exact/compatible) and `221/230` (`96.1%` incl. related) across `8` strictly independent international & U.S. policy benchmarks (`313/335 = 93.4%` strict / `326/335 = 97.3%` broad across all `10` tracks; `1,442/1,739 = 82.9%` strict / `1,526/1,739 = 87.8%` broad USGEO EOA 2023 KPSO-weighted) |
 
 Every canonical record carries both `provider_pool` and `provider_jurisdiction_tier` so analysts can compare counts across EU-27, Copernicus-associated, and ESA boundaries. Full column-level completeness is reported in [`03_harmonization/schema_completeness_report.csv`](03_harmonization/schema_completeness_report.csv), pool and Sentinel breakdowns in [`03_harmonization/provider_pool_and_sentinel_summary.csv`](03_harmonization/provider_pool_and_sentinel_summary.csv), and per-source filtering counts in [`02_preparation/exclusion_audit_summary.csv`](02_preparation/exclusion_audit_summary.csv).
@@ -59,7 +59,7 @@ The following portals, operational services, and archives were evaluated and int
 | **Instantaneous L2 Event Streams & Raw Archives** (e.g., EUMETSAT MTG FCI Active Fire `EO:EUM:DAT:0801`/`0682`, NASA PO.DAAC `G-REALM` `10.5067/UCLRS-GREV2` classified as `Level 2`, raw Sentinel/Landsat L1–L2, aerial orthophotos, discrete stations) | Raw L0–L2 sensor imagery, aerial photography, discrete station logs, real-time NWP feeds, and upstream `Level 2` products/event streams fall outside the L3/L4 inclusion criteria. | Excluded deterministically and logged in `02_preparation/data/excluded_records_log.parquet`; gridded daily/monthly fire CDRs (`EO:EUM:DAT:0148`, `MSG:FRPGRID-SEVIRI`) and Pre-SWOT L3/L4 lake area/storage series (`10.5067/UCLRS-AREV2`, `STOV2`) are retained. |
 | **Auth-Gated Inland Water Altimetry Portals** (`Hydroweb.next`, `DAHITI`) | Require personal API keys/registration (`HTTP 403` / connection reset without auth) and serve virtual-station inland water height time series instead of global gridded raster archives. | Surface water occurrence and altimetry-derived L3/L4 lake products are covered via `02_copernicus_clms` (Lake/River Water Level), `14_ceos_fedeo_agencies` (`Lakes_cci`), `16_nasa_cmr` (`Pre-SWOT`), and `22_data_terra_inpe_dea`. |
 | **NASA VEDA Dashboard STAC** (`openveda.cloud/api/stac`) | Mixes single-event disaster visualizations, Doppler radar/tornado storymap layers, demo collections, and commercial Planet/Maxar subsets alongside mirrored CMR holdings. | Federal multi-agency L3/L4 GHG inventories, inversions, and flux grids are harvested cleanly via primary `33_us_ghg_center_stac` (`earth.gov/ghgcenter`), and NASA DAAC archives via `16_nasa_cmr`. |
-| **Standalone Web-Only Climate & Thematic Archives** (`Berkeley Earth`, `GloH2O MSWEP/MSWX`, `S3 World Fire Atlas`, `DHI Global Wetland Map`, `ESA WorldWater`) | Distributed via web dashboards, direct downloads, or validation-only deposits without open machine-readable STAC/REST/CSW collection APIs or DataCite dataset DOIs (`Berkeley Earth` is also primarily gridded in-situ station interpolation). | Outside the automated API harvest boundary; parallel gridded datasets (`GLEAM4`, `CHIRPS`, `GPM IMERG`, `Fire_cci`, `GLC-SHARE`, `GMIA v5`, `MIRCA2000`, `MIRCA-OS`, `LANID-US`, `MIrAD-US`, `WFDEI`) are indexed via Sources `01`–`35`. |
+| **Standalone Web-Only Climate & Thematic Archives** (`Berkeley Earth`, `GloH2O MSWEP/MSWX`, `S3 World Fire Atlas`, `DHI Global Wetland Map`, `ESA WorldWater`) | Distributed via web dashboards, direct downloads, or validation-only deposits without open machine-readable STAC/REST/CSW collection APIs or DataCite dataset DOIs (`Berkeley Earth` is also primarily gridded in-situ station interpolation). | Outside the automated API harvest boundary; parallel gridded datasets (`GLEAM4`, `CHIRPS`, `GPM IMERG`, `Fire_cci`, `GLC-SHARE`, `GMIA v5`, `MIRCA2000`, `MIRCA-OS`, `LANID-US`, `MIrAD-US`, `WFDEI`) are indexed via Sources `01`–`36`. |
 
 Full per-source API endpoints, processing-level rules, and attribution logic are documented in [`docs/SOURCES.md`](docs/SOURCES.md).
 
@@ -74,7 +74,7 @@ Full per-source API endpoints, processing-level rules, and attribution logic are
 ├── MANIFEST.json & SHA256SUMS.txt                    # Cryptographic provenance & API timestamp manifest
 ├── build_manifest.py                                 # `uv run` script regenerating MANIFEST.json & SHA256SUMS.txt
 ├── docs/
-│   ├── SOURCES.md                                    # Processing-level ontology, 35-source registry & boundaries
+│   ├── SOURCES.md                                    # Processing-level ontology, 36-source registry & boundaries
 │   ├── index.html & app.js                           # Static Tailwind CSS catalogue viewer
 │   ├── sources.html                                  # HTML / Raw Markdown viewer for docs/SOURCES.md
 │   ├── build_viewer_data.py                          # `uv run` script exporting sharded index & detail chunks
@@ -83,7 +83,7 @@ Full per-source API endpoints, processing-level rules, and attribution logic are
 │   ├── search/index.html, vite.config.js & package.json  # Client-side EO BM25 + Transformers.js v4 (WebGPU/WASM) UI
 │   ├── src/                                          # search-core.js, search.worker.js, exporters.js, main.js
 │   └── tests/engine.test.mjs                         # Automated BM25, 512-d int8, Hard-Limits & collapse tests
-├── .github/workflows/                                # CI: Pages build/deploy (`pages.yml`), GeoNames & C1 offline tests
+├── .github/workflows/                                # CI: Pages build/deploy (`pages.yml`), harmonization & C1 offline tests
 │
 ├── 01_raw/                                           # Native API harvests (mine.py, README.md, last_access.txt, data/)
 │   ├── 01_copernicus_cmems/ .. 29_awesome_gee_community/
@@ -92,7 +92,8 @@ Full per-source API endpoints, processing-level rules, and attribution logic are
 │   ├── 32_nrcan_ccmeo_stac/                          # Natural Resources Canada (CCMEO) Datacube STAC
 │   ├── 33_us_ghg_center_stac/                        # U.S. Greenhouse Gas Center (NASA / EPA / NIST / NOAA) STAC
 │   ├── 34_fao_geospatial_catalog_ckan/               # FAO Hand-in-Hand Geospatial & Map Catalog (CKAN / ISO-19115)
-│   └── 35_cnes_geodes_stac/                          # CNES GEODES STAC (THEIA / Form@Ter / SAGSA)
+│   ├── 35_cnes_geodes_stac/                          # CNES GEODES STAC (THEIA / Form@Ter / SAGSA)
+│   └── 36_aviso_odatis/                              # CNES / CLS AVISO+ & ODATIS ocean altimetry & climate indicators
 │
 ├── 02_preparation/                                   # Deterministic cleaning, normalization & L3/L4 filtering
 │   ├── prepare_all.py & README.md
@@ -101,13 +102,13 @@ Full per-source API endpoints, processing-level rules, and attribution logic are
 │   └── reference_taxonomies/                         # WMO OSCAR/Space variables & satellites tables
 │
 ├── 03_harmonization/                                 # Unified L3/L4 schema, ontology, GeoNames scope & institutional attribution
-│   ├── harmonize_catalogue.py, geo_scope_geonames.py, test_geo_scope_geonames.py, verify_catalogue.py & README.md
+│   ├── harmonize_catalogue.py, geo_scope_geonames.py, test_*.py, verify_catalogue.py & README.md
 │   ├── provider_pool_and_sentinel_summary.csv
 │   ├── schema_completeness_report.csv                # Non-null & null counts across all 81 harmonized columns
 │   └── data/
-│       ├── eo_l3_l4_all_catalogue_records.parquet    # 40,116 harmonized L3/L4 records (81 columns) + .jsonl parts
-│       ├── eo_l3_l4_canonical_products.parquet       # 39,472 canonical L3/L4 records (83 columns)
-│       └── eo_l3_l4_product_variants.parquet         # 60 explicit sub-product variant rows (19 columns)
+│       ├── eo_l3_l4_all_catalogue_records.parquet    # 40,179 harmonized L3/L4 records (81 columns) + .jsonl parts
+│       ├── eo_l3_l4_canonical_products.parquet       # 39,535 canonical L3/L4 records (83 columns)
+│       └── eo_l3_l4_product_variants.parquet         # 68 explicit sub-product variant rows (19 columns)
 │
 ├── 04_validation_and_review/                         # Internal QA & domain verification suites
 │   ├── validate_catalogue_benchmarks.py & README.md
@@ -139,7 +140,7 @@ All scripts use PEP 723 inline dependency metadata and require only [`uv`](https
 # 1. Re-mine any upstream endpoint (updates data/ and last_access.txt):
 uv run 01_raw/01_copernicus_cmems/mine.py
 
-# 2. Clean, normalize, and filter L3/L4 records across all 35 raw sources:
+# 2. Clean, normalize, and filter L3/L4 records across all 36 raw sources:
 uv run 02_preparation/prepare_all.py
 
 # 3. Harmonize into the unified schema and canonical table:
@@ -157,7 +158,7 @@ uv run 06_semantic_hybrid_search/export_browser_index.py --out-dir dist/data/sea
 pnpm --dir web_search test
 python3 -m http.server 8080 -d dist
 
-# 6. Launch the local Python search server (auto-downloads & SHA-256-verifies v4.3.1-indexes; or `--rebuild-index`):
+# 6. Launch the local Python search server (auto-downloads & SHA-256-verifies v4.4.0-indexes; or `--rebuild-index`):
 uv run 06_semantic_hybrid_search/04_search_server.py --port 8080 --open
 # Optional local index rebuild (auto-selects MLX / CUDA / CPU):
 uv run 06_semantic_hybrid_search/05_index_full_catalogue.py   # or `--bm25-only` (~36 s, zero models)
@@ -169,13 +170,13 @@ uv run build_manifest.py
 ```
 
 > [!IMPORTANT]
-> **Manual Harvesting vs. Automated Pages CI:** Upstream API harvesting is intentionally manual — external agency endpoints evolve, paginate differently, or experience transient outages, so no scheduled harvesting workflows run in this repository. Static site assembly and deployment run automatically in GitHub Actions ([`.github/workflows/pages.yml`](.github/workflows/pages.yml)) using `pnpm` and `uv`: CI builds `web_search/` + `docs/`, fetches the pinned `v4.3.1-indexes` release artifacts to export the compact 512-d browser search index (`dist/data/search/`, keeping `main` free of binary index blobs), runs `pnpm --dir web_search test`, and publishes the artifact via `actions/deploy-pages`. Whenever the catalogue Parquet tables are rebuilt locally, also run `uv run docs/build_viewer_data.py` so `docs/data/` stays synchronized.
+> **Manual Harvesting vs. Automated Pages CI:** Upstream API harvesting is intentionally manual because external agency endpoints evolve, paginate differently, or experience transient outages, so no scheduled harvesting workflows run in this repository. Static site assembly and deployment run automatically in GitHub Actions ([`.github/workflows/pages.yml`](.github/workflows/pages.yml)) using `pnpm` and `uv`: CI builds `web_search/` + `docs/`, fetches the pinned `v4.4.0-indexes` release artifacts to export the compact 512-d browser search index (`dist/data/search/`, keeping `main` free of binary index blobs), runs `pnpm --dir web_search test`, and publishes the artifact via `actions/deploy-pages`. Whenever the catalogue Parquet tables are rebuilt locally, also run `uv run docs/build_viewer_data.py` so `docs/data/` stays synchronized.
 
 ---
 
 ## 6. Interactive Catalogue Viewer & Browser Advanced Search (`docs/`, `web_search/`)
 
-The GitHub Pages site serves two zero-backend apps sharing the exact same **39,472 canonical products** (`34` sources), structured filter criteria (including the reconciled `Hide Deprecated / Superseded` toggle removing `622` superseded/obsolete editions), MapLibre GL bounding-box provenance drawer, and CSV/JSON/Excel/Parquet exports:
+The GitHub Pages site serves two zero-backend apps sharing the exact same **39,535 canonical products** (`35` sources), structured filter criteria (including the reconciled `Hide Deprecated / Superseded` toggle removing `627` superseded/obsolete editions), MapLibre GL bounding-box provenance drawer, and CSV/JSON/Excel/Parquet exports:
 
 - **Catalogue Viewer ([`/`](https://do-me.github.io/global-EO-products-L3-L4/)):** Fast multi-term string filter, faceted browsing, sortable columns, and HTML/Markdown source registry ([`sources.html`](https://do-me.github.io/global-EO-products-L3-L4/sources.html)).
 - **In-Browser Advanced Search ([`/search/`](https://do-me.github.io/global-EO-products-L3-L4/search/)):** Replaces plain substring matching with client-side hybrid retrieval inside a Web Worker (`@huggingface/transformers` v4, WebGPU with WASM fallback) backed by CI-exported indexes (`3.1 MB` lossless 3-field EO BM25 with `0.00` DuckDB divergence, `15.0 MB` 512-d Matryoshka `int8` vectors, `0.4 MB` filter/family metadata):

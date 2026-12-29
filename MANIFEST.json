@@ -1,10 +1,10 @@
 {
   "catalogue_title": "Global Harmonized L3/L4 Earth Observation Product Catalogue",
-  "generated_at_utc": "2026-12-29T11:42:02Z",
+  "generated_at_utc": "2026-12-29T11:57:14Z",
   "total_raw_sources": 36,
   "total_raw_records_retrieved": 52777,
   "total_files_hashed": 374,
-  "total_bytes": 1212262455,
+  "total_bytes": 1212262938,
   "sources": [
     {
       "source_id": "01_copernicus_cmems",
@@ -2151,8 +2151,8 @@
     {
       "path": "03_harmonization/README.md",
       "stage": "03_harmonization",
-      "bytes": 15350,
-      "sha256": "12252eb97be12dbe4c6ba462ced6ff578b04c2b31e8c8d599fe99ad5d589b712"
+      "bytes": 15571,
+      "sha256": "b79e162354135bd83b5cfff2766715c245f48974eee2b795207759307624b12c"
     },
     {
       "path": "03_harmonization/data/eo_l3_l4_all_catalogue_records.parquet",
@@ -2295,8 +2295,8 @@
     {
       "path": "04_validation_and_review/README.md",
       "stage": "04_validation_and_review",
-      "bytes": 17925,
-      "sha256": "9498d69cd63b5943daaf2e12b911931c9886548e13be956aadf1d981850b1ff5"
+      "bytes": 18187,
+      "sha256": "8db487f81bf2f1acc21dfb6263afde80a7ace28c01961ba1efdc6253dd135c85"
     },
     {
       "path": "04_validation_and_review/eu_policy_products_benchmark_audit.csv",
