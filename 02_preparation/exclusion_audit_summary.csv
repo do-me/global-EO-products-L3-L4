@@ -33,3 +33,4 @@ source_id,raw_records_mined,excluded_non_eo_or_non_dataset,excluded_l0_l1_l2_or_
 33_us_ghg_center_stac,37,0,2,0,35,97.1,0.0,40.0
 34_fao_geospatial_catalog_ckan,1339,491,0,0,848,48.5,66.5,100.0
 35_cnes_geodes_stac,68,0,45,0,23,8.7,0.0,100.0
+36_aviso_odatis,105,21,25,1,58,100.0,94.8,0.0

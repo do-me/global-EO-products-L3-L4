@@ -7,6 +7,7 @@ on:
       - "01_raw/03_copernicus_c3s_cds/mine.py"
       - "01_raw/04_copernicus_cams_ads/mine.py"
       - "01_raw/05_copernicus_cems_ewds/mine.py"
+      - "01_raw/36_aviso_odatis/mine.py"
       - "02_preparation/prepare_all.py"
       - "03_harmonization/*.py"
       - ".github/workflows/harmonization-tests.yml"
@@ -16,6 +17,7 @@ on:
       - "01_raw/03_copernicus_c3s_cds/mine.py"
       - "01_raw/04_copernicus_cams_ads/mine.py"
       - "01_raw/05_copernicus_cems_ewds/mine.py"
+      - "01_raw/36_aviso_odatis/mine.py"
       - "02_preparation/prepare_all.py"
       - "03_harmonization/*.py"
       - ".github/workflows/harmonization-tests.yml"
@@ -47,3 +49,6 @@ jobs:
 
       - name: Run CADS parsing unit tests
         run: uv run 03_harmonization/test_cads_parsing.py
+
+      - name: Run AVISO+ ODATIS unit tests
+        run: uv run 03_harmonization/test_aviso_odatis.py

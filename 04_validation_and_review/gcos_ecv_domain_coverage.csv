@@ -19,7 +19,7 @@ Surface wind speed and direction,15,1873,1867,\b(?:surface\s+winds?|10[- ]?m(?:e
 Precipitation,14,1673,1662,\b(?:precipitation|rainfall|rain\s+rate|\bgpm\b|\bimerg\b|\bchirps\b|\bgpcp\b|\btrmm\b|\bcmorph\b|\bpersiann\b)\b
 Ice sheets and ice shelves,13,233,221,\b(?:ice\s+sheets?|ice\s+shel(?:f|ves)|greenland\s+ice|antarctic\s+ice|grounded\s+ice)\b
 Snow,11,461,453,\b(?:snow\s+(?:cover|water\s+equivalent|depth|extent|melt|albedo|fraction)|\bswe\b|\bfsca\b|mod10|myd10)\b
-Sea level,10,980,968,\b(?:sea[- ]level|sea\s+surface\s+height|\bssh\b|sea\s+level\s+anomaly|mean\s+dynamic\s+topography|\bmdt\b)\b
+Sea level,10,1001,989,\b(?:sea[- ]level|sea\s+surface\s+height|\bssh\b|sea\s+level\s+anomaly|mean\s+dynamic\s+topography|\bmdt\b)\b
 Lakes,9,154,146,\b(?:lake\s+(?:water|surface|level|extent|quality|temperature|ice)|inland\s+water|global\s+lakes|hydrolakes)\b
 Ozone,9,441,409,\b(?:ozone|\bo3\b|total\s+column\s+ozone|stratospheric\s+ozone|tropospheric\s+ozone)\b
 Land cover,4,1615,1614,\b(?:land\s+cover|land\s+use|corine|worldcover|dynamic\s+world|glc_fcs|globcover|modis\s+land\s+cover|mcd12)\b
@@ -27,9 +27,9 @@ Lightning,4,21,18,\b(?:lightning\s+(?:flashes|imaging|detection|flash|density)|l
 Ocean-surface heat flux,4,34,30,\b(?:ocean[- ]surface\s+heat\s+flux(?:es)?|air[- ]sea\s+(?:heat\s+)?flux(?:es)?|sea[- ]surface\s+heat\s+flux(?:es)?|(?:latent(?:\s+and\s+sensible)?|sensible)\s+heat\s+flux(?:es)?|\boaflux\b|\btropflux\b|\bj-ofuro3?\b|\bseaflux\b)\b
 Permafrost,4,84,80,\b(?:permafrost|active\s+layer\s+thickness|rock\s+glacier|frozen\s+ground)\b
 River Discharge,4,304,300,\b(?:river\s+discharge|streamflow|runoff|glofas|efas)\b
-Sea state,4,565,563,\b(?:sea\s+state|significant\s+wave\s+height|ocean\s+waves?|wave\s+period|swell\s+height)\b
+Sea state,4,566,564,\b(?:sea\s+state|significant\s+wave\s+height|ocean\s+waves?|wave\s+period|swell\s+height)\b
 Upper-air Wind Speed and Direction,4,43,40,\b(?:upper[- ]air\s+winds?|atmospheric\s+motion\s+vectors?|\bamvs?\b|tropospheric\s+wind|stratospheric\s+wind|wind\s+profile|aeolus)\b
-Ocean colour,3,1577,1574,\b(?:ocean\s+colou?r|water[- ]leaving\s+radiance|remote[- ]sensing\s+reflectance|\brrs\b|globcolour|chlorophyll[- ]a)\b
+Ocean colour,3,1578,1575,\b(?:ocean\s+colou?r|water[- ]leaving\s+radiance|remote[- ]sensing\s+reflectance|\brrs\b|globcolour|chlorophyll[- ]a)\b
 Surface currents,3,303,300,\b(?:surface\s+currents?|ocean\s+currents?|geostrophic\s+currents?|oscar.*currents?|globcurrent)\b
 Above-ground biomass,2,148,146,\b(?:above[- ]?ground\s+biomass|\bagb\b|forest\s+biomass|woody\s+biomass|biomass\s+density|gedi04_b|cci\s+biomass|globbiomass)\b
 Sea-surface salinity,2,233,233,"\b(?:sea[- ]surface\s+salinity|\bsss\b|ocean\s+salinity|(?:smos|smap|aquarius).{0,35}salinity)\b"
