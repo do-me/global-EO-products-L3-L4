@@ -485,7 +485,11 @@ function updateBadgesAndChips() {
   if (p.covers_year !== null) addChip('Year', String(p.covers_year), () => { dom.year.value = ''; });
   if (p.min_end_year !== null) addChip('Min End', `>= ${p.min_end_year}`, () => { dom.minEndYear.value = ''; });
   if (p.has_url) addChip('URL', 'Has Access URL', () => { dom.hasUrl.checked = false; });
-  if (p.exclude_superseded) addChip('Filter', 'Hide Superseded (622)', () => { dom.exclDeprecated.checked = false; });
+  if (p.exclude_superseded) {
+    const depCount = state.manifest?.deprecated_docs;
+    const depLabel = depCount !== undefined ? `Hide Superseded (${Number(depCount).toLocaleString()})` : 'Hide Superseded';
+    addChip('Filter', depLabel, () => { dom.exclDeprecated.checked = false; });
+  }
   if (p.hard_limits) {
     addChip('Mode', 'Hard Limits Verified', () => {
       dom.optHardLimits.checked = false;

@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Advanced Search — Global L3/L4 EO Product Catalogue</title>
-  <meta name="description" content="In-browser hybrid semantic and keyword search across all 39,472 harmonized Level-3 and Level-4 Earth Observation products." />
+  <meta name="description" content="In-browser hybrid semantic and keyword search across all 39,535 harmonized Level-3 and Level-4 Earth Observation products." />
 </head>
 <body class="min-h-full text-slate-800 flex flex-col">
 
@@ -31,7 +31,7 @@
             </span>
           </div>
           <p class="text-xs text-slate-500 truncate">
-            In-browser keyword and semantic search across 39,472 products, with models downloaded from Hugging Face on demand
+            In-browser keyword and semantic search across 39,535 products, with models downloaded from Hugging Face on demand
           </p>
         </div>
       </div>
@@ -272,7 +272,7 @@
               </label>
             </div>
             <div class="bg-slate-50/70 border-b border-slate-100 px-3 py-1.5 flex items-center justify-between gap-2">
-              <span class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Sources (01–35)</span>
+              <span class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Sources (01–36)</span>
               <button id="btn-sources-clear" type="button" class="hidden text-[11px] font-medium text-slate-500 hover:text-slate-800 px-1.5 py-0.5 rounded hover:bg-slate-100 transition">Clear sources</button>
             </div>
             <div id="source-options" class="px-2 py-1.5 space-y-0.5 text-xs text-slate-700"></div>
@@ -350,7 +350,7 @@
       <div id="more-filters-panel" class="hidden pt-3 border-t border-slate-200/80 space-y-3">
         <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-2.5 items-end">
           <div>
-            <label for="filter-source" class="block text-[11px] font-medium text-slate-500 mb-1">Source Catalogue (34)</label>
+            <label for="filter-source" class="block text-[11px] font-medium text-slate-500 mb-1">Source Catalogue (35)</label>
             <select id="filter-source" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-slate-800 focus:border-indigo-500 focus:outline-none">
               <option value="">All Sources</option>
             </select>
@@ -426,7 +426,7 @@
               <input id="filter-has-url" type="checkbox" class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
               <span>Has Access URL</span>
             </label>
-            <label class="inline-flex items-center gap-1.5 text-xs text-slate-700 cursor-pointer select-none" title="Exclude 622 deprecated, superseded, or obsolete-titled editions (matching the Catalogue Viewer)">
+            <label class="inline-flex items-center gap-1.5 text-xs text-slate-700 cursor-pointer select-none" title="Exclude 627 deprecated, superseded, or obsolete-titled editions (matching the Catalogue Viewer)">
               <input id="filter-exclude-deprecated" type="checkbox" class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
               <span>Hide Deprecated / Superseded</span>
             </label>
@@ -505,7 +505,7 @@
           <tbody id="results-body" class="divide-y divide-slate-100 bg-white">
             <tr>
               <td colspan="8" class="px-4 py-14 text-center text-sm text-slate-400">
-                Initializing 39,472 canonical L3/L4 EO products in your browser…
+                Initializing 39,535 canonical L3/L4 EO products in your browser…
               </td>
             </tr>
           </tbody>
@@ -563,7 +563,7 @@
       </div>
       <div class="space-y-2.5 text-xs text-slate-600 leading-relaxed">
         <p>
-          Everything runs <strong>100% locally in your browser</strong> using WebGPU (with automatic CPU WebAssembly fallback) via <code class="font-mono text-slate-800">@huggingface/transformers</code> v4 across all <strong>39,472 canonical products</strong>. Enable <em>Hide Deprecated / Superseded</em> under <em>More Filters</em> to exclude the 622 superseded or obsolete editions, matching the Catalogue Viewer.
+          Everything runs <strong>100% locally in your browser</strong> using WebGPU (with automatic CPU WebAssembly fallback) via <code class="font-mono text-slate-800">@huggingface/transformers</code> v4 across all <strong>39,535 canonical products</strong>. Enable <em>Hide Deprecated / Superseded</em> under <em>More Filters</em> to exclude the 627 superseded or obsolete editions, matching the Catalogue Viewer.
         </p>
         <ul class="list-disc pl-4 space-y-1.5">
           <li><strong>Keyword (BM25) (3.1 MB):</strong> Exact lossless port of the DuckDB 3-field EO BM25 index (title 2.5&times;, keywords 1.5&times;, body 1.0&times;, EO term normalization, Porter stemmer, 571 stopwords) with zero score divergence from Python.</li>

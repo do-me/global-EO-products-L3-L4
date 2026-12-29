@@ -1,6 +1,6 @@
 # Local Hybrid Semantic Search (`06_semantic_hybrid_search`)
 
-Local hybrid search engine, CLI, web interface, and validation benchmark over all **39,472 canonical Level-3 and Level-4 Earth Observation (EO) catalogue records** from [`../03_harmonization/data/eo_l3_l4_canonical_products.parquet`](../03_harmonization/data/eo_l3_l4_canonical_products.parquet). Evaluated against curated family rules, the default hybrid configuration (`EmbeddingGemma 2 + DuckDB BM25 + Jina v3.5`) achieves **85.45% Fam-nDCG@10** (**76.67% P@1**, **96.39% family Recall@10**, **100.00% Hit@10**) on the 60-query retrospectively audited cross-domain holdout (`v4.3-standalone`).
+Local hybrid search engine, CLI, web interface, and validation benchmark over all **39,535 canonical Level-3 and Level-4 Earth Observation (EO) catalogue records** from [`../03_harmonization/data/eo_l3_l4_canonical_products.parquet`](../03_harmonization/data/eo_l3_l4_canonical_products.parquet). Evaluated against curated family rules, the default hybrid configuration (`EmbeddingGemma 2 + DuckDB BM25 + Jina v3.5`) achieves **85.45% Fam-nDCG@10** (**76.67% P@1**, **96.39% family Recall@10**, **100.00% Hit@10**) on the 60-query retrospectively audited cross-domain holdout (frozen `v4.3-standalone`).
 
 The search engine combines dense semantic embeddings (`EmbeddingGemma 2`), EO-normalized multi-field BM25 (`DuckDB >= 1.5.0` FTS keyed by `record_id` and bound to catalogue content hashes), variable/layer-role/cadence/resolution/footprint-guarded family collapsing, and optional Stage-2 neural reranking (`Jina Reranker v3.5` or `Qwen3-Reranker-0.6B`). Backends are **device-agnostic (`--device auto`)**: scripts automatically select native **MLX** on Apple Silicon (`darwin/arm64`), **PyTorch CUDA** when an NVIDIA GPU is present, or **PyTorch CPU** otherwise, with an instant `--bm25-only` lexical mode requiring zero neural weights.
 
@@ -13,7 +13,7 @@ The search engine combines dense semantic embeddings (`EmbeddingGemma 2`), EO-no
 ## 1. Quick Start (`uv run`)
 
 All scripts use PEP 723 inline dependencies and require only [`uv`](https://docs.astral.sh/uv/). Run commands from the repository root.
-Recommended quickstart (auto-downloads & SHA-256-verifies the prebuilt `v4.3.1-indexes` release assets on first launch):
+Recommended quickstart (auto-downloads & SHA-256-verifies the prebuilt `v4.4.0-indexes` release assets on first launch):
 
 ```bash
 uv run 06_semantic_hybrid_search/04_search_server.py --port 8080 --open
@@ -21,7 +21,7 @@ uv run 06_semantic_hybrid_search/04_search_server.py --port 8080 --open
 
 ### 1.1 Prebuilt Release Indexes & Local Index Rebuilds
 
-Large binary index artifacts (`full_bm25.duckdb`, `124.76 MiB` / `bm25_content_sha256 = 23488d337cf6...`; `full_embeddings_bf16.npz`, `54.25 MiB`; `full_index_manifest.json`) are excluded from git and hosted on GitHub Releases (`v4.3.1-indexes`). Both `04_search_server.py` and `04_search_cli.py` automatically fetch and verify them via `ensure_search_indexes()` when missing locally, while validating locally rebuilt `full_bm25.duckdb` files by semantic content (`bm25_content_sha256`, `record_ids_sha256`, and `catalogue_content_sha256`) instead of raw DuckDB binary page bytes:
+Large binary index artifacts (`full_bm25.duckdb`, `124.51 MiB` / `bm25_content_sha256 = 5b91b14b3d3e...`; `full_embeddings_bf16.npz`, `54.33 MiB`; `full_index_manifest.json`) are excluded from git and hosted on GitHub Releases (`v4.4.0-indexes`). Both `04_search_server.py` and `04_search_cli.py` automatically fetch and verify them via `ensure_search_indexes()` when missing locally, while validating locally rebuilt `full_bm25.duckdb` files by semantic content (`bm25_content_sha256`, `record_ids_sha256`, and `catalogue_content_sha256`) instead of raw DuckDB binary page bytes:
 
 - `--rebuild-index`: build `full_bm25.duckdb` and `full_embeddings_bf16.npz` locally from `eo_l3_l4_canonical_products.parquet` instead of downloading release binaries.
 - `--no-download-index`: disallow automatic release downloads (fail fast unless local index files are already present).
@@ -40,7 +40,7 @@ uv run 06_semantic_hybrid_search/05_index_full_catalogue.py --bm25-only
 Starts a local FastAPI server (auto-selecting `MLX` / `CUDA` / `CPU`, or `--bm25-only`) and serves the Tailwind CSS + MapLibre GL search interface (`web/`). The interface supports all ranking modes, structured facets, a **Verified (Hard Limits)** toggle (`--hard-limits`) with unknown- and unverified-metadata exclusion reporting, family-collapsed sibling drawers, interactive bounding-box maps, and a single **Download** dropdown exporting results to **CSV**, **JSON**, **Excel (`.xlsx`)**, or **Parquet**:
 
 ```bash
-# Auto-detect best backend (auto-downloads v4.3.1-indexes if absent) and open http://127.0.0.1:8080
+# Auto-detect best backend (auto-downloads v4.4.0-indexes if absent) and open http://127.0.0.1:8080
 uv run 06_semantic_hybrid_search/04_search_server.py --port 8080 --open
 
 # Optional overrides: rebuild locally, disallow download, preload reranker, or run lexical-only
@@ -86,7 +86,7 @@ Server API endpoints: `GET /api/status`, `POST /api/search` (and `GET /api/searc
 
 ### 1.4 Static Browser-Only Advanced Search (`web_search/` & GitHub Pages)
 
-A zero-backend client-side port is deployed automatically to [`https://do-me.github.io/global-EO-products-L3-L4/search/`](https://do-me.github.io/global-EO-products-L3-L4/search/) via `.github/workflows/pages.yml` (`pnpm` + Vite + `@huggingface/transformers` v4 WebGPU/WASM). `export_browser_index.py` converts the pinned `v4.3.1-indexes` release into compact gzipped browser shards (`3.1 MB` lossless 3-field EO BM25 with exact `0.00` DuckDB score parity, `15.0 MB` 512-d Matryoshka `int8` embeddings, and `0.4 MB` filter/family metadata) while pulling `onnx-community/embeddinggemma-2-ONNX` (text-only `q4`, `Apache-2.0`) and optional opt-in `onnx-community/Qwen3-Reranker-0.6B-ONNX` (`q4`, `Apache-2.0`) directly from Hugging Face in the user's browser.
+A zero-backend client-side port is deployed automatically to [`https://do-me.github.io/global-EO-products-L3-L4/search/`](https://do-me.github.io/global-EO-products-L3-L4/search/) via `.github/workflows/pages.yml` (`pnpm` + Vite + `@huggingface/transformers` v4 WebGPU/WASM). `export_browser_index.py` converts the pinned `v4.4.0-indexes` release into compact gzipped browser shards (`3.1 MB` lossless 3-field EO BM25 with exact `0.00` DuckDB score parity, `15.0 MB` 512-d Matryoshka `int8` embeddings, and `0.4 MB` filter/family metadata) while pulling `onnx-community/embeddinggemma-2-ONNX` (text-only `q4`, `Apache-2.0`) and optional opt-in `onnx-community/Qwen3-Reranker-0.6B-ONNX` (`q4`, `Apache-2.0`) directly from Hugging Face in the user's browser.
 
 ---
 
@@ -94,13 +94,13 @@ A zero-backend client-side port is deployed automatically to [`https://do-me.git
 
 The pipeline is built around two practical realities of federated EO metadata catalogues:
 
-1. **Upstream metadata is sparse:** `70.8%` of canonical records lack an adjudicated pixel grid value and `50.3%` lack structured platform metadata. Standard strict SQL filters silently drop relevant products whose metadata fields are `null`.
+1. **Upstream metadata is sparse:** `70.5%` of canonical records lack an adjudicated pixel grid value and `50.4%` lack structured platform metadata. Standard strict SQL filters silently drop relevant products whose metadata fields are `null`.
 2. **Catalogue listings are heavily versioned and mirrored:** A single scientific product family (e.g., an ESA CCI climate record or NASA MODIS product) often appears as dozens of versioned releases, annual editions, or cross-portal mirrors that would otherwise crowd out distinct alternative datasets in the Top-10.
 
 Every query runs through four deterministic stages implemented in [`eo_search_lib.py`](eo_search_lib.py) and [`06_eval_rerankers.py`](06_eval_rerankers.py):
 
 ### Stage 1 — Structured Pre-Filtering & Verified Hard-Limits Mode
-Records flagged as superseded (`is_superseded_edition = True` or obsolete/deprecated title tags) are excluded by default, leaving `38,850` active records. Optional facets (`provider_pool`, `geo_scope`, `max_grid_m`, `processing_levels`, `min_end_year`, `strict_eo_only`) are applied as a boolean mask *before* scoring in three explicit precision/recall modes:
+Records flagged as superseded (`is_superseded_edition = True` or obsolete/deprecated title tags) are excluded by default, leaving `38,908` active records. Optional facets (`provider_pool`, `geo_scope`, `max_grid_m`, `processing_levels`, `min_end_year`, `strict_eo_only`) are applied as a boolean mask *before* scoring in three explicit precision/recall modes:
 
 - **Null-Safe Discovery (Default):** Keeps records whose requested metadata attribute is `null` and applies a `1.25×` tolerance on `max_grid_m` (e.g., allowing `300 m` Sentinel-3/OLCI products on a `250 m` request). `global` also permits `hemispheric_or_pantropical` collections, and ongoing archives satisfy `min_end_year` only up to the current harvest year (`<= 2026`).
 - **Strict Known-Values (`--strict-filter` / `null_safe=False`):** Excludes records with missing (`null`) metadata on active filter facets while retaining the `1.25×` grid tolerance and broad global discovery semantics unless `--hard-limits` is enabled.
@@ -114,7 +114,7 @@ Two complementary rankers score all eligible records in parallel (Top-300 candid
 - **Reciprocal Rank Fusion (RRF):** Combines dense and lexical rankings using $S_{\text{RRF}}(d) = \frac{1.0}{60 + r_{\text{dense}}(d)} + \frac{0.6}{60 + r_{\text{bm25}}(d)}$.
 
 ### Stage 3 — Generic Sensor-, Variable-, Layer-Role- & Cadence-Guarded Family Collapsing
-Scans up to `max(top_k * 3, 200)` fused candidates and groups versioned editions and unlinked portal mirrors under the representative record without any benchmark-specific regexes (`25,183` unique generic stems across the `39,472` catalogue rows). Two candidates collapse when either:
+Scans up to `max(top_k * 3, 200)` fused candidates and groups versioned editions and unlinked portal mirrors under the representative record without any benchmark-specific regexes (`25,376` unique generic stems across the `39,535` catalogue rows). Two candidates collapse when either:
 - They share the same generic normalized title stem (`gstem:`, stripping leading catalogue codes, parenthetical tags, versions, years, and resolution tokens), **or**
 - Their 768-d dense cosine similarity reaches `near_dup_cos >= 0.94` (selected strictly on `Dev-45`).
 
@@ -164,7 +164,7 @@ Every benchmark suite is constructed deterministically in code directly against 
 ## 4. Evaluation Results (`v4.3-standalone`, locked `v4.3.0-indexes` Stage-2 baseline)
 
 > [!NOTE]
-> **Index Release Provenance (`v4.3.0-indexes` vs. `v4.3.1-indexes`):** The Stage-2 reranker tables and 8 audit artifacts below remain cryptographically locked in `artifacts/frozen_v4_config.json` (`2026-11-25`) to the immutable **`v4.3.0-indexes`** GitHub Release (`bm25_content_sha256 = a88c6a5c78c9...`). The live production search indexes (**`v4.3.1-indexes`**, `bm25_content_sha256 = 23488d337cf6...`) rebuild the canonical index after adding GeoNames country-scope refinement and CEMS `EMSN` pool hygiene, lifting Stage-1 512-d Hybrid `Fam-nDCG@10` on Dev-45 from `52.18%` to `53.00%` and `MRR@10` from `58.08%` to `59.19%` (`artifacts/full_eval_summary.csv`). To re-run Scripts `10`–`12` against `v4.3.1-indexes`, execute Step 3 (`07_deleak_and_lofo_dev.py`) first to re-freeze `frozen_v4_config.json` for the rebuilt index hashes (Section 7).
+> **Index Release Provenance (`v4.3.0-indexes` vs. `v4.4.0-indexes`):** The Stage-2 reranker tables and 8 audit artifacts below remain cryptographically locked in `artifacts/frozen_v4_config.json` (`2026-11-25`) to the immutable **`v4.3.0-indexes`** GitHub Release (`bm25_content_sha256 = a88c6a5c78c9...`). The live production search indexes (**`v4.4.0-indexes`**, `bm25_content_sha256 = 5b91b14b3d3e...`, `39,535` canonical records) rebuild the canonical index after adding ECMWF CADS `layout.json` enrichment (C3S, CAMS, CEMS) and CNES / CLS AVISO+ ODATIS (`36_aviso_odatis`), recording Stage-1 512-d Hybrid `Fam-nDCG@10 = 52.61%`, `MRR@10 = 58.97%`, `Hit@10 = 86.67%`, and `FamR@50 = 93.52%` on Dev-45 (`artifacts/full_eval_summary.csv`). To re-run Scripts `10`–`12` against `v4.4.0-indexes`, execute Step 3 (`07_deleak_and_lofo_dev.py`) first to re-freeze `frozen_v4_config.json` for the rebuilt index hashes (Section 7).
 
 ### Reading the Metrics (Plain-Language Guide)
 
@@ -256,7 +256,7 @@ Running [`11_reproducible_audits.py`](11_reproducible_audits.py) verifies all au
 
 ## 6. Hardware, Licensing & Limitations
 
-- **Auto-selected backends (`--device auto`):** Uses `MLX` (`mlx-community/embeddinggemma-2-bf16`, `jinaai/jina-reranker-v3.5-mlx`, `Qwen/Qwen3-Reranker-0.6B`) on Apple Silicon macOS; automatically switches to standard PyTorch (`google/embeddinggemma-2`, `jinaai/jina-reranker-v3.5`, `Qwen/Qwen3-Reranker-0.6B`) on CUDA GPUs and CPUs. CPU indexing of all `39,472` records is slower than GPU/MLX; use the prebuilt `v4.3.1-indexes` GitHub Release (downloaded automatically) or `--bm25-only` (`~36 s`) when rebuilding locally without an accelerator.
+- **Auto-selected backends (`--device auto`):** Uses `MLX` (`mlx-community/embeddinggemma-2-bf16`, `jinaai/jina-reranker-v3.5-mlx`, `Qwen/Qwen3-Reranker-0.6B`) on Apple Silicon macOS; automatically switches to standard PyTorch (`google/embeddinggemma-2`, `jinaai/jina-reranker-v3.5`, `Qwen/Qwen3-Reranker-0.6B`) on CUDA GPUs and CPUs. CPU indexing of all `39,535` records is slower than GPU/MLX; use the prebuilt `v4.4.0-indexes` GitHub Release (downloaded automatically) or `--bm25-only` (`~36 s`) when rebuilding locally without an accelerator.
 - **Model licenses:** `EmbeddingGemma 2` and `Qwen3-Reranker-0.6B` are `Apache-2.0`; `Jina Reranker v3.5` is `CC BY-NC 4.0` (non-commercial). All pipeline code in this directory is `MIT`; catalogue data and documentation are `CC-BY-4.0`.
 - **Evaluation bounds:** Validation is **evaluated against curated family rules** without manual TREC pooling of every unjudged retrieved record; Holdout A and Holdout B are **retrospectively audited** holdouts (not fresh single-shot unseen blind tests); relevant datasets outside the pre-defined family rules receive zero credit; and strict compliance with hard spatial/grid/date/level constraints requires `--hard-limits`.
 
@@ -265,10 +265,10 @@ Running [`11_reproducible_audits.py`](11_reproducible_audits.py) verifies all au
 ## 7. Reproducing the Full Validation Suite
 
 > [!NOTE]
-> `artifacts/frozen_v4_config.json` currently locks the published `2026-11-25` `v4.3.0-indexes` Stage-2 evaluation snapshot. When running Scripts `10`–`12` against the rebuilt **`v4.3.1-indexes`** catalogue, always run `07_deleak_and_lofo_dev.py` first (Step 3 below) so `frozen_v4_config.json` locks the current index SHA-256 hashes before `10_run_blind_holdouts.py`, `11_reproducible_audits.py`, and `12_eval_single_vs_multi_and_formats.py` verify them.
+> `artifacts/frozen_v4_config.json` currently locks the published `2026-11-25` `v4.3.0-indexes` Stage-2 evaluation snapshot. When running Scripts `10`–`12` against the rebuilt **`v4.4.0-indexes`** catalogue, always run `07_deleak_and_lofo_dev.py` first (Step 3 below) so `frozen_v4_config.json` locks the current index SHA-256 hashes before `10_run_blind_holdouts.py`, `11_reproducible_audits.py`, and `12_eval_single_vs_multi_and_formats.py` verify them.
 
 ```bash
-# 1. Build local indexes (one-time; or allow auto-download of v4.3.1-indexes)
+# 1. Build local indexes (one-time; or allow auto-download of v4.4.0-indexes)
 uv run 06_semantic_hybrid_search/05_index_full_catalogue.py
 
 # 2. (Optional) Rebuild locked benchmark JSONs from canonical catalogue
@@ -276,7 +276,7 @@ uv run 06_semantic_hybrid_search/02_build_policy_benchmark.py
 uv run 06_semantic_hybrid_search/08_build_holdout_a_external.py
 uv run 06_semantic_hybrid_search/09_build_blind_holdout_b.py
 
-# 3. Re-freeze Dev-45 config (12-entry SHA-256 + HF revision lock) for v4.3.1-indexes, then evaluate all 3 suites & run all 8 audits
+# 3. Re-freeze Dev-45 config (12-entry SHA-256 + HF revision lock) for v4.4.0-indexes, then evaluate all 3 suites & run all 8 audits
 uv run 06_semantic_hybrid_search/07_deleak_and_lofo_dev.py
 uv run 06_semantic_hybrid_search/10_run_blind_holdouts.py
 uv run 06_semantic_hybrid_search/11_reproducible_audits.py
@@ -296,7 +296,7 @@ uv run 06_semantic_hybrid_search/12_eval_single_vs_multi_and_formats.py
 ├── 01_corpus_token_and_mlx_bench.py   # Corpus length profiling & MLX throughput benchmark
 ├── 02_build_policy_benchmark.py       # Dev-45 builder (45 queries, 100 expected families -> locked JSON)
 ├── 03_index_and_eval_subset.py        # Early subset ablation script
-├── 05_index_full_catalogue.py         # Full 39,472-record index builder + full_index_manifest.json (--device auto / --bm25-only)
+├── 05_index_full_catalogue.py         # Full 39,535-record index builder + full_index_manifest.json (--device auto / --bm25-only)
 ├── 06_eval_rerankers.py               # Stage-2 reranker loaders (MLX & PyTorch, snapshot-pinned) + reranker ablations
 ├── 07_deleak_and_lofo_dev.py          # Dev-45 collapser sweep, filter ablation & frozen_v4_config.json 12-hash lock
 ├── 08_build_holdout_a_external.py     # Retrospectively audited external domain benchmark builder (Holdout A, 35 queries)

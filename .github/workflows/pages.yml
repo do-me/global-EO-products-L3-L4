@@ -17,6 +17,9 @@ on:
       - "docs/**"
       - "web_search/**"
       - "06_semantic_hybrid_search/export_browser_index.py"
+      - "06_semantic_hybrid_search/eo_search_lib.py"
+      - "06_semantic_hybrid_search/artifacts/full_index_manifest.json"
+      - "03_harmonization/data/eo_l3_l4_canonical_products.parquet"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 

@@ -383,17 +383,17 @@
       },
       {
         "rank": 3,
-        "record_id": "16_nasa_cmr::C2784888644-ORNL_CLOUD",
-        "title": "historic_landcover_xdeg_967: ISLSCP II Historical Land Cover and Land Use, 1700-1990",
-        "source": "16_nasa_cmr",
-        "siblings_collapsed": 0
-      },
-      {
-        "rank": 4,
         "record_id": "23_wri_gfw_and_resourcewatch::GFW:umd_land_cover_2000_2020",
         "title": "Land Cover 2000-2020",
         "source": "23_wri_gfw_and_resourcewatch",
         "siblings_collapsed": 1
+      },
+      {
+        "rank": 4,
+        "record_id": "16_nasa_cmr::C2784888644-ORNL_CLOUD",
+        "title": "historic_landcover_xdeg_967: ISLSCP II Historical Land Cover and Land Use, 1700-1990",
+        "source": "16_nasa_cmr",
+        "siblings_collapsed": 0
       },
       {
         "rank": 5,
@@ -690,31 +690,31 @@
       },
       {
         "rank": 2,
-        "record_id": "09_wekeo_dias::EO:ECMWF:DAT:CAMS_EUROPE_AIR_QUALITY_FORECASTS",
+        "record_id": "04_copernicus_cams_ads::cams-europe-air-quality-forecasts",
         "title": "CAMS European air quality forecasts",
-        "source": "09_wekeo_dias",
-        "siblings_collapsed": 6
+        "source": "04_copernicus_cams_ads",
+        "siblings_collapsed": 2
       },
       {
         "rank": 3,
+        "record_id": "08_destine_dedl_stac::EO.ECMWF.DAT.CAMS_EUROPE_AIR_QUALITY_FORECASTS",
+        "title": "CAMS European air quality forecasts",
+        "source": "08_destine_dedl_stac",
+        "siblings_collapsed": 1
+      },
+      {
+        "rank": 4,
         "record_id": "15_geobon_and_geokhub::GEOKHUB:jjn4h-wps46",
         "title": "Air Quality in Europe: Daily, Monthly, and Annual Maps of NO2, O3, PM10, and PM2.5 between",
         "source": "15_geobon_and_geokhub",
         "siblings_collapsed": 0
       },
       {
-        "rank": 4,
+        "rank": 5,
         "record_id": "11_eea_and_emodnet::938bea70-07fc-47e9-8559-8a09f7f92494",
         "title": "PM2.5, European air quality data, (interpolated data)",
         "source": "11_eea_and_emodnet",
         "siblings_collapsed": 6
-      },
-      {
-        "rank": 5,
-        "record_id": "07_ec_jrc_data_catalogue::jrc-luisa-ui-air-pm25-emissions-ref-2014",
-        "title": "UI - Atmospheric emissions of PM25 (LUISA Platform REF2014)",
-        "source": "07_ec_jrc_data_catalogue",
-        "siblings_collapsed": 2
       }
     ]
   },
@@ -864,7 +864,7 @@
         "record_id": "09_wekeo_dias::EO:ECMWF:DAT:EFAS_SEASONAL",
         "title": "Seasonal forecasts of river discharge and related data by the European Flood Awareness Sys",
         "source": "09_wekeo_dias",
-        "siblings_collapsed": 5
+        "siblings_collapsed": 2
       },
       {
         "rank": 2,
@@ -875,24 +875,24 @@
       },
       {
         "rank": 3,
-        "record_id": "09_wekeo_dias::EO:ECMWF:DAT:CEMS_GLOFAS_FORECAST",
-        "title": "River discharge and related forecasted data by the Global Flood Awareness System",
-        "source": "09_wekeo_dias",
-        "siblings_collapsed": 9
+        "record_id": "05_copernicus_cems_ewds::efas-seasonal",
+        "title": "Seasonal forecasts of river discharge and related data by the European Flood Awareness Sys",
+        "source": "05_copernicus_cems_ewds",
+        "siblings_collapsed": 0
       },
       {
         "rank": 4,
-        "record_id": "05_copernicus_cems_ewds::efas-historical",
-        "title": "River discharge and related historical data from the European Flood Awareness System",
-        "source": "05_copernicus_cems_ewds",
-        "siblings_collapsed": 1
+        "record_id": "09_wekeo_dias::EO:ECMWF:DAT:CEMS_GLOFAS_FORECAST",
+        "title": "River discharge and related forecasted data by the Global Flood Awareness System",
+        "source": "09_wekeo_dias",
+        "siblings_collapsed": 8
       },
       {
         "rank": 5,
-        "record_id": "09_wekeo_dias::EO:ECMWF:DAT:EFAS_REFORECAST",
-        "title": "Reforecasts of river discharge and related data by the European Flood Awareness System",
-        "source": "09_wekeo_dias",
-        "siblings_collapsed": 1
+        "record_id": "05_copernicus_cems_ewds::efas-forecast",
+        "title": "River discharge and related forecasted data by the European Flood Awareness System",
+        "source": "05_copernicus_cems_ewds",
+        "siblings_collapsed": 0
       }
     ]
   },
@@ -1152,17 +1152,17 @@
       },
       {
         "rank": 4,
-        "record_id": "10_cdse_stac::clms_ndvi_global_1km_10daily_v2_nc",
-        "title": "CLMS Normalized Difference Vegetation Index (NDVI) Global 1km 10-daily V2 (NetCDF)",
-        "source": "10_cdse_stac",
-        "siblings_collapsed": 9
-      },
-      {
-        "rank": 5,
         "record_id": "09_wekeo_dias::EO:CLMS:DAT:NDVI_LSTS_1KM_10_DAILY_V3",
         "title": "Normalised Difference Vegetation Index Statistics (Long Term 1999-2019 / Short Term 2015-2",
         "source": "09_wekeo_dias",
         "siblings_collapsed": 5
+      },
+      {
+        "rank": 5,
+        "record_id": "10_cdse_stac::clms_ndvi_global_1km_10daily_v2_nc",
+        "title": "CLMS Normalized Difference Vegetation Index (NDVI) Global 1km 10-daily V2 (NetCDF)",
+        "source": "10_cdse_stac",
+        "siblings_collapsed": 9
       }
     ]
   },
@@ -1446,16 +1446,16 @@
       },
       {
         "rank": 2,
-        "record_id": "01_copernicus_cmems::OMI_CLIMATE_SL_GLOBAL_area_averaged_anomalies",
-        "title": "Global Ocean Mean Sea Level time series and trend from Observations Reprocessing",
-        "source": "01_copernicus_cmems",
+        "record_id": "16_nasa_cmr::C2902359309-POCLOUD",
+        "title": "MERGED_TP_J1_OSTM_OST_GMSL_ASCII_V52: Global Mean Sea Level Trend from Integrated Multi-Mi",
+        "source": "16_nasa_cmr",
         "siblings_collapsed": 0
       },
       {
         "rank": 3,
-        "record_id": "16_nasa_cmr::C2902359309-POCLOUD",
-        "title": "MERGED_TP_J1_OSTM_OST_GMSL_ASCII_V52: Global Mean Sea Level Trend from Integrated Multi-Mi",
-        "source": "16_nasa_cmr",
+        "record_id": "01_copernicus_cmems::OMI_CLIMATE_SL_GLOBAL_area_averaged_anomalies",
+        "title": "Global Ocean Mean Sea Level time series and trend from Observations Reprocessing",
+        "source": "01_copernicus_cmems",
         "siblings_collapsed": 0
       },
       {

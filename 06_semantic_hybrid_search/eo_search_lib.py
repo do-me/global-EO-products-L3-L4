@@ -1,7 +1,7 @@
 """Reusable SOTA hybrid semantic + lexical EO product search library.
 
 Built specifically for the harmonized Global L3/L4 EO Product Catalogue
-(39,474 canonical products across 34 catalogues) using:
+(39,535 canonical products across 35 catalogues) using:
 - Apple Silicon MLX inference with Google EmbeddingGemma 2 (BF16 / 8-bit)
 - EO-aware structured document engineering & GCMD/boilerplate cleaning
 - DuckDB native multi-field BM25 full-text search with EO normalization
@@ -40,7 +40,7 @@ DEFAULT_MODEL_8BIT = "mlx-community/embeddinggemma-2-8bit"
 DEFAULT_PT_EMBED_MODEL = "google/embeddinggemma-2"
 QUERY_PROMPT_PREFIX = "task: search result | query: "
 GITHUB_REPO = "do-me/global-EO-products-L3-L4"
-DEFAULT_INDEX_RELEASE_TAG = "v4.3.1-indexes"
+DEFAULT_INDEX_RELEASE_TAG = "v4.4.0-indexes"
 INDEX_ASSET_NAMES = ("full_bm25.duckdb", "full_embeddings_bf16.npz", "full_index_manifest.json")
 
 _CATALOGUE_CONTENT_HASH_COLS = (

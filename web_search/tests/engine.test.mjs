@@ -100,24 +100,26 @@ const searchMeta = JSON.parse(Buffer.from(readGunzip(path.join(searchDataDir, ma
 const embChunks = manifest.embeddings.map((p) => parseEmbChunkBinary(readGunzip(path.join(searchDataDir, p.file))));
 const embStore = assembleEmbStore(embChunks, manifest.n_docs, manifest.emb_dim);
 
-assert.equal(records.length, 39472);
-assert.equal(bm25.nDocs, 39472);
-assert.equal(searchMeta.n_docs, 39472);
+assert.ok(manifest.n_docs >= 39000);
+assert.equal(records.length, manifest.n_docs);
+assert.equal(bm25.nDocs, manifest.n_docs);
+assert.equal(searchMeta.n_docs, manifest.n_docs);
 assert.equal(embStore.dim, 512);
 assert.equal(manifest.alignment.record_ids_sha256, searchMeta.record_ids_sha256);
 
 // Self-cosine check on int8 vectors
-for (const idx of [0, 100, 10000, 39471]) {
+for (const idx of [0, 100, 10000, records.length - 1]) {
   const c = cosineEmbInt8(embStore, idx, idx);
   assert.ok(c > 0.99 && c < 1.01, `Unexpected self-cosine at ${idx}: ${c}`);
 }
 
-// 2. Reconciled inventory counts: all 39,472 by default, 38,850 when exclude_superseded=true
+// 2. Reconciled inventory counts: all canonical docs by default, active_docs when exclude_superseded=true
 const allRes = applyFiltersMask(records, searchMeta, { exclude_superseded: false });
-assert.equal(allRes.eligibleCount, 39472);
+assert.equal(allRes.eligibleCount, manifest.n_docs);
 const activeRes = applyFiltersMask(records, searchMeta, { exclude_superseded: true });
 assert.equal(activeRes.eligibleCount, manifest.active_docs);
-assert.equal(allRes.eligibleCount - activeRes.eligibleCount, 622);
+assert.equal(allRes.eligibleCount - activeRes.eligibleCount, manifest.n_docs - manifest.active_docs);
+assert.equal(allRes.eligibleCount - activeRes.eligibleCount, searchMeta.deprecated_docs);
 
 // 3. Full Catalogue Viewer facet parity checks
 const sentRes = applyFiltersMask(records, searchMeta, { sentinel: 'mission:S2' });
