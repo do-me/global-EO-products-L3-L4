@@ -3234,6 +3234,250 @@ def parse_35_cnes_geodes_stac() -> list[dict[str, Any]]:
     return parsed
 
 
+# Crosswalk from AVISO+ ODATIS THREDDS suite ID prefixes to DataCite 10.24400/527896/* DOI suffixes
+_AVISO_THREDDS_PREFIX_TO_DOIS: tuple[tuple[str, tuple[str, ...]], ...] = (
+    ("dataset-altimetry-innovative-coastal-approach-product", ("a01-2023.020",)),
+    ("dataset-swot-l3-hr-coastal", ("aviso-2026.012",)),
+    ("dataset-duacs-experimental-dt-phy-along-track-5hz", ("a01-2021.003",)),
+    ("dataset-duacs-experimental-dt-geo-vel-", ("a01-2023.001",)),
+    ("dataset-duacs-experimental-dt-phy-along-track-arctic", ("aviso-2026.004", "a01-2020.001")),
+    ("dataset-duacs-experimental-dt-phy-along-track-antarctic", ("aviso-2026.004", "a01-2022.010")),
+    ("dataset-duacs-experimental-dt-phy-grids-altimetry-polar-monomission", ("aviso-2026.005", "a01-2020.001", "a01-2022.010")),
+    ("dataset-duacs-experimental-dt-phy-grids-altimetry-polar-multimission", ("aviso-2026.005", "aviso-2026.006", "a01-2020.001", "a01-2022.010")),
+    ("dataset-l3-ocean-color-odatis-mr-", ("a01-2024.013",)),
+    ("2020a-ssh-mapping-natl60-", ("a01-2020.002",)),
+    ("2021a-ssh-mapping-ose-", ("a01-2021.005",)),
+    ("dataset-l3-swot-karin-nadir-validated", ("a01-2023.017", "a01-2023.018", "a01-2024.003", "a01-2025.009")),
+    ("dataset-l3-swot-karin-wind-wave", ("a01-2024.016", "a01-2024.017")),
+    ("dataset-duacs-wave-experimental-along-track", ("a01-2022.013",)),
+    ("dataset-duacs-experimental-dt-phy-grids-multiscale-interpolation-altimetry-drifters", ("a01-2022.009",)),
+    ("dataset-duacs-experimental-dt-phy-grids-multiscale-interpolation", ("a01-2022.011",)),
+    ("dataset-duacs-experimental-dt-phy-grids-nadirs-and-wide-swath", ("a01-2024.007", "a01-2025.001")),
+    ("dataset-duacs-climatology-global", ("aviso-2026.002",)),
+    ("dataset-duacs-climatology-europe", ("aviso-2026.003",)),
+    ("dataset-sargassum-legos-venus-caribbean-hr-", ("a01-2025.011",)),
+    ("dataset-sargassum-abi-goes-", ("a01-2022.008",)),
+    ("dataset-sargassum-cls-merged-msi-oli-", ("a01-2024.001",)),
+    ("dataset-sargassum-merged-", ("a01-2024.014",)),
+    ("dataset-sargassum-modis-global-", ("a01-2024.018",)),
+    ("dataset-sargassum-ird-nemo-sarg-", ("a01-2025.002",)),
+    ("dataset-sargassum-moi-nemo-sarg-", ("a01-2025.002",)),
+    ("dataset-sargassum-cls-olci-s3-", ("a01-2022.007",)),
+    ("dataset-antarctic-circumpolar-current-fronts-weekly", ("a01-2023.004",)),
+    ("dataset-duacs-dt-global-allsat-madt-fsle", ("a01-2022.002",)),
+    ("dataset-duacs-nrt-global-allsat-madt-fsle", ("a01-2022.002",)),
+    ("dataset-duacs-rep-value-added-eddy-trajectory", ("a01-2021.001", "a01-2021.002", "a01-2022.005", "a01-2022.006", "a01-2022.016", "a01-2026.001")),
+    ("dataset-duacs-nrt-value-added-eddy-trajectory", ("a01-2022.006",)),
+    ("dataset-s2shores-satellite-derived-shoreline-change", ("aviso-2026.011",)),
+    ("analysis-of-climate-feedback-parameter-changes-from-heat-evolution-apache", ("a01-2024.006",)),
+    ("ocean-heat-content-earth-energy-imbalance", ("a01-2020.003", "a01-2022.012")),
+    ("el-nino-southern-oscillation", ("a01-2025.008",)),
+    ("msl", ("aviso-2025.010",)),
+    ("barystatic-manometric-sea-level-changes-from-satellite-geodesy", ("a01-2023.011", "a01-2023.012", "aviso-2026.009")),
+)
+_AVISO_L1_L2_GDR_RE = re.compile(
+    r"\b(?:geophysical\s+data\s+records?|[ios]?gdr\+?|level[- ]?2p?|l2p|l2_lr_ssh|s6pp|simulated\s+swot\s+products?)\b",
+    re.IGNORECASE,
+)
+_AVISO_SYNTHETIC_OSSE_RE = re.compile(
+    r"\b(?:osse|observation\s+system\s+simulation\s+experiment|swot\s+simulator)\b",
+    re.IGNORECASE,
+)
+_AVISO_AUXILIARY_RE = re.compile(
+    r"(?:dynamic[- ]atmospheric[- ]correction|wet[- ]troposphere[- ]correction|"
+    r"range[- ]latitudinal[- ]empirical[- ]correction|slope[- ]correction|"
+    r"delay[- ]doppler[- ]altimetry[- ]retracking|"
+    r"sar\s+images\s+for\s+sentinel-1\s+database|segmented-images-of-meteocean-processes)",
+    re.IGNORECASE,
+)
+
+
+def _fix_aviso_deg(text: str | None) -> str | None:
+    return re.sub(r"(?<=\d)\?\?(?=\s|$|[NSEW/,.)])", "°", text) if text else text
+
+
+def classify_aviso_odatis_exclusion(item: dict[str, Any], known_dois: set[str]) -> str | None:
+    """Return a deterministic exclusion reason for non-L3/L4, synthetic OSSE, auxiliary, or alias AVISO+ DOIs."""
+    doi_low = str(item.get("id") or "").strip().lower()
+    attrs = item.get("attributes") or {}
+    types = attrs.get("types") or {}
+    rtg, rt_spec = str(types.get("resourceTypeGeneral") or "").strip(), str(types.get("resourceType") or "").strip()
+    if rtg.lower() in ("image", "report", "book", "conferencepaper", "software", "audiovisual", "text") and not (
+        rtg.lower() == "text" and rt_spec.lower() == "dataset"
+    ):
+        return f"non_dataset_resource_type:{rtg or 'unknown'}"
+
+    for rel in (attrs.get("relatedIdentifiers") or []):
+        if isinstance(rel, dict) and rel.get("relationType") == "IsIdenticalTo":
+            tgt = str(rel.get("relatedIdentifier") or "").strip().lower()
+            if tgt.startswith("10.24400/527896/") and tgt != doi_low and tgt in known_dois:
+                return "duplicate_doi_alias"
+
+    m_a1 = re.fullmatch(r"10\.24400/527896/a1-(\d{4}\.\d{3})", doi_low)
+    m_dash = re.fullmatch(r"10\.24400/527896/(a01-\d{4})-(\d{3})", doi_low)
+    if (m_a1 and f"10.24400/527896/a01-{m_a1.group(1)}" in known_dois) or (
+        m_dash and f"10.24400/527896/{m_dash.group(1)}.{m_dash.group(2)}" in known_dois
+    ):
+        return "duplicate_doi_alias"
+    m_snap = re.fullmatch(r"(10\.24400/527896/a01-\d{4}\.\d{3})\.\d{6}", doi_low)
+    if m_snap and m_snap.group(1) in known_dois:
+        return "duplicate_snapshot_subdoi"
+
+    titles = [t.get("title", "") for t in (attrs.get("titles") or []) if isinstance(t, dict)]
+    title, url = clean_str(titles[0] if titles else None) or "", str(attrs.get("url") or "").strip()
+    desc = " ".join(clean_str(d.get("description")) or "" for d in (attrs.get("descriptions") or []) if isinstance(d, dict))
+    subj = " ".join(clean_str(s.get("subject")) or "" for s in (attrs.get("subjects") or []) if isinstance(s, dict))
+
+    if re.search(r"\btide[- ]gauges?\b", f"{title} {url}", re.IGNORECASE):
+        return "pure_insitu_discrete_stations"
+    if _AVISO_SYNTHETIC_OSSE_RE.search(f"{title} {subj} {desc}"):
+        return "aviso_synthetic_osse_simulation"
+    if not re.search(r"\b(?:level[- ]?[34]|l[34])\b", title, re.IGNORECASE) and (
+        _AVISO_L1_L2_GDR_RE.search(f"{title} {rt_spec}")
+        or re.search(r"\balong-track\s+level-2\b|\bl1/l2\s+algorithms\b", desc, re.IGNORECASE)
+    ):
+        return "aviso_l1_l2_gdr_or_l2p_product"
+    if _AVISO_AUXILIARY_RE.search(f"{title} {url}"):
+        return "aviso_auxiliary_correction_or_ml_imagettes"
+    return None
+
+
+def parse_aviso_geolocation(geo_locations: list[dict[str, Any]] | None) -> tuple[list[float] | None, str | None]:
+    """Extract WGS84 bbox and place label from DataCite geoLocations, repairing verified West-sign typos."""
+    bbox: list[float] | None = None
+    places: list[str] = []
+    for gl in (geo_locations or []):
+        if not isinstance(gl, dict):
+            continue
+        place = clean_str(_fix_aviso_deg(gl.get("geoLocationPlace")))
+        if place and place not in places:
+            places.append(place)
+        box = gl.get("geoLocationBox")
+        if isinstance(box, dict) and bbox is None:
+            try:
+                w, s, e, n = (float(box[k]) for k in ("westBoundLongitude", "southBoundLatitude", "eastBoundLongitude", "northBoundLatitude"))
+                if w > e and w > 0.0 and e > 0.0:
+                    w, e = (-w, e) if (place and "tropical atlantic" in place.lower()) else (-w, -e)
+                bbox = clean_bbox([w, s, e, n])
+            except (KeyError, TypeError, ValueError):
+                bbox = None
+
+    place_str = "; ".join(places) if places else None
+    if bbox is None and place_str:
+        m_slash = re.search(r"(-?\d+(?:\.\d+)?)°?\s*W\s*/\s*(-?\d+(?:\.\d+)?)°?\s*E\s*/\s*(-?\d+(?:\.\d+)?)°?\s*S\s*/\s*(-?\d+(?:\.\d+)?)°?\s*N", place_str, re.IGNORECASE)
+        if m_slash:
+            bbox = clean_bbox([-abs(float(m_slash.group(1))), -abs(float(m_slash.group(3))), abs(float(m_slash.group(2))), abs(float(m_slash.group(4)))])
+        elif m_c := re.search(r"(\d+(?:\.\d+)?)°\s*([NS])\s+to\s+(\d+(?:\.\d+)?)°\s*([NS]),\s*(\d+(?:\.\d+)?)°\s*([EW])\s+to\s+(\d+(?:\.\d+)?)°\s*([EW])", place_str, re.IGNORECASE):
+            lats = [float(m_c.group(i)) * (-1.0 if m_c.group(i + 1).upper() == "S" else 1.0) for i in (1, 3)]
+            lons = [float(m_c.group(i)) * (-1.0 if m_c.group(i + 1).upper() == "W" else 1.0) for i in (5, 7)]
+            bbox = clean_bbox([min(lons), min(lats), max(lons), max(lats)])
+    return bbox, place_str
+
+
+def crosslink_aviso_thredds(
+    thredds_suites: list[dict[str, Any]], known_dois: set[str]
+) -> tuple[dict[str, list[dict[str, Any]]], list[dict[str, Any]]]:
+    """Map THREDDS leaf suites onto matching DataCite DOIs and return unmatched THREDDS suites."""
+    by_doi: dict[str, list[dict[str, Any]]] = {}
+    unmatched: list[dict[str, Any]] = []
+    for suite in thredds_suites:
+        sid = str(suite.get("suite_id") or "").strip().lower()
+        targets = next((d for p, d in _AVISO_THREDDS_PREFIX_TO_DOIS if sid == p or (p.endswith("-") and sid.startswith(p))), None)
+        hits = [f"10.24400/527896/{s}" for s in (targets or ()) if f"10.24400/527896/{s}" in known_dois]
+        if hits:
+            for d in hits:
+                by_doi.setdefault(d, []).append(suite)
+        else:
+            unmatched.append(suite)
+    return by_doi, unmatched
+
+
+def _format_aviso_processing_level(matched_suites: list[dict[str, Any]], title: str, rt_spec: str) -> str | None:
+    if matched_suites:
+        lvls = {str(s.get("level") or "").upper() for s in matched_suites}
+        if {"L3", "L4"} <= lvls:
+            return "L3; L4"
+        return next((out for tok, out in (("L4P", "L4; L4P"), ("L4", "L4"), ("L3", "L3"), ("INDICATOR", "INDICATOR")) if tok in lvls), None)
+    head = f"{title} {rt_spec}"
+    l3, l4 = bool(re.search(r"\b(?:level[- ]?3|l3)\b", head, re.IGNORECASE)), bool(re.search(r"\b(?:level[- ]?4|l4)\b", head, re.IGNORECASE))
+    return "L3; L4" if (l3 and l4) else ("L4" if l4 else ("L3" if l3 else None))
+
+
+def _aviso_base_row(**fields: Any) -> dict[str, Any]:
+    row: dict[str, Any] = {
+        "source_id": "36_aviso_odatis", "raw_id": None, "title": None, "description": None,
+        "processing_level_raw": None, "spatial_resolution_raw": None, "temporal_resolution_raw": None,
+        "temporal_start_raw": None, "temporal_end_raw": None, "update_frequency_raw": None,
+        "bbox_raw": None, "producing_org_raw": "CNES / CLS / AVISO+ (ODATIS)",
+        "hosting_platform_raw": "CNES / CLS AVISO+ (ODATIS)", "platform_sensor_raw": None,
+        "doi_raw": None, "doi_source_raw": None, "doi_relation_type_raw": None, "related_dois_raw": None,
+        "license_raw": None, "landing_url_raw": None, "keywords_raw": None, "_exclusion_override": None,
+    }
+    row.update(fields)
+    return row
+
+
+def parse_36_aviso_odatis() -> list[dict[str, Any]]:
+    """Parse CNES / CLS AVISO+ & ODATIS DataCite DOIs enriched with THREDDS L3/L4/L4P/INDICATOR levels."""
+    dc_path = RAW_DIR / "36_aviso_odatis/data/aviso_datacite_dois.json"
+    tds_path = RAW_DIR / "36_aviso_odatis/data/aviso_thredds_catalog.json"
+    if not dc_path.exists():
+        return []
+
+    dc_items = json.loads(dc_path.read_text(encoding="utf-8")).get("data", [])
+    tds_suites = json.loads(tds_path.read_text(encoding="utf-8")).get("suites", []) if tds_path.exists() else []
+    known_dois = {str(it.get("id") or "").strip().lower() for it in dc_items if isinstance(it, dict) and it.get("id")}
+    suites_by_doi, _ = crosslink_aviso_thredds(tds_suites, known_dois)
+    rows: list[dict[str, Any]] = []
+
+    for item in dc_items:
+        doi_id = clean_doi(item.get("id")) if isinstance(item, dict) else None
+        if not doi_id:
+            continue
+        doi_low, attrs = doi_id.lower(), (item.get("attributes") or {})
+        rt_spec = clean_str((attrs.get("types") or {}).get("resourceType")) or ""
+        titles = [t.get("title", "") for t in (attrs.get("titles") or []) if isinstance(t, dict)]
+        title = clean_str(_fix_aviso_deg(titles[0] if titles else None)) or doi_id
+        descs = [clean_str(_fix_aviso_deg(d.get("description"))) for d in (attrs.get("descriptions") or []) if isinstance(d, dict)]
+        subjects = [s for s in (clean_str(x.get("subject")) for x in (attrs.get("subjects") or []) if isinstance(x, dict)) if s]
+        desc = " ".join(dict.fromkeys(d for d in descs if d)) or next((s for s in subjects if s.lower() not in ("aviso+", title.lower())), None)
+        creators = [c for c in (clean_str(x.get("name")) for x in (attrs.get("creators") or []) if isinstance(x, dict)) if c]
+        bbox, geo_place = parse_aviso_geolocation(attrs.get("geoLocations"))
+
+        t_start, t_end = next(
+            ([p.strip() or None for p in (clean_str(d.get("date")) or "").split("/", 1)]
+             for d in (attrs.get("dates") or [])
+             if isinstance(d, dict) and d.get("dateType") == "Collected" and "/" in (clean_str(d.get("date")) or "")),
+            (None, None),
+        )
+        rels = [r for r in (attrs.get("relatedIdentifiers") or []) if isinstance(r, dict)]
+        is_sup = any(r.get("relationType") == "IsPreviousVersionOf" for r in rels)
+        rel_dois = list(dict.fromkeys(d for d in (clean_doi(r.get("relatedIdentifier")) for r in rels) if d and d.lower() != doi_low))
+
+        matched = suites_by_doi.get(doi_low, [])
+        temp_res = _extract_cadence_from_text(title, desc) or (
+            "weekly" if any("weekly" in str(s.get("suite_id") or "").lower() for s in matched) else None
+        )
+        landing_url = clean_url(attrs.get("url")) or f"https://doi.org/{doi_id}"
+        rights = [clean_str(r.get("rightsIdentifier") or r.get("rightsUri") or r.get("rights")) for r in (attrs.get("rightsList") or []) if isinstance(r, dict)]
+        kw_parts = [*subjects, *(f"geoLocationPlace: {geo_place}" for _ in ([1] if geo_place else [])), *(f"ODATIS:{s['level']}" for s in matched if s.get("level"))]
+
+        rows.append(_aviso_base_row(
+            raw_id=f"DATACITE:{doi_id}", title=title, description=desc,
+            processing_level_raw=_format_aviso_processing_level(matched, title, rt_spec),
+            temporal_resolution_raw=temp_res, temporal_start_raw=t_start, temporal_end_raw=t_end,
+            update_frequency_raw="superseded" if is_sup else None, bbox_raw=bbox,
+            producing_org_raw="; ".join(dict.fromkeys(creators[:5])) if creators else "CNES / CLS / AVISO+ (ODATIS)",
+            doi_raw=doi_id, doi_source_raw="datacite_primary_doi", doi_relation_type_raw="is_primary_dataset",
+            related_dois_raw="; ".join(rel_dois) if rel_dois else None,
+            license_raw=next((r for r in rights if r), None), landing_url_raw=landing_url,
+            keywords_raw="; ".join(dict.fromkeys(kw_parts)) if kw_parts else None,
+            _exclusion_override=classify_aviso_odatis_exclusion(item, known_dois),
+        ))
+
+    return rows
+
+
 def main() -> None:
     OUT_DATA_DIR.mkdir(parents=True, exist_ok=True)
     TAXONOMY_DIR.mkdir(parents=True, exist_ok=True)
@@ -3466,6 +3710,10 @@ def main() -> None:
     # 35 CNES GEODES STAC (THEIA / Form@Ter / SAGSA)
     geodes_rows = parse_35_cnes_geodes_stac()
     source_raw_batches.append(("35_cnes_geodes_stac", geodes_rows, len(geodes_rows), 0))
+
+    # 36 CNES / CLS AVISO+ & ODATIS Ocean Altimetry and Climate Indicators
+    aviso_rows = parse_36_aviso_odatis()
+    source_raw_batches.append(("36_aviso_odatis", aviso_rows, len(aviso_rows), 0))
 
 
     _PROSE_SPAT_PATS = [
@@ -3914,6 +4162,7 @@ def main() -> None:
         kept = []
         excluded_l1_l2 = 0
         excluded_insitu = 0
+        excluded_non_eo = pre_excluded_non_eo
         seen_raw_ids: set[str] = set()
         for r in rows:
             rid_val = clean_str(r.get("raw_id"))
@@ -3921,7 +4170,8 @@ def main() -> None:
                 if rid_val in seen_raw_ids:
                     continue
                 seen_raw_ids.add(rid_val)
-            # Apply uniform deterministic normalization across all 31 product sources (native fields preserved!)
+            excl_override = r.pop("_exclusion_override", None)
+            # Apply uniform deterministic normalization across all product sources (native fields preserved!)
             _extract_prose_metadata_with_provenance(r)
             r["bbox_raw"] = clean_bbox(r.get("bbox_raw"))
             r["doi_raw"] = clean_doi(r.get("doi_raw"))
@@ -3939,18 +4189,23 @@ def main() -> None:
                 and str(ts)[:10] > str(te)[:10]
             ):
                 r["temporal_start_raw"], r["temporal_end_raw"] = te, ts
-            ok, reason = check_l3_l4_eligibility(
-                r.get("raw_id"),
-                r.get("title"),
-                r.get("description"),
-                r.get("processing_level_raw"),
-                sid,
-            )
+            if excl_override:
+                ok, reason = False, excl_override
+            else:
+                ok, reason = check_l3_l4_eligibility(
+                    r.get("raw_id"),
+                    r.get("title"),
+                    r.get("description"),
+                    r.get("processing_level_raw"),
+                    sid,
+                )
             if ok:
                 kept.append(r)
             else:
                 if reason == "pure_insitu_discrete_stations":
                     excluded_insitu += 1
+                elif reason and reason.startswith(("non_dataset_", "duplicate_", "aviso_auxiliary_", "aviso_synthetic_")):
+                    excluded_non_eo += 1
                 else:
                     excluded_l1_l2 += 1
                 all_excluded.append({
@@ -3987,7 +4242,7 @@ def main() -> None:
         audit_rows.append({
             "source_id": sid,
             "raw_records_mined": raw_total,
-            "excluded_non_eo_or_non_dataset": pre_excluded_non_eo,
+            "excluded_non_eo_or_non_dataset": excluded_non_eo,
             "excluded_l0_l1_l2_or_visualisation": excluded_l1_l2,
             "excluded_pure_insitu_station_logs": excluded_insitu,
             "prepared_l3_l4_records": len(kept),
@@ -3997,7 +4252,7 @@ def main() -> None:
         })
         print(
             f"[02_preparation] {sid:36s}: raw={raw_total:5d} -> kept_L3_L4={len(kept):5d} "
-            f"(excl_L1_L2={excluded_l1_l2}, excl_nonEO={pre_excluded_non_eo}, excl_insitu={excluded_insitu})"
+            f"(excl_L1_L2={excluded_l1_l2}, excl_nonEO={excluded_non_eo}, excl_insitu={excluded_insitu})"
         )
 
     # Save audit summary & excluded log

@@ -1,0 +1,768 @@
+{
+  "root_catalog": "https://tds-odatis.aviso.altimetry.fr/thredds/catalog/catalog.xml",
+  "branches": [
+    "L3",
+    "L4",
+    "L4P",
+    "INDICATOR"
+  ],
+  "catalogs_visited": 72,
+  "total_suites": 55,
+  "suites": [
+    {
+      "suite_id": "analysis-of-climate-feedback-parameter-changes-from-heat-evolution-APACHE",
+      "level": "INDICATOR",
+      "suite_title": "INDICATOR - Analysis of climate feedback PArameter Changes from Heat Evolution (APACHE)",
+      "trail": [
+        "INDICATOR",
+        "Indicator Data",
+        "INDICATOR - Analysis of climate feedback PArameter Changes from Heat Evolution (APACHE)",
+        "analysis-of-climate-feedback-parameter-changes-from-heat-evolution-APACHE"
+      ],
+      "catalog_url": "https://tds-odatis.aviso.altimetry.fr/thredds/catalog/analysis-of-climate-feedback-parameter-changes-from-heat-evolution-APACHE/catalog.html"
+    },
+    {
+      "suite_id": "barystatic-manometric-sea-level-changes-from-satellite-geodesy",
+      "level": "INDICATOR",
+      "suite_title": "INDICATOR - Barystatic and manometric sea level changes from satellite geodesy",
+      "trail": [
+        "INDICATOR",
+        "Indicator Data",
+        "INDICATOR - Barystatic and manometric sea level changes from satellite geodesy",
+        "barystatic-manometric-sea-level-changes-from-satellite-geodesy"
+      ],
+      "catalog_url": "https://tds-odatis.aviso.altimetry.fr/thredds/catalog/barystatic-manometric-sea-level-changes-from-satellite-geodesy/catalog.html"
+    },
+    {
+      "suite_id": "el-nino-southern-oscillation",
+      "level": "INDICATOR",
+      "suite_title": "INDICATOR - El Nino Southern Oscillation",
+      "trail": [
+        "INDICATOR",
+        "Indicator Data",
+        "INDICATOR - El Nino Southern Oscillation",
+        "el-nino-southern-oscillation"
+      ],
+      "catalog_url": "https://tds-odatis.aviso.altimetry.fr/thredds/catalog/el-nino-southern-oscillation/catalog.html"
+    },
+    {
+      "suite_id": "msl",
+      "level": "INDICATOR",
+      "suite_title": "INDICATOR - Global Mean Sea Level",
+      "trail": [
+        "INDICATOR",
+        "Indicator Data",
+        "INDICATOR - Global Mean Sea Level",
+        "msl"
+      ],
+      "catalog_url": "https://tds-odatis.aviso.altimetry.fr/thredds/catalog/msl/catalog.html"
+    },
+    {
+      "suite_id": "ocean-heat-content-earth-energy-imbalance",
+      "level": "INDICATOR",
+      "suite_title": "INDICATOR - Ocean Heat Content - Earth Energy Imbalance",
+      "trail": [
+        "INDICATOR",
+        "Indicator Data",
+        "INDICATOR - Ocean Heat Content - Earth Energy Imbalance",
+        "ocean-heat-content-earth-energy-imbalance"
+      ],
+      "catalog_url": "https://tds-odatis.aviso.altimetry.fr/thredds/catalog/ocean-heat-content-earth-energy-imbalance/catalog.html"
+    },
+    {
+      "suite_id": "2020a-SSH-mapping-NATL60-along-track-data",
+      "level": "L3",
+      "suite_title": "L3 - Ocean Data Challenge - 2020 - Along Track - SSH-mapping-NATL60",
+      "trail": [
+        "L3",
+        "L3 Data",
+        "L3 - Ocean Data Challenge - 2020 - Along Track - SSH-mapping-NATL60",
+        "2020a-SSH-mapping-NATL60-along-track-data"
+      ],
+      "catalog_url": "https://tds-odatis.aviso.altimetry.fr/thredds/catalog/2020a-SSH-mapping-NATL60-along-track-data/catalog.html"
+    },
+    {
+      "suite_id": "2021a-SSH-mapping-OSE-along-track-data",
+      "level": "L3",
+      "suite_title": "L3 - Ocean Data Challenge - 2021a - Along Track - SSH-mapping-OSE",
+      "trail": [
+        "L3",
+        "L3 Data",
+        "L3 - Ocean Data Challenge - 2021a - Along Track - SSH-mapping-OSE",
+        "2021a-SSH-mapping-OSE-along-track-data"
+      ],
+      "catalog_url": "https://tds-odatis.aviso.altimetry.fr/thredds/catalog/2021a-SSH-mapping-OSE-along-track-data/catalog.html"
+    },
+    {
+      "suite_id": "dataset-altimetry-innovative-coastal-approach-product",
+      "level": "L3",
+      "suite_title": "L3 - COASTAL - ALTimetry Innovative Coastal Approach Product",
+      "trail": [
+        "L3",
+        "L3 Data",
+        "L3 - Coastal Data",
+        "L3 - Coastal Data",
+        "L3 - COASTAL - ALTimetry Innovative Coastal Approach Product",
+        "dataset-altimetry-innovative-coastal-approach-product"
+      ],
+      "catalog_url": "https://tds-odatis.aviso.altimetry.fr/thredds/catalog/dataset-altimetry-innovative-coastal-approach-product/catalog.html"
+    },
+    {
+      "suite_id": "dataset-duacs-experimental-dt-geo-vel-along-track-wave-current-cfosat",
+      "level": "L3",
+      "suite_title": "L3 - Experimental - Delayed Time - Along Track - Geostrophic velocities - Wave-current interactions (CFOSat)",
+      "trail": [
+        "L3",
+        "L3 Data",
+        "L3 - Experimental - Delayed Time - Along Track - Geostrophic velocities - Wave-current interactions (CFOSat)",
+        "dataset-duacs-experimental-dt-geo-vel-along-track-wave-current-cfosat"
+      ],
+      "catalog_url": "https://tds-odatis.aviso.altimetry.fr/thredds/catalog/dataset-duacs-experimental-dt-geo-vel-along-track-wave-current-cfosat/catalog.html"
+    },
+    {
+      "suite_id": "dataset-duacs-experimental-dt-phy-along-track-5hz",
+      "level": "L3",
+      "suite_title": "L3 - Delayed Time - Along Track - Sea Level Anomalies - Experimental Product",
+      "trail": [
+        "L3",
+        "L3 Data",
+        "L3 - Delayed Time - Along Track - Sea Level Anomalies - Experimental Product",
+        "dataset-duacs-experimental-dt-phy-along-track-5hz"
+      ],
+      "catalog_url": "https://tds-odatis.aviso.altimetry.fr/thredds/catalog/dataset-duacs-experimental-dt-phy-along-track-5hz/catalog.html"
+    },
+    {
+      "suite_id": "dataset-duacs-experimental-dt-phy-along-track-antarctic",
+      "level": "L3",
+      "suite_title": "L3 - Experimental - Delayed Time - SLA and velocities - Altimetry - Polar Oceans",
+      "trail": [
+        "L3",
+        "L3 Data",
+        "L3 - Experimental - Delayed Time - SLA and velocities - Altimetry - Polar Oceans",
+        "dataset-duacs-experimental-dt-phy-along-track-antarctic"
+      ],
+      "catalog_url": "https://tds-odatis.aviso.altimetry.fr/thredds/catalog/dataset-duacs-experimental-dt-phy-along-track-antarctic/catalog.html"
+    },
+    {
+      "suite_id": "dataset-duacs-experimental-dt-phy-along-track-arctic",
+      "level": "L3",
+      "suite_title": "L3 - Experimental - Delayed Time - SLA and velocities - Altimetry - Polar Oceans",
+      "trail": [
+        "L3",
+        "L3 Data",
+        "L3 - Experimental - Delayed Time - SLA and velocities - Altimetry - Polar Oceans",
+        "dataset-duacs-experimental-dt-phy-along-track-arctic"
+      ],
+      "catalog_url": "https://tds-odatis.aviso.altimetry.fr/thredds/catalog/dataset-duacs-experimental-dt-phy-along-track-arctic/catalog.html"
+    },
+    {
+      "suite_id": "dataset-duacs-wave-experimental-along-track",
+      "level": "L3",
+      "suite_title": "L3 - Wave experimental - along track",
+      "trail": [
+        "L3",
+        "L3 Data",
+        "L3 - Wave experimental - along track",
+        "dataset-duacs-wave-experimental-along-track"
+      ],
+      "catalog_url": "https://tds-odatis.aviso.altimetry.fr/thredds/catalog/dataset-duacs-wave-experimental-along-track/catalog.html"
+    },
+    {
+      "suite_id": "dataset-l3-ocean-color-odatis-mr-v_1_0",
+      "level": "L3",
+      "suite_title": "v_1_0",
+      "trail": [
+        "L3",
+        "L3 Data",
+        "L3 - Ocean Color",
+        "L3 - Ocean Color",
+        "Ocean Color ODATIS MR",
+        "Ocean Color ODATIS MR",
+        "v_1_0",
+        "dataset-l3-ocean-color-odatis-mr-v_1_0"
+      ],
+      "catalog_url": "https://tds-odatis.aviso.altimetry.fr/thredds/catalog/dataset-l3-ocean-color-odatis-mr-v_1_0.xml/catalog.html"
+    },
+    {
+      "suite_id": "dataset-l3-swot-karin-nadir-validated",
+      "level": "L3",
+      "suite_title": "dataset-l3-swot-karin-nadir-validated",
+      "trail": [
+        "L3",
+        "L3 Data",
+        "L3 - SWOT Data",
+        "L3 - SWOT Data",
+        "SWOT KARIN - L3_LR_SSH",
+        "SWOT KARIN - L3_LR_SSH",
+        "dataset-l3-swot-karin-nadir-validated",
+        "dataset-l3-swot-karin-nadir-validated"
+      ],
+      "catalog_url": "https://tds-odatis.aviso.altimetry.fr/thredds/catalog/dataset-l3-swot-karin-nadir-validated/catalog.html"
+    },
+    {
+      "suite_id": "dataset-l3-swot-karin-wind-wave",
+      "level": "L3",
+      "suite_title": "dataset-l3-swot-karin-wind-wave",
+      "trail": [
+        "L3",
+        "L3 Data",
+        "L3 - SWOT Data",
+        "L3 - SWOT Data",
+        "SWOT KARIN - L3_LR_WIND_WAVE",
+        "SWOT KARIN - L3_LR_WIND_WAVE",
+        "dataset-l3-swot-karin-wind-wave",
+        "dataset-l3-swot-karin-wind-wave"
+      ],
+      "catalog_url": "https://tds-odatis.aviso.altimetry.fr/thredds/catalog/dataset-l3-swot-karin-wind-wave/catalog.html"
+    },
+    {
+      "suite_id": "dataset-swot-l3-hr-coastal",
+      "level": "L3",
+      "suite_title": "L3 - COASTAL - SWOT KARIN - L3_HR_COASTAL",
+      "trail": [
+        "L3",
+        "L3 Data",
+        "L3 - Coastal Data",
+        "L3 - Coastal Data",
+        "L3 - COASTAL - SWOT KARIN - L3_HR_COASTAL",
+        "dataset-swot-l3-hr-coastal"
+      ],
+      "catalog_url": "https://tds-odatis.aviso.altimetry.fr/thredds/catalog/dataset-swot-l3-hr-coastal/catalog.html"
+    },
+    {
+      "suite_id": "2020a-SSH-mapping-NATL60-grid-data",
+      "level": "L4",
+      "suite_title": "L4 - Ocean Data Challenge - 2020 - Grid - SSH-mapping-NATL60",
+      "trail": [
+        "L4",
+        "L4 Data",
+        "L4 - Ocean Data Challenge - 2020 - Grid - SSH-mapping-NATL60",
+        "2020a-SSH-mapping-NATL60-grid-data"
+      ],
+      "catalog_url": "https://tds-odatis.aviso.altimetry.fr/thredds/catalog/L4/2020a-SSH-mapping-NATL60-grid-data.html"
+    },
+    {
+      "suite_id": "2021a-SSH-mapping-OSE-grid-data",
+      "level": "L4",
+      "suite_title": "L4 - Ocean Data Challenge - 2021a - Grid - SSH-mapping-OSE",
+      "trail": [
+        "L4",
+        "L4 Data",
+        "L4 - Ocean Data Challenge - 2021a - Grid - SSH-mapping-OSE",
+        "2021a-SSH-mapping-OSE-grid-data"
+      ],
+      "catalog_url": "https://tds-odatis.aviso.altimetry.fr/thredds/catalog/2021a-SSH-mapping-OSE-grid-data/catalog.html"
+    },
+    {
+      "suite_id": "dataset-duacs-climatology-europe",
+      "level": "L4",
+      "suite_title": "Climatology - Europe",
+      "trail": [
+        "L4",
+        "L4 Data",
+        "Climatology Products",
+        "Climatology - Europe",
+        "dataset-duacs-climatology-europe"
+      ],
+      "catalog_url": "https://tds-odatis.aviso.altimetry.fr/thredds/catalog/dataset-duacs-climatology-europe/catalog.html"
+    },
+    {
+      "suite_id": "dataset-duacs-climatology-global",
+      "level": "L4",
+      "suite_title": "Climatology - Global",
+      "trail": [
+        "L4",
+        "L4 Data",
+        "Climatology Products",
+        "Climatology - Global",
+        "dataset-duacs-climatology-global"
+      ],
+      "catalog_url": "https://tds-odatis.aviso.altimetry.fr/thredds/catalog/dataset-duacs-climatology-global/catalog.html"
+    },
+    {
+      "suite_id": "dataset-duacs-experimental-dt-geo-vel-gridded-wave-current-cfosat",
+      "level": "L4",
+      "suite_title": "Experimental - L4 - Delayed Time - gridded - SLA and Geostrophic velocities - Wave-current interactions (CFOSat)",
+      "trail": [
+        "L4",
+        "L4 Data",
+        "Experimental Products",
+        "Experimental - L4 - Delayed Time - gridded - SLA and Geostrophic velocities - Wave-current interactions (CFOSat)",
+        "dataset-duacs-experimental-dt-geo-vel-gridded-wave-current-cfosat"
+      ],
+      "catalog_url": "https://tds-odatis.aviso.altimetry.fr/thredds/catalog/dataset-duacs-experimental-dt-geo-vel-gridded-wave-current-cfosat/catalog.html"
+    },
+    {
+      "suite_id": "dataset-duacs-experimental-dt-phy-grids-altimetry-drifters-gulf-mexico",
+      "level": "L4",
+      "suite_title": "Experimental - Delayed Time - SLA and geostrophic velocities combining altimetry and drifters",
+      "trail": [
+        "L4",
+        "L4 Data",
+        "Experimental Products",
+        "Experimental - Delayed Time - SLA and geostrophic velocities combining altimetry and drifters",
+        "dataset-duacs-experimental-dt-phy-grids-altimetry-drifters-gulf-mexico"
+      ],
+      "catalog_url": "https://tds-odatis.aviso.altimetry.fr/thredds/catalog/dataset-duacs-experimental-dt-phy-grids-altimetry-drifters-gulf-mexico/catalog.html"
+    },
+    {
+      "suite_id": "dataset-duacs-experimental-dt-phy-grids-altimetry-polar-monomission",
+      "level": "L4",
+      "suite_title": "Experimental - Delayed Time - SLA and velocities - Altimetry - Polar Oceans",
+      "trail": [
+        "L4",
+        "L4 Data",
+        "Experimental Products",
+        "Experimental - Delayed Time - SLA and velocities - Altimetry - Polar Oceans",
+        "dataset-duacs-experimental-dt-phy-grids-altimetry-polar-monomission"
+      ],
+      "catalog_url": "https://tds-odatis.aviso.altimetry.fr/thredds/catalog/dataset-duacs-experimental-dt-phy-grids-altimetry-polar-monomission/catalog.html"
+    },
+    {
+      "suite_id": "dataset-duacs-experimental-dt-phy-grids-altimetry-polar-multimission",
+      "level": "L4",
+      "suite_title": "Experimental - Delayed Time - SLA and velocities - Altimetry - Polar Oceans",
+      "trail": [
+        "L4",
+        "L4 Data",
+        "Experimental Products",
+        "Experimental - Delayed Time - SLA and velocities - Altimetry - Polar Oceans",
+        "dataset-duacs-experimental-dt-phy-grids-altimetry-polar-multimission"
+      ],
+      "catalog_url": "https://tds-odatis.aviso.altimetry.fr/thredds/catalog/dataset-duacs-experimental-dt-phy-grids-altimetry-polar-multimission/catalog.html"
+    },
+    {
+      "suite_id": "dataset-duacs-experimental-dt-phy-grids-altimetry-sst-global",
+      "level": "L4",
+      "suite_title": "Experimental - Delayed Time - velocities combining altimetry and SST",
+      "trail": [
+        "L4",
+        "L4 Data",
+        "Experimental Products",
+        "Experimental - Delayed Time - velocities combining altimetry and SST",
+        "dataset-duacs-experimental-dt-phy-grids-altimetry-sst-global"
+      ],
+      "catalog_url": "https://tds-odatis.aviso.altimetry.fr/thredds/catalog/dataset-duacs-experimental-dt-phy-grids-altimetry-sst-global/catalog.html"
+    },
+    {
+      "suite_id": "dataset-duacs-experimental-dt-phy-grids-dynamic_interpolation",
+      "level": "L4",
+      "suite_title": "Experimental -  Delayed Time - SLA and geostrophic velocities Dynamic Interpolation",
+      "trail": [
+        "L4",
+        "L4 Data",
+        "Experimental Products",
+        "Experimental -  Delayed Time - SLA and geostrophic velocities Dynamic Interpolation",
+        "dataset-duacs-experimental-dt-phy-grids-dynamic_interpolation"
+      ],
+      "catalog_url": "https://tds-odatis.aviso.altimetry.fr/thredds/catalog/dataset-duacs-experimental-dt-phy-grids-dynamic_interpolation/catalog.html"
+    },
+    {
+      "suite_id": "dataset-duacs-experimental-dt-phy-grids-multiscale-interpolation",
+      "level": "L4",
+      "suite_title": "Experimental - Delayed Time - SLA and geostrophic velocities Multiscale Interpolation",
+      "trail": [
+        "L4",
+        "L4 Data",
+        "Experimental Products",
+        "Experimental - Delayed Time - SLA and geostrophic velocities Multiscale Interpolation",
+        "dataset-duacs-experimental-dt-phy-grids-multiscale-interpolation"
+      ],
+      "catalog_url": "https://tds-odatis.aviso.altimetry.fr/thredds/catalog/dataset-duacs-experimental-dt-phy-grids-multiscale-interpolation/catalog.html"
+    },
+    {
+      "suite_id": "dataset-duacs-experimental-dt-phy-grids-multiscale-interpolation-altimetry-drifters",
+      "level": "L4",
+      "suite_title": "Experimental - Delayed Time - SLA and geostrophic velocities Multiscale Interpolation - altimetry and drifters",
+      "trail": [
+        "L4",
+        "L4 Data",
+        "Experimental Products",
+        "Experimental - Delayed Time - SLA and geostrophic velocities Multiscale Interpolation - altimetry and drifters",
+        "dataset-duacs-experimental-dt-phy-grids-multiscale-interpolation-altimetry-drifters"
+      ],
+      "catalog_url": "https://tds-odatis.aviso.altimetry.fr/thredds/catalog/dataset-duacs-experimental-dt-phy-grids-multiscale-interpolation-altimetry-drifters/catalog.html"
+    },
+    {
+      "suite_id": "dataset-duacs-experimental-dt-phy-grids-nadirs-and-wide-swath",
+      "level": "L4",
+      "suite_title": "Experimental - L4 - Delayed Time - SLA and velocities computed with nadirs and wide swath altimetry",
+      "trail": [
+        "L4",
+        "L4 Data",
+        "Experimental Products",
+        "Experimental - L4 - Delayed Time - SLA and velocities computed with nadirs and wide swath altimetry",
+        "dataset-duacs-experimental-dt-phy-grids-nadirs-and-wide-swath"
+      ],
+      "catalog_url": "https://tds-odatis.aviso.altimetry.fr/thredds/catalog/dataset-duacs-experimental-dt-phy-grids-nadirs-and-wide-swath/catalog.html"
+    },
+    {
+      "suite_id": "dataset-duacs-nrt-global-allsat-mswh",
+      "level": "L4",
+      "suite_title": "Wave - Near Real Time - Global - MSWH",
+      "trail": [
+        "L4",
+        "L4 Data",
+        "Wind and Wave Products",
+        "Wave - Near Real Time - Global - MSWH",
+        "dataset-duacs-nrt-global-allsat-mswh"
+      ],
+      "catalog_url": "https://tds-odatis.aviso.altimetry.fr/thredds/catalog/L4/dataset-duacs-nrt-global-allsat-mswh.html"
+    },
+    {
+      "suite_id": "dataset-duacs-nrt-global-allsat-mwind",
+      "level": "L4",
+      "suite_title": "Wind - Near Real Time - Global - MWIND",
+      "trail": [
+        "L4",
+        "L4 Data",
+        "Wind and Wave Products",
+        "Wind - Near Real Time - Global - MWIND",
+        "dataset-duacs-nrt-global-allsat-mwind"
+      ],
+      "catalog_url": "https://tds-odatis.aviso.altimetry.fr/thredds/catalog/L4/dataset-duacs-nrt-global-allsat-mwind.html"
+    },
+    {
+      "suite_id": "dataset-l4-altimetry-seaice-ctoh",
+      "level": "L4",
+      "suite_title": "L4 - Altimetry Sea Ice - Gridded CTOH",
+      "trail": [
+        "L4",
+        "L4 Data",
+        "L4 - Altimetry Sea Ice - Gridded CTOH",
+        "dataset-l4-altimetry-seaice-ctoh"
+      ],
+      "catalog_url": "https://tds-odatis.aviso.altimetry.fr/thredds/catalog/dataset-l4-altimetry-seaice-ctoh/catalog.html"
+    },
+    {
+      "suite_id": "dataset-antarctic-circumpolar-current-fronts-weekly",
+      "level": "L4P",
+      "suite_title": "dataset-antarctic-circumpolar-current-fronts-weekly",
+      "trail": [
+        "L4P",
+        "L4P Data",
+        "FRONTS Data",
+        "FRONTS Data",
+        "dataset-antarctic-circumpolar-current-fronts-weekly",
+        "dataset-antarctic-circumpolar-current-fronts-weekly"
+      ],
+      "catalog_url": "https://tds-odatis.aviso.altimetry.fr/thredds/catalog/dataset-antarctic-circumpolar-current-fronts-weekly.xml/catalog.html"
+    },
+    {
+      "suite_id": "dataset-duacs-dt-global-allsat-madt-fsle",
+      "level": "L4P",
+      "suite_title": "vDT2024",
+      "trail": [
+        "L4P",
+        "L4P Data",
+        "FSLE Data",
+        "Finite Size Lyapunov Exponents Products",
+        "FSLE - Delayed Time - Global - FSLE",
+        "FSLE - Delayed Time - Global - FSLE",
+        "vDT2024",
+        "dataset-duacs-dt-global-allsat-madt-fsle"
+      ],
+      "catalog_url": "https://tds-odatis.aviso.altimetry.fr/thredds/catalog/L4P/dataset-duacs-dt-global-allsat-madt-fsle.html"
+    },
+    {
+      "suite_id": "dataset-duacs-nrt-global-allsat-madt-fsle",
+      "level": "L4P",
+      "suite_title": "FSLE - Near Real Time - Global - FSLE",
+      "trail": [
+        "L4P",
+        "L4P Data",
+        "FSLE Data",
+        "Finite Size Lyapunov Exponents Products",
+        "FSLE - Near Real Time - Global - FSLE",
+        "dataset-duacs-nrt-global-allsat-madt-fsle"
+      ],
+      "catalog_url": "https://tds-odatis.aviso.altimetry.fr/thredds/catalog/L4P/dataset-duacs-nrt-global-allsat-madt-fsle.html"
+    },
+    {
+      "suite_id": "dataset-duacs-nrt-value-added-eddy-trajectory",
+      "level": "L4P",
+      "suite_title": "Eddy - Near Real Time",
+      "trail": [
+        "L4P",
+        "L4P Data",
+        "EDDIES Data",
+        "Eddy Trajectory Products",
+        "Eddy - Near Real Time",
+        "dataset-duacs-nrt-value-added-eddy-trajectory"
+      ],
+      "catalog_url": "https://tds-odatis.aviso.altimetry.fr/thredds/catalog/dataset-duacs-nrt-value-added-eddy-trajectory/catalog.html"
+    },
+    {
+      "suite_id": "dataset-duacs-rep-value-added-eddy-trajectory",
+      "level": "L4P",
+      "suite_title": "Eddy - Delayed Time",
+      "trail": [
+        "L4P",
+        "L4P Data",
+        "EDDIES Data",
+        "Eddy Trajectory Products",
+        "Eddy - Delayed Time",
+        "dataset-duacs-rep-value-added-eddy-trajectory"
+      ],
+      "catalog_url": "https://tds-odatis.aviso.altimetry.fr/thredds/catalog/dataset-duacs-rep-value-added-eddy-trajectory/catalog.html"
+    },
+    {
+      "suite_id": "dataset-s2shores-satellite-derived-shoreline-change",
+      "level": "L4P",
+      "suite_title": "dataset-s2shores-satellite-derived-shoreline-change",
+      "trail": [
+        "L4P",
+        "L4P Data",
+        "COASTAL Data",
+        "COASTAL Data",
+        "dataset-s2shores-satellite-derived-shoreline-change",
+        "dataset-s2shores-satellite-derived-shoreline-change"
+      ],
+      "catalog_url": "https://tds-odatis.aviso.altimetry.fr/thredds/catalog/coastal_s2shores/catalog.html"
+    },
+    {
+      "suite_id": "dataset-sargassum-abi-goes-global-nrt-dm",
+      "level": "L4P",
+      "suite_title": "Sargassum - Global - ABI GOES - NRT- DM",
+      "trail": [
+        "L4P",
+        "L4P Data",
+        "SARGASSUM Data",
+        "SARGASSUM Data",
+        "Sargassum - Global - ABI GOES - NRT- DM",
+        "dataset-sargassum-abi-goes-global-nrt-dm"
+      ],
+      "catalog_url": "https://tds-odatis.aviso.altimetry.fr/thredds/catalog/L4P/dataset-sargassum-abi-goes-global-nrt-dm.html"
+    },
+    {
+      "suite_id": "dataset-sargassum-abi-goes-global-nrt-hr",
+      "level": "L4P",
+      "suite_title": "Sargassum - Global - ABI GOES - NRT- HR",
+      "trail": [
+        "L4P",
+        "L4P Data",
+        "SARGASSUM Data",
+        "SARGASSUM Data",
+        "Sargassum - Global - ABI GOES - NRT- HR",
+        "dataset-sargassum-abi-goes-global-nrt-hr"
+      ],
+      "catalog_url": "https://tds-odatis.aviso.altimetry.fr/thredds/catalog/L4P/dataset-sargassum-abi-goes-global-nrt-hr.html"
+    },
+    {
+      "suite_id": "dataset-sargassum-cls-merged-msi-oli-global-lr",
+      "level": "L4P",
+      "suite_title": "Sargassum - Global - Merged - MSI OLI - NRT- LR",
+      "trail": [
+        "L4P",
+        "L4P Data",
+        "SARGASSUM Data",
+        "SARGASSUM Data",
+        "Sargassum - Global - Merged - MSI OLI - NRT- LR",
+        "dataset-sargassum-cls-merged-msi-oli-global-lr"
+      ],
+      "catalog_url": "https://tds-odatis.aviso.altimetry.fr/thredds/catalog/L4P/dataset-sargassum-cls-merged-msi-oli-global-lr.html"
+    },
+    {
+      "suite_id": "dataset-sargassum-cls-olci-s3-global-hr",
+      "level": "L4P",
+      "suite_title": "Sargassum - Global - OLCI S3 - NRT- HR",
+      "trail": [
+        "L4P",
+        "L4P Data",
+        "SARGASSUM Data",
+        "SARGASSUM Data",
+        "Sargassum - Global - OLCI S3 - NRT- HR",
+        "dataset-sargassum-cls-olci-s3-global-hr"
+      ],
+      "catalog_url": "https://tds-odatis.aviso.altimetry.fr/thredds/catalog/L4P/dataset-sargassum-cls-olci-s3-global-hr.html"
+    },
+    {
+      "suite_id": "dataset-sargassum-cls-olci-s3-global-lr",
+      "level": "L4P",
+      "suite_title": "Sargassum - Global - OLCI S3 - NRT- LR",
+      "trail": [
+        "L4P",
+        "L4P Data",
+        "SARGASSUM Data",
+        "SARGASSUM Data",
+        "Sargassum - Global - OLCI S3 - NRT- LR",
+        "dataset-sargassum-cls-olci-s3-global-lr"
+      ],
+      "catalog_url": "https://tds-odatis.aviso.altimetry.fr/thredds/catalog/L4P/dataset-sargassum-cls-olci-s3-global-lr.html"
+    },
+    {
+      "suite_id": "dataset-sargassum-ird-nemo-sarg-global",
+      "level": "L4P",
+      "suite_title": "Sargassum - Global - NEMO-SARG",
+      "trail": [
+        "L4P",
+        "L4P Data",
+        "SARGASSUM Data",
+        "SARGASSUM Data",
+        "Sargassum - Global - NEMO-SARG",
+        "dataset-sargassum-ird-nemo-sarg-global"
+      ],
+      "catalog_url": "https://tds-odatis.aviso.altimetry.fr/thredds/catalog/L4P/dataset-sargassum-ird-nemo-sarg-global.html"
+    },
+    {
+      "suite_id": "dataset-sargassum-legos-venus-caribbean-hr-v1_0-guadelon",
+      "level": "L4P",
+      "suite_title": "GUADELON",
+      "trail": [
+        "L4P",
+        "L4P Data",
+        "SARGASSUM Data",
+        "SARGASSUM Data",
+        "Sargassum - Caribbean - VENUS - HR",
+        "Sargassum - Caribbean - VENUS - HR",
+        "v1_0",
+        "Sargassum - Caribbean - VENUS - HR - v1_0",
+        "GUADELON",
+        "dataset-sargassum-legos-venus-caribbean-hr-v1_0-guadelon"
+      ],
+      "catalog_url": "https://tds-odatis.aviso.altimetry.fr/thredds/catalog/dataset-sargassum-legos-venus-caribbean-hr-v1_0-guadelon/catalog.html"
+    },
+    {
+      "suite_id": "dataset-sargassum-legos-venus-caribbean-hr-v1_0-guadelos",
+      "level": "L4P",
+      "suite_title": "GUADELOS",
+      "trail": [
+        "L4P",
+        "L4P Data",
+        "SARGASSUM Data",
+        "SARGASSUM Data",
+        "Sargassum - Caribbean - VENUS - HR",
+        "Sargassum - Caribbean - VENUS - HR",
+        "v1_0",
+        "Sargassum - Caribbean - VENUS - HR - v1_0",
+        "GUADELOS",
+        "dataset-sargassum-legos-venus-caribbean-hr-v1_0-guadelos"
+      ],
+      "catalog_url": "https://tds-odatis.aviso.altimetry.fr/thredds/catalog/dataset-sargassum-legos-venus-caribbean-hr-v1_0-guadelos/catalog.html"
+    },
+    {
+      "suite_id": "dataset-sargassum-legos-venus-caribbean-hr-v1_0-martiniq",
+      "level": "L4P",
+      "suite_title": "MARTINIQ",
+      "trail": [
+        "L4P",
+        "L4P Data",
+        "SARGASSUM Data",
+        "SARGASSUM Data",
+        "Sargassum - Caribbean - VENUS - HR",
+        "Sargassum - Caribbean - VENUS - HR",
+        "v1_0",
+        "Sargassum - Caribbean - VENUS - HR - v1_0",
+        "MARTINIQ",
+        "dataset-sargassum-legos-venus-caribbean-hr-v1_0-martiniq"
+      ],
+      "catalog_url": "https://tds-odatis.aviso.altimetry.fr/thredds/catalog/dataset-sargassum-legos-venus-caribbean-hr-v1_0-martiniq/catalog.html"
+    },
+    {
+      "suite_id": "dataset-sargassum-legos-venus-caribbean-hr-v1_0-mexicmsd",
+      "level": "L4P",
+      "suite_title": "MEXICMSD",
+      "trail": [
+        "L4P",
+        "L4P Data",
+        "SARGASSUM Data",
+        "SARGASSUM Data",
+        "Sargassum - Caribbean - VENUS - HR",
+        "Sargassum - Caribbean - VENUS - HR",
+        "v1_0",
+        "Sargassum - Caribbean - VENUS - HR - v1_0",
+        "MEXICMSD",
+        "dataset-sargassum-legos-venus-caribbean-hr-v1_0-mexicmsd"
+      ],
+      "catalog_url": "https://tds-odatis.aviso.altimetry.fr/thredds/catalog/dataset-sargassum-legos-venus-caribbean-hr-v1_0-mexicmsd/catalog.html"
+    },
+    {
+      "suite_id": "dataset-sargassum-legos-venus-caribbean-hr-v1_0-mexicsac",
+      "level": "L4P",
+      "suite_title": "MEXICSAC",
+      "trail": [
+        "L4P",
+        "L4P Data",
+        "SARGASSUM Data",
+        "SARGASSUM Data",
+        "Sargassum - Caribbean - VENUS - HR",
+        "Sargassum - Caribbean - VENUS - HR",
+        "v1_0",
+        "Sargassum - Caribbean - VENUS - HR - v1_0",
+        "MEXICSAC",
+        "dataset-sargassum-legos-venus-caribbean-hr-v1_0-mexicsac"
+      ],
+      "catalog_url": "https://tds-odatis.aviso.altimetry.fr/thredds/catalog/dataset-sargassum-legos-venus-caribbean-hr-v1_0-mexicsac/catalog.html"
+    },
+    {
+      "suite_id": "dataset-sargassum-merged-7day-olci-modis",
+      "level": "L4P",
+      "suite_title": "Sargassum - Global - Merged - OLCI - MODIS",
+      "trail": [
+        "L4P",
+        "L4P Data",
+        "SARGASSUM Data",
+        "SARGASSUM Data",
+        "Sargassum - Global - Merged - OLCI - MODIS",
+        "dataset-sargassum-merged-7day-olci-modis"
+      ],
+      "catalog_url": "https://tds-odatis.aviso.altimetry.fr/thredds/catalog/L4P/dataset-sargassum-merged-7day-olci-modis.html"
+    },
+    {
+      "suite_id": "dataset-sargassum-merged-olci-7day-average-reanalysis-lr",
+      "level": "L4P",
+      "suite_title": "Sargassum - Global - Merged - OLCI - reanalysis - LR",
+      "trail": [
+        "L4P",
+        "L4P Data",
+        "SARGASSUM Data",
+        "SARGASSUM Data",
+        "Sargassum - Global - Merged - OLCI - reanalysis - LR",
+        "dataset-sargassum-merged-olci-7day-average-reanalysis-lr"
+      ],
+      "catalog_url": "https://tds-odatis.aviso.altimetry.fr/thredds/catalog/L4P/dataset-sargassum-merged-olci-7day-average-reanalysis-lr.html"
+    },
+    {
+      "suite_id": "dataset-sargassum-modis-global-hr",
+      "level": "L4P",
+      "suite_title": "Sargassum - Global - MODIS - HR",
+      "trail": [
+        "L4P",
+        "L4P Data",
+        "SARGASSUM Data",
+        "SARGASSUM Data",
+        "Sargassum - Global - MODIS - HR",
+        "dataset-sargassum-modis-global-hr"
+      ],
+      "catalog_url": "https://tds-odatis.aviso.altimetry.fr/thredds/catalog/L4P/dataset-sargassum-modis-global-hr.html"
+    },
+    {
+      "suite_id": "dataset-sargassum-modis-global-lr",
+      "level": "L4P",
+      "suite_title": "Sargassum - Global - MODIS - LR",
+      "trail": [
+        "L4P",
+        "L4P Data",
+        "SARGASSUM Data",
+        "SARGASSUM Data",
+        "Sargassum - Global - MODIS - LR",
+        "dataset-sargassum-modis-global-lr"
+      ],
+      "catalog_url": "https://tds-odatis.aviso.altimetry.fr/thredds/catalog/L4P/dataset-sargassum-modis-global-lr.html"
+    },
+    {
+      "suite_id": "dataset-sargassum-moi-nemo-sarg-global",
+      "level": "L4P",
+      "suite_title": "Sargassum - Global - NEMO-SARG-MOI",
+      "trail": [
+        "L4P",
+        "L4P Data",
+        "SARGASSUM Data",
+        "SARGASSUM Data",
+        "Sargassum - Global - NEMO-SARG-MOI",
+        "dataset-sargassum-moi-nemo-sarg-global"
+      ],
+      "catalog_url": "https://tds-odatis.aviso.altimetry.fr/thredds/catalog/L4P/dataset-sargassum-moi-nemo-sarg-global.html"
+    }
+  ]
+}

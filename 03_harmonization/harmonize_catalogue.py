@@ -143,6 +143,7 @@ SOURCE_AUTHORITY_RANK: dict[str, int] = {
     "33_us_ghg_center_stac": 2,
     "34_fao_geospatial_catalog_ckan": 2,
     "35_cnes_geodes_stac": 1,
+    "36_aviso_odatis": 1,
 }
 
 
@@ -724,6 +725,7 @@ def classify_geographic_coverage(
     source_id: str | None = None,
     prose_bbox: Any = None,
     kw_raw: str | None = None,
+    access_url: str | None = None,
 ) -> tuple[float | None, float | None, float | None, float | None, str | None, str | None, str, str | None]:
     title_str = title or ""
     rid_str = raw_id or ""
@@ -831,6 +833,35 @@ def classify_geographic_coverage(
                 return None, None, None, None, "europe_regional", "europe_regional", "explicit_title_or_abstract_scope", domain_mask
             if re.match(r"^(?:THEIA_REFLECTANCE_|FLATSIM_)", rid_str, re.IGNORECASE):
                 return None, None, None, None, "regional_or_local", "regional_or_local", "regional_hub_scope", domain_mask
+        if source_id == "36_aviso_odatis":
+            kw_low = (kw_raw or "").lower()
+            if "geolocationplace: europe" in kw_low or "geolocationplace: mediterranean sea" in kw_low:
+                return None, None, None, None, "europe_regional", "europe_regional", "upstream_geolocation_place", domain_mask
+            if "geolocationplace: arctic and southern oceans" in kw_low:
+                return None, None, None, None, "hemispheric_or_pantropical", "hemispheric_or_pantropical", "upstream_geolocation_place", domain_mask
+            if "geolocationplace: acc" in kw_low:
+                return None, None, None, None, "hemispheric_or_pantropical", "southern_hemisphere_only", "upstream_geolocation_place", domain_mask
+            if any(
+                p in kw_low
+                for p in (
+                    "geolocationplace: north atlantic ocean",
+                    "geolocationplace: caribbean arc",
+                    "geolocationplace: gulf of mexico",
+                )
+            ):
+                return None, None, None, None, "regional_or_local", "regional_or_local", "upstream_geolocation_place", domain_mask
+            if "geolocationplace: global" in kw_low:
+                return None, None, None, None, "global", "global_title_declared", "upstream_geolocation_place", domain_mask
+            url_low = (access_url or "").lower()
+            if (
+                not has_global_in_title
+                and not re.search(r"\bcoastal\b", title_str, re.IGNORECASE)
+                and not _EXPLICIT_EUROPE_SCOPE_RE.search(title_str)
+                and not _EXPLICIT_REGIONAL_SCOPE_RE.search(title_str)
+                and not _EXPLICIT_POLAR_HEMISPHERIC_RE.search(title_str)
+                and any(tok in url_low for tok in ("/global/", "/mss-global-", "/mdt-global-", "/global-tide-fes"))
+            ):
+                return None, None, None, None, "global", "global_landing_url_declared", "upstream_landing_url_scope", domain_mask
         if not has_global_in_title:
             if _EXPLICIT_EUROPE_SCOPE_RE.search(title_str) or re.search(r"_europe_|^efas-", rid_str, re.IGNORECASE):
                 return None, None, None, None, "europe_regional", "europe_regional", "explicit_title_or_abstract_scope", domain_mask
@@ -1080,6 +1111,7 @@ def classify_producer_and_pool(
         "33_us_ghg_center_stac": "U.S. Greenhouse Gas Center (earth.gov/ghgcenter)",
         "34_fao_geospatial_catalog_ckan": "FAO Hand-in-Hand Geospatial Catalog (CKAN)",
         "35_cnes_geodes_stac": "CNES GEODES Portal (geodes-portal.cnes.fr)",
+        "36_aviso_odatis": "CNES / CLS AVISO+ (ODATIS)",
     }
     host = host_raw or default_hosts.get(source_id)
     producer = org_raw
@@ -1158,6 +1190,9 @@ def classify_producer_and_pool(
         return producer or "ECMWF (C3S)", host, "copernicus_services", "C3S", False, "copernicus_service"
     if re.search(r"(^ECMWF/ERA5|\bera5-pds\b|\bera5_repack\b|ce-ag-era5|terrascope-sis-agrometeorological-indicators|\bAgERA5\b|\bERA5[- ]Land\b|\bERA5 Heat\b|Copernicus Climate Change|Copernicus\.C3S|\bC3S\b)", combined, re.IGNORECASE):
         return producer or "ECMWF (C3S)", host, "copernicus_services", "C3S", False, "copernicus_service"
+
+    if source_id == "36_aviso_odatis":
+        return producer or "CNES / CLS / AVISO+ (ODATIS)", host, "eu_non_copernicus", None, False, "eu27_national_or_eu_agency"
 
     # Upstream non-EU mirrors on EU platforms (CDSE MODIS, OpenLandMap third-party global datasets, DestinE GSW/GBIF)
     if source_id == "10_cdse_stac" and re.match(r"^modis-", rid, re.IGNORECASE):
@@ -1769,7 +1804,10 @@ def classify_level_and_ontology(
     elif is_ard:
         ont = "eo_ard_surface_reflectance_mosaic"
         out_cat = "eo_ard_reflectance_output"
-    elif p_level == "L4":
+    elif p_level == "L4" or bool(
+        re.search(r"\b(?:fes20\d\d|ocean\s+tide)\b", ttl, re.IGNORECASE)
+        or (desc and re.search(r"\bis\s+a\s+tidal\s+model\b", desc, re.IGNORECASE))
+    ):
         ont = "eo_reanalysis_or_model"
         out_cat = "eo_model_or_reanalysis_output"
     else:
@@ -2631,7 +2669,7 @@ def main() -> None:
 
             # 3. Geographic coverage, observation domain, biome mask & GeoNames country-scope refinement
             bw, bs, be, bn, geo_cls, obs_domain, geo_prov, domain_mask = classify_geographic_coverage(
-                bbox_raw, title, desc, raw_id, sid, prose_bbox=prose_bbox, kw_raw=kw_raw
+                bbox_raw, title, desc, raw_id, sid, prose_bbox=prose_bbox, kw_raw=kw_raw, access_url=url_raw
             )
             geo_bbox = [bw, bs, be, bn] if all(v is not None for v in (bw, bs, be, bn)) else None
             gres = classify_country_geonames_scope(

@@ -1,0 +1,16 @@
+source_id: 36_aviso_odatis
+source_title: CNES / CLS AVISO+ & ODATIS Ocean Altimetry and Climate Indicators
+retrieved_at_utc: 2026-12-29T09:37:15Z
+http_status_summary: 200 OK
+total_records_retrieved: 160
+endpoints_queried:
+  - https://api.datacite.org/dois?prefix=10.24400&query=doi:10.24400/527896/* AND NOT types.resourceTypeGeneral:ConferencePaper&page[size]=25&page[cursor]=1 (5 pages, 105 DOIs)
+  - https://tds-odatis.aviso.altimetry.fr/thredds/catalog/catalog.xml -> L3, L4, L4P, INDICATOR (72 XMLs, 55 suites)
+notes: Full harvest of CNES/AVISO+ DataCite DOIs under 10.24400/527896/* excluding ConferencePaper (105 DOIs) and AVISO+ ODATIS THREDDS L3/L4/L4P/INDICATOR (55 leaf suites; DatasetScan stopped at suite level; L2, L2P, SAR-S1-images, auxiliary skipped).
+files_written:
+  - path: data/aviso_datacite_dois.json
+    bytes: 399853
+    sha256: 8099d145540369fd50830621fb57308b852d53e505aed79f10eff839e5dba255
+  - path: data/aviso_thredds_catalog.json
+    bytes: 30370
+    sha256: d5b5a5c5bce876ea83005575cf321705746b0c5096fbc76cd856bd7e46bc9e5d

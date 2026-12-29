@@ -11,7 +11,7 @@
 ====================================
 Automated structural, provenance, and ontology verification suite for the Global L3/L4 EO Product Catalogue.
 Verifies:
-1. All 35 `01_raw/` folders contain `mine.py`, `README.md`, `last_access.txt`, and `data/` with all files <48 MB.
+1. All 36 `01_raw/` folders contain `mine.py`, `README.md`, `last_access.txt`, and `data/` with all files <48 MB.
 2. Presence and consistent classification of sentinel, maturity, ontology, and producer-pool reference products.
 """
 
@@ -35,10 +35,10 @@ def main() -> None:
     checks_passed = 0
     issues_found: list[str] = []
 
-    # 1. Check all 35 raw directories & file sizes
+    # 1. Check all 36 raw directories & file sizes
     raw_dirs = sorted([d for d in RAW_DIR.iterdir() if d.is_dir()])
-    if len(raw_dirs) != 35:
-        issues_found.append(f"Expected 35 raw source directories, found {len(raw_dirs)}")
+    if len(raw_dirs) != 36:
+        issues_found.append(f"Expected 36 raw source directories, found {len(raw_dirs)}")
     else:
         checks_passed += 1
 
@@ -962,6 +962,102 @@ def main() -> None:
             f"Check Y failed: c3s=({c3s_s_rate:.1%}/{c3s_m_rate:.1%}/{c3s_t_rate:.1%}), "
             f"cams=({cams_s_rate:.1%}/{cams_m_rate:.1%}/{cams_t_rate:.1%}), "
             f"cems={len(cems_y)}({cems_s_rate:.1%}/{cems_m_rate:.1%}/{cems_t_rate:.1%}), bench={y_bench_ok}, null_guards={y_null_ok}, ongoing={y_ongoing_ok}, glofas_sup={y_glofas_superseded_ok}"
+        )
+
+    # Check Z: CNES / CLS AVISO+ & ODATIS (36_aviso_odatis) Hygiene & Flagship Products
+    s36_z = df_all[df_all["source_catalogue"] == "36_aviso_odatis"]
+    s36_canon_z = df_canon[df_canon["source_catalogue"] == "36_aviso_odatis"]
+    s36_exc_z = exc_log_w[exc_log_w["source_id"] == "36_aviso_odatis"]
+
+    def _s36_row(rid: str) -> pd.Series | None:
+        m = s36_z[s36_z["raw_id"] == rid]
+        return m.iloc[0] if len(m) == 1 else None
+
+    z_leaks = s36_z[
+        s36_z["title"].fillna("").str.contains(
+            r"\b(?:level[- ]?2p?|l2p|geophysical\s+data\s+records?|[ios]?gdr\+?|tide\s+gauge|"
+            r"dynamic\s+atmospheric\s+correction|wet\s+troposphere\s+correction|slope\s+correction|"
+            r"retracking\s+5\s+parameters|sar\s+images\s+for\s+sentinel-1|natl60)\b",
+            case=False,
+            regex=True,
+        )
+    ]
+    z_exc_ids = set(s36_exc_z["raw_id"].dropna())
+    z_exc_reasons = set(s36_exc_z["exclusion_reason"].dropna().unique())
+    z_cop_ids = {"DATACITE:10.24400/527896/a01-2022.013", "DATACITE:10.24400/527896/a01-2024.010"}
+    z_cop_rows = s36_z[s36_z["provider_pool"] == "copernicus_services"]
+    z_eu_rows = s36_z[s36_z["provider_pool"] == "eu_non_copernicus"]
+    z_kw_leak = int(df_all["keywords"].fillna("").str.contains("aviso_url_scope", case=False).sum())
+    z_url_scope_cnt = int((s36_z["geographic_coverage_provenance"] == "upstream_landing_url_scope").sum())
+
+    z_swot_basic = _s36_row("DATACITE:10.24400/527896/a01-2023.017")
+    z_swot_hr = _s36_row("DATACITE:10.24400/527896/aviso-2026.012")
+    z_swot_l4 = _s36_row("DATACITE:10.24400/527896/a01-2024.007")
+    z_moheacan = _s36_row("DATACITE:10.24400/527896/a01-2020.003")
+    z_shoreline = _s36_row("DATACITE:10.24400/527896/aviso-2026.011")
+    z_mss22 = _s36_row("DATACITE:10.24400/527896/a01-2022.017")
+    z_mss25 = _s36_row("DATACITE:10.24400/527896/a01-2024.011")
+    z_fes22 = _s36_row("DATACITE:10.24400/527896/a01-2024.004")
+    z_fsle = _s36_row("DATACITE:10.24400/527896/a01-2022.002")
+    z_eddies = _s36_row("DATACITE:10.24400/527896/a01-2026.001")
+    z_sarg_s2 = _s36_row("DATACITE:10.24400/527896/a01-2024.001")
+    z_gmsl = _s36_row("DATACITE:10.24400/527896/aviso-2025.010")
+
+    z_cmems_displaced = int(
+        (
+            df_canon["all_source_catalogues"].fillna("").str.contains("01_copernicus_cmems")
+            & (df_canon["source_catalogue"] == "36_aviso_odatis")
+        ).sum()
+    )
+    z_ok = (
+        len(s36_z) == 58
+        and len(s36_canon_z) == 58
+        and bool(s36_z["doi"].notna().all())
+        and len(z_eu_rows) == 56
+        and bool((z_eu_rows["provider_jurisdiction_tier"] == "eu27_national_or_eu_agency").all())
+        and len(z_cop_rows) == 2
+        and set(z_cop_rows["raw_id"]) == z_cop_ids
+        and bool((z_cop_rows["copernicus_service"] == "CMEMS").all())
+        and bool((z_cop_rows["provider_jurisdiction_tier"] == "copernicus_service").all())
+        and z_kw_leak == 0
+        and z_url_scope_cnt == 9
+        and len(z_leaks) == 0
+        and len(s36_exc_z) == 47
+        and "DATACITE:10.24400/527896/a01-2020.002" in z_exc_ids
+        and {
+            "aviso_l1_l2_gdr_or_l2p_product",
+            "aviso_synthetic_osse_simulation",
+            "pure_insitu_discrete_stations",
+            "aviso_auxiliary_correction_or_ml_imagettes",
+            "duplicate_doi_alias",
+        } <= z_exc_reasons
+        and z_swot_basic is not None and z_swot_basic["processing_level"] == "L3" and z_swot_basic["geographic_coverage_class"] == "global" and z_swot_basic["geographic_coverage_provenance"] == "upstream_landing_url_scope"
+        and z_swot_hr is not None and z_swot_hr["processing_level"] == "L3" and pd.isna(z_swot_hr["geographic_coverage_class"])
+        and z_swot_l4 is not None and z_swot_l4["sentinel_lineage_status"] != "explicit_non_sentinel"
+        and z_moheacan is not None and z_moheacan["geographic_coverage_class"] == "global" and z_moheacan["processing_level_raw"] == "INDICATOR"
+        and z_shoreline is not None and bool(z_shoreline["uses_sentinel_data"]) and "S2" in str(z_shoreline["sentinel_missions"]) and z_shoreline["geographic_coverage_class"] == "regional_or_local"
+        and z_mss22 is not None and z_mss22["geographic_coverage_class"] == "global" and bool(z_mss22["uses_sentinel_data"])
+        and z_mss25 is not None and z_mss25["geographic_coverage_class"] == "global"
+        and z_fes22 is not None and z_fes22["product_ontology_class"] == "eo_reanalysis_or_model"
+        and z_fsle is not None and z_fsle["processing_level"] == "L4" and pd.isna(z_fsle["spatial_resolution_raw"]) and z_fsle["geographic_coverage_class"] == "global"
+        and z_eddies is not None and z_eddies["processing_level"] == "L4" and z_eddies["geographic_coverage_class"] == "global"
+        and z_sarg_s2 is not None and z_sarg_s2["processing_level"] == "L4" and bool(z_sarg_s2["uses_sentinel_data"]) and z_sarg_s2["geographic_coverage_class"] == "regional_or_local"
+        and z_gmsl is not None and z_gmsl["geographic_coverage_class"] == "global" and z_gmsl["processing_level_raw"] == "INDICATOR"
+        and int(s36_z["uses_sentinel_data"].sum()) == 10
+        and z_cmems_displaced == 0
+    )
+    if z_ok:
+        checks_passed += 1
+        benchmarks.append(
+            (
+                "CNES / CLS AVISO+ & ODATIS (36_aviso_odatis)",
+                "PASS",
+                f"kept={len(s36_z)} (eu={len(z_eu_rows)}, cmems={len(z_cop_rows)}, doi=100%, url_scope={z_url_scope_cnt}, kw_leak={z_kw_leak}, sent={int(s36_z['uses_sentinel_data'].sum())}), excl={len(s36_exc_z)}, cmems_displaced={z_cmems_displaced}",
+            )
+        )
+    else:
+        issues_found.append(
+            f"Check Z failed: aviso_kept={len(s36_z)}, eu={len(z_eu_rows)}, cmems={len(z_cop_rows)}, url_scope={z_url_scope_cnt}, kw_leak={z_kw_leak}, excl={len(s36_exc_z)}, leaks={len(z_leaks)}, cmems_displaced={z_cmems_displaced}"
         )
 
     print("=" * 92)
